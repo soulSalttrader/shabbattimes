@@ -128,6 +128,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.converter)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
+    implementation(libs.okhttp.mockwebserver)
 
     // Location
     implementation(libs.play.services.location)
