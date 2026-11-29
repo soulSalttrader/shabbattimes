@@ -36,6 +36,7 @@ Later versions were renumbered from the original tags.
 ### Added
 
 - Introduced anonymous installation ID repository and storage
+- Implemented core backend client and contract test infrastructure
 
 ## [v0.12.4] - 2026-08-23
 

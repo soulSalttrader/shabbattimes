@@ -1,0 +1,17 @@
+{
+  "request": "/v1/astronomy/solartimes?lat=49.19&lng=16.60&date=2026-11-20&elevation=flase",
+  "status": 400,
+  "body": {
+    "errorCode": "VALIDATION_FAILED",
+    "message": "Validation failed",
+    "traceId": "00000000-0000-0000-0000-000000000000",
+    "retryAfterSeconds": null,
+    "fieldErrors": [
+      {
+        "field": "elevation",
+        "code": "INVALID_ELEVATION",
+        "message": "Elevation must be false or omitted."
+      }
+    ]
+  }
+}
