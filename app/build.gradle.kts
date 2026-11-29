@@ -11,6 +11,15 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load)
+}
+
+fun config(property: String, env: String): String? =
+    localProperties.getProperty(property)
+        ?: providers.gradleProperty(property).orNull
+        ?: System.getenv(env)
+
 android {
     namespace = "il.soulSalttrader.shabbattimes"
 
@@ -56,7 +65,19 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField(
+                "String", "BACKEND_BASE_URL",
+                "\"${config("backend.base.url", "BACKEND_BASE_URL") ?: "http://localhost:8080/"}\"",
+            )
+        }
+
         release {
+            buildConfigField(
+                "String", "BACKEND_BASE_URL",
+                "\"${config("backend.base.url.release", "BACKEND_BASE_URL_RELEASE") ?: ""}\"",
+            )
+
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -128,6 +149,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.converter)
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
+    implementation(libs.okhttp.mockwebserver)
 
     // Location
     implementation(libs.play.services.location)
