@@ -12,7 +12,6 @@ import il.soulSalttrader.shabbattimes.remote.backend.network.BackendInstallation
 import il.soulSalttrader.shabbattimes.remote.backend.network.createBackendHttpClient
 import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
 import jakarta.inject.Singleton
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -24,12 +23,8 @@ internal object BackendModule {
 
     @Provides
     @Singleton
-    internal fun provideBackendApiConfig(): BackendApiConfig {
-        val raw = BuildConfig.BACKEND_BASE_URL.let { if (it.endsWith("/")) it else "$it/" }
-        val url = raw.toHttpUrl()
-        require(BuildConfig.DEBUG || url.isHttps) { "Release builds must use an https backend URL" }
-        return BackendApiConfig(url)
-    }
+    internal fun provideBackendApiConfig(): BackendApiConfig =
+        BackendApiConfig.from(BuildConfig.BACKEND_BASE_URL, allowCleartext = BuildConfig.DEBUG)
 
     @Provides
     @Singleton

@@ -32,21 +32,25 @@ internal class ContractFixture(val name: String, val status: Int, val body: Json
 
 internal object ContractFixtures {
     private val root: File = File(
-        checkNotNull(ContractFixtures::class.java.classLoader.getResource("contract")) {
+        checkNotNull(ContractFixtures::class.java.classLoader?.getResource("contract")) {
             "No contract fixtures on the test classpath. Run scripts/sync-contract-fixtures.sh"
         }.toURI()
     )
 
-    fun errors(): List<ContractFixture> =
+    fun errors(): List<ContractFixture> = all("error-")
+
+    fun all(prefix: String = ""): List<ContractFixture> =
         root.walkTopDown()
-            .filter { it.isFile && it.extension == "json" && it.name.startsWith("error-") }
+            .filter { it.isFile && it.extension == "json" && it.name.startsWith(prefix) }
             .map { file ->
                 val json = Json.parseToJsonElement(file.readText()).jsonObject
                 ContractFixture(
-                    name = file.nameWithoutExtension,
-                    status = json.getValue("status").jsonPrimitive.int,
-                    body = json.getValue("body").jsonObject,
+                    file.nameWithoutExtension,
+                    json.getValue("status").jsonPrimitive.int,
+                    json.getValue("body").jsonObject,
                 )
-            }
-            .toList()
+            }.toList()
+
+
+    fun byName(name: String) = all().single { it.name == name }
 }
