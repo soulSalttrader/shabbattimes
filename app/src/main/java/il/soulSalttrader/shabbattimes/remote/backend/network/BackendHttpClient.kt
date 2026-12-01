@@ -14,7 +14,7 @@ internal fun createBackendHttpClient(
     logger: Logger = Logger.DEFAULT,
 ): OkHttpClient = OkHttpClient.Builder().apply {
     connectTimeout(10, SECONDS)
-    readTimeout(15, SECONDS)
+    readTimeout(25, SECONDS)
     callTimeout(30, SECONDS)
     addInterceptor(installationId)
 
