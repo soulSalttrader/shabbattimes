@@ -1,0 +1,16 @@
+{
+  "request": "/v1/astronomy/solartimes?lat=69.6492&lng=18.9553&date=2026-06-20&timezone=Europe%2FOslo",
+  "status": 200,
+  "body": {
+    "code": "SOLARTIMES_PROVIDED",
+    "message": "Solar times provided successfully",
+    "data": {
+      "date": "2026-06-20",
+      "utcOffset": 120,
+      "elevation": 10,
+      "sunset": null,
+      "dusk": null,
+      "nauticalTwilightEnd": null
+    }
+  }
+}
