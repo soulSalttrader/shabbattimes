@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.ui.settings.ShabbatDefaults
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
@@ -23,7 +24,7 @@ class UserPreferences @Inject constructor(
     fun shabbatPreferences(): Flow<ShabbatPreferences> =
         dataStore.data.map { prefs ->
             val candleOffset = prefs[CANDLE_OFFSET_KEY]
-                ?.let { runCatching { CandleLightingOffset.valueOf(it) }.getOrNull() }
+                ?.let { suspendRunCatching { CandleLightingOffset.valueOf(it) }.getOrNull() }
                 ?: ShabbatDefaults.PREFERENCES.candleLightingOffset
 
             val havdalahCriterion = prefs[HAVDALAH_CRITERION_KEY]
