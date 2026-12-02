@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.repository
 
+import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.di.GeoapifyService
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.normalize
@@ -17,7 +18,7 @@ class GeocodingRepositoryImpl @Inject constructor(
 ) : GeocodingRepository {
 
     override suspend fun reverseGeocode(coordinates: Coordinates) = withContext(dispatcher) {
-        runCatching {
+        suspendRunCatching {
             val response = geoapifyService.api.reverseGeocode(coordinates.latitude, coordinates.longitude)
             response.results?.firstOrNull()?.toResolvedLocation(
                 requestCoordinates = coordinates.normalize(),
@@ -34,7 +35,7 @@ class GeocodingRepositoryImpl @Inject constructor(
             return@withContext NetworkResult.Success(emptyList())
         }
 
-        runCatching {
+        suspendRunCatching {
             val response = geoapifyService.api.autocomplete(queryText = normalized)
             response.results?.map { it.toResolvedLocation() } ?: emptyList()
         }.fold(

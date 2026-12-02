@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.useCase
 
+import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
@@ -49,7 +50,7 @@ class GetHalachicTimesUseCase @Inject constructor(
         preferences: ShabbatPreferences,
         startEvent: SolarTimesRequest,
         endEvent: SolarTimesRequest,
-    ): NetworkResult<HalachicTimes> = runCatching {
+    ): NetworkResult<HalachicTimes> = suspendRunCatching {
         coroutineScope {
             awaitAll(
                 async { solarTimesRepository.getSolarTimes(startEvent) },
