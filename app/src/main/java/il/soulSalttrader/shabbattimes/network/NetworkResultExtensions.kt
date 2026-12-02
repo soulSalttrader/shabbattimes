@@ -43,11 +43,10 @@ inline fun <T> NetworkResult<T>.onFailure(action: (NetworkResult.Failure) -> Uni
     return this
 }
 
-fun <T> NetworkResult<T>.getOrThrow(): T =
-    when (this) {
-        is NetworkResult.Success -> data
-        is NetworkResult.Failure -> throw RuntimeException(cause)
-    }
+fun <T> NetworkResult<T>.getOrThrow(): T = when (this) {
+    is NetworkResult.Success -> data
+    is NetworkResult.Failure -> throw cause ?: IllegalStateException("NetworkResult.Failure without a cause")
+}
 
 inline fun <T> NetworkResult<T>.getOrElse(onFailure: (NetworkResult.Failure) -> Nothing): T =
     when (this) {
