@@ -38,6 +38,7 @@ Later versions were renumbered from the original tags.
 - Introduced anonymous installation ID repository and storage
 - Implemented core backend client and contract test infrastructure
 - Validated BackendApiConfig and increased client read timeout
+- Introduced suspendRunCatching and direct cause unwrapping in NetworkResult
 
 ## [v0.12.4] - 2026-08-23
 
