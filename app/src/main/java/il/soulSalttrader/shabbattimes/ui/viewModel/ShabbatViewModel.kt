@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onStart
@@ -99,7 +100,8 @@ class ShabbatViewModel @Inject constructor(
             successes.toUnavailabilityWarning()?.let { message ->
                 emitOnce(OneTimeMessage.UNAVAILABLE_TIME_WARNING, UiEffect.ShowSnackBar(message))
             }
-            emitBatchOutcome(results.toBatchOutcome())
+            val online = networkConnectivityObserver.isConnected.first()
+            emitBatchOutcome(results.toBatchOutcome { it.userMessage(online) })
 
             emit(successes)
         }

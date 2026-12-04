@@ -16,7 +16,7 @@ import java.net.UnknownHostException
 import java.util.concurrent.TimeoutException
 
 class ToUserMessageTest : FunSpec({
-    class Case(val name: String, val error: Throwable?, val expected: Int)
+    data class Case(val name: String, val error: Throwable?, val expected: Int, val isOnline: Boolean = true)
 
     fun httpException() = HttpException(
         Response.error<Unit>(500, "".toResponseBody("application/json".toMediaType()))
@@ -29,7 +29,8 @@ class ToUserMessageTest : FunSpec({
         Case("non-retryable ServiceProblem", BackendException.ServiceProblem(502, "REMOTE_REJECTED", false, null), R.string.error_server),
         Case("InvalidResponse", BackendException.InvalidResponse(IllegalStateException()), R.string.error_server),
         Case("Timeout", BackendException.Timeout(SocketTimeoutException()), R.string.error_timeout),
-        Case("Network", BackendException.Network(UnknownHostException()), R.string.error_no_internet),
+        Case("Network", BackendException.Network(UnknownHostException()), R.string.error_server_connection),
+        Case("Network", BackendException.Network(UnknownHostException()), R.string.error_no_internet, false),
         Case("InvalidRequest", BackendException.InvalidRequest(emptyList(), null), R.string.error_invalid_request),
         Case("Unexpected", BackendException.Unexpected(IllegalStateException()), R.string.error_unknown),
 
@@ -44,13 +45,14 @@ class ToUserMessageTest : FunSpec({
         Case("wrapped IOException", RuntimeException(IOException()), R.string.error_unknown),
 
         // the backend type wins over its cause
-        Case("Network with IOException cause", BackendException.Network(IOException()), R.string.error_no_internet),
         Case("Timeout with IOException cause", BackendException.Timeout(IOException()), R.string.error_timeout),
+        Case("Network with IOException cause", BackendException.Network(IOException()), R.string.error_server_connection),
+        Case("Network with IOException cause", BackendException.Network(IOException()), R.string.error_no_internet, false),
     )
 
     cases.forEach { case ->
-        test("should map ${case.name} to the right message") {
-            case.error.userMessage().shouldBeInstanceOf<UiText.Resource>().id shouldBe case.expected
+        test("should map ${case.name} to the right message with established internet connection") {
+            case.error.userMessage(case.isOnline).shouldBeInstanceOf<UiText.Resource>().id shouldBe case.expected
         }
     }
 })

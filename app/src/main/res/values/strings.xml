@@ -155,6 +155,7 @@
     <string name="error_times_failed">Some times failed to load</string>
     <string name="error_something_went_wrong">Oops! Something went wrong</string>
     <string name="error_no_internet">You\'re offline</string>
+    <string name="error_server_connection">Couldn\'t connect to the server. Please try again later</string>
     <string name="error_critical_failure">Something went wrong</string>
     <string name="error_no_results">No results found</string>
     <string name="error_unauthorized">Session expired, please sign in again</string>
