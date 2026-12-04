@@ -59,6 +59,7 @@ Every failure becomes a `BackendException`. Callers branch on the type, never on
 | 429                                                              | `RateLimited(retryAfterSeconds)`    | After the delay                |
 | 500, 503, 504, `REMOTE_UNAVAILABLE`, `REMOTE_TIMEOUT`, ...       | `ServiceProblem(retryable = true)`  | User-triggered, with backoff   |
 | 403, 404, 405, `REMOTE_REJECTED`, unknown codes, non-JSON bodies | `ServiceProblem(retryable = false)` | No                             |
+| 2xx with a malformed body                                        | `InvalidResponse`                   | No                             |
 | Timeout (read, call)                                             | `Timeout`                           | User-triggered                 |
 | Other `IOException` (offline, DNS, refused, id unavailable)      | `Network`                           | When back online               |
 | Anything else                                                    | `Unexpected`                        | No                             |
