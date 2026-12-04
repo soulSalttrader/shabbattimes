@@ -4,7 +4,7 @@ The app is built using modern Android architecture principles and libraries.
 
 ## UI
 
-The app uses Jetpack Compose as its declarative UI toolkit. 
+The app uses Jetpack Compose as its declarative UI toolkit.
 It follows the Unidirectional Data Flow (UDF) pattern, where ViewModels expose an immutable UiState via StateFlow and the UI observes it using collectAsStateWithLifecycle to ensure lifecycle-aware updates.
 
 ```kotlin
@@ -117,7 +117,7 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
 
 ## DI
 
-Dagger Hilt is used for Dependency Injection, managing the lifecycle of ViewModels, Repositories, and Use Cases. 
+Dagger Hilt is used for Dependency Injection, managing the lifecycle of ViewModels, Repositories, and Use Cases.
 Custom qualifiers like @InMemory and @Persisted are employed to switch between transient and persistent data storage implementations seamlessly.
 
 ## @InMemory and @Persisted
@@ -186,7 +186,7 @@ class SaveLocationUseCase @Inject constructor(
 }
 ```
 
-## ViewModel 
+## ViewModel
 
 The primary ViewModel for the main screen handles location updates and Shabbat time calculations.
 
@@ -309,40 +309,32 @@ class ShabbatViewModel @Inject constructor(
 ## Networking
 
 Networking is handled by Retrofit, which provides a type-safe HTTP client interface.
-- OkHttp is used as the underlying engine, configured with interceptors for logging and timeouts. 
+- OkHttp is used as the underlying engine, configured with interceptors for logging and timeouts.
 - Responses are parsed using Kotlinx Serialization.
 
 ### Why two `@Provides` functions for the same type?
 
-Both `SolarTimesRetrofit` and `GeoapifyRetrofit` return `Retrofit`, but each is
+Both `BackendRetrofit` and `GeoapifyRetrofit` return `Retrofit`, but each is
 configured with a different base URL for a different external service. Since
 Hilt resolves dependencies by type, two unqualified `Retrofit` providers would
 be ambiguous — Hilt wouldn't know which one to inject where.
 
-The `@SolarTimesRetrofit` / `@GeoapifyRetrofit` qualifier annotations make each
+The `@BackendRetrofit` / `@GeoapifyRetrofit` qualifier annotations make each
 binding distinct in the dependency graph, so consumers request the specific
 instance they need:
 
 ```kotlin
-class SolarTimesApi @Inject constructor(
-    @SolarTimesRetrofit private val retrofit: Retrofit
-)
-```
-
-```kotlin
 @Provides
 @Singleton
-@SolarTimesRetrofit
-fun provideSolarTimesRetrofit(): Retrofit {
-    val client = OkHttpClientFactory.create(Debug.enabled)
-    val contentType = "application/json".toMediaType()
-
-    return Retrofit.Builder()
-        .baseUrl(BASE_SUNRISE_SUNSET)
+@BackendRetrofit
+internal fun provideBackendRetrofit(
+    config: BackendApiConfig,
+    @BackendOkHttp client: OkHttpClient
+): Retrofit = Retrofit.Builder()
+        .baseUrl(config.baseUrl)
         .client(client)
-        .addConverterFactory(JsonConfig.json.asConverterFactory(contentType))
+        .addConverterFactory(JsonConfig.json.asConverterFactory("application/json".toMediaType()))
         .build()
-}
 ```
 
 ```kotlin
@@ -375,7 +367,7 @@ The data layer follows clean architecture principles with repository abstraction
 
 ## KotlinX Serialization
 
-Kotlinx Serialization is the primary JSON library. 
+Kotlinx Serialization is the primary JSON library.
 It is chosen for its Kotlin-first design, compile-time safety, and Multiplatform readiness, offering better integration with Kotlin features like default values compared to Java-centric alternatives like Moshi or GSON.
 
 ## Domain Layer
@@ -427,7 +419,7 @@ class ResolveGpsLocationUseCase @Inject constructor(
                 is CurrentLocationState.Available -> resolveLocation(state.coordinates)
               }
           }
-    
+
     private fun resolveLocation(coordinates: Coordinates): Flow<GpsResultState> = flow {
         emit(GpsResultState.Loading)
         val result = geocodingRepository.reverseGeocode(coordinates)

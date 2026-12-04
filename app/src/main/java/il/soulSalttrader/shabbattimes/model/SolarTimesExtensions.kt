@@ -1,35 +1,11 @@
 package il.soulSalttrader.shabbattimes.model
 
-import il.soulSalttrader.shabbattimes.common.constants.DateTimeFormatters.API_DATE_PARSER
-import il.soulSalttrader.shabbattimes.common.parseRollingOver
-import il.soulSalttrader.shabbattimes.network.dto.SolarTimesResultDto
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
-
-fun SolarTimesResultDto.toDomain(): SolarTimes {
-    val localDate = LocalDate.parse(date, API_DATE_PARSER)
-    val zoneOffset = ZoneOffset.ofTotalSeconds(utcOffsetMinutes * 60)
-
-    val sunsetInstant = parseRollingOver(
-        raw = sunset,
-        date = localDate,
-        zoneOffset = zoneOffset,
-        referenceInstant = null,
-    )
-
-    return SolarTimes(
-        date = localDate,
-        sunset = sunsetInstant,
-        dusk = parseRollingOver(dusk, localDate, zoneOffset, sunsetInstant),
-        nauticalTwilightEnd = parseRollingOver(nauticalTwilightEnd, localDate, zoneOffset, sunsetInstant),
-        zoneOffset = zoneOffset,
-    )
-}
 
 fun SolarTimes.resolveCandleLighting(
     preferences: ShabbatPreferences,

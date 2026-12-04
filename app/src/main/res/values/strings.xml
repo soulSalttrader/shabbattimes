@@ -169,4 +169,7 @@
 
     <string name="batch_partial_failure">Couldn\'t update %1$d of %2$d items</string>
     <string name="batch_all_failed_mixed">Several errors occurred</string>
+
+    <string name="error_rate_limited">Too many requests. Please try again in a minute.</string>
+    <string name="error_rate_limited_in">Too many requests. Try again in %1$d seconds.</string>
 </resources>

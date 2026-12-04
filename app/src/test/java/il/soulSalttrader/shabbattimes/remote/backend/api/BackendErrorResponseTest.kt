@@ -152,4 +152,17 @@ class BackendErrorResponseTest : FunSpec({
             shouldThrow<BackendException.Timeout> { backendCall { probeApi(server, client).probe() } }
         }
     }
+
+    context("successful status with a body that breaks the contract") {
+        mapOf(
+            "unexpected object" to """{"unexpected": true}""",
+            "missing data"      to """{"code": "X", "message": "m"}""",
+            "not json"          to "<html>maintenance</html>",
+            "empty body"        to "",
+        ).forEach { (name, body) ->
+            test("should map a 200 with $name to InvalidResponse") {
+                failureFor(200, body).shouldBeInstanceOf<BackendException.InvalidResponse>()
+            }
+        }
+    }
 })

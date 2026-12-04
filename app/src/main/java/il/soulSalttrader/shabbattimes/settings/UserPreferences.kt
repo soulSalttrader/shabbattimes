@@ -18,7 +18,6 @@ class UserPreferences @Inject constructor(
     companion object {
         val CANDLE_OFFSET_KEY = stringPreferencesKey("candle_lighting_offset")
         val HAVDALAH_CRITERION_KEY = stringPreferencesKey("havdalah_criterion")
-        const val DEFAULT_TIME_FORMAT = 24
     }
 
     fun shabbatPreferences(): Flow<ShabbatPreferences> =
