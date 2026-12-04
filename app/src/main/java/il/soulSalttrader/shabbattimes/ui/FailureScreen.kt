@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import il.soulSalttrader.shabbattimes.R
+import il.soulSalttrader.shabbattimes.common.userMessage
+import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
 import il.soulSalttrader.shabbattimes.ui.uiIcon.IconTextButton
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIcon
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIconImage
@@ -53,7 +55,7 @@ fun FailureScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = cause?.message ?: "Unknown error",
+                text = cause.userMessage().asString(),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.tertiary,
@@ -74,8 +76,12 @@ fun FailureScreen(
 @Composable
 fun Preview(modifier: Modifier = Modifier) {
     FailureScreen(
-        modifier = Modifier,
-        cause = null,
+        cause = BackendException.ServiceProblem(
+            httpStatus = 503,
+            errorCode = "SERVICE_UNAVAILABLE",
+            retryable = true,
+            traceId = null,
+        ),
         onRetry = { /* no op */ },
     )
 }
