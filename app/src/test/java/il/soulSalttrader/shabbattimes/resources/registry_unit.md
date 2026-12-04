@@ -2,7 +2,7 @@
 
 ## Legend
 - ✅ Automated
-- 🖐️ Manual only  
+- 🖐️ Manual only
 - ⚠️ Known bug
 - ❓ Not implemented
 - 🔧 Unit test
@@ -224,7 +224,7 @@ PERM_CARD_S8
 | Presentation mapping    | ~ PERM_CARD_S8_UI_1 - should return None for Requesting | ✅ |
 
 ## SCENARIO: Card click with DeniedRationale permission has no action
-PERM_CARD_S9 
+PERM_CARD_S9
 
 | Layer | Slug                                                       | Status |
 |-------|------------------------------------------------------------|--|
@@ -448,16 +448,6 @@ SOLAR-BI-SEARCH_S1
 | Calculator | ~ SOLAR-BI-SEARCH_S1_4 - Evening Civil Twilight (6°) - March Equinox Prague | ✅      |
 | Calculator | ~ SOLAR-BI-SEARCH_S1_5 - Evening Nautical Twilight (12°) - Summer Solstice Gdansk | ✅      |
 | Calculator | ~ SOLAR-BI-SEARCH_S1_6 - Evening Nautical Twilight (12°) - Summer Solstice Riga (White Nights) | ✅      |
-
----
-
-## SCENARIO: SolarTimesResultDto.toDomain()
-PARSER_DATE_S1
-
-| Layer  | Slug                                                                                | Status |
-|--------|-------------------------------------------------------------------------------------|--|
-| Parser | ~ PARSER_DATE_S1_1 - handle empty strings by returning null instants | ✅ |
-| Parser | ~ PARSER_DATE_S1_2 - should parse valid times correctly | ✅ |
 
 ---
 
