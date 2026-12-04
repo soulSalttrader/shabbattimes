@@ -32,6 +32,7 @@ Later versions were renumbered from the original tags.
 
 - Updated AGP, Kotlin, Hilt, and Gradle wrapper
 - Updated project dependencies and SDK configuration
+- Migrated solar times repository to Ktor backend API
 
 ### Added
 

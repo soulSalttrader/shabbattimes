@@ -1,7 +1,8 @@
 package il.soulSalttrader.shabbattimes.remote.backend
 
-import il.soulSalttrader.shabbattimes.remote.backend.api.BackendSuccessResponse
 import il.soulSalttrader.shabbattimes.network.JsonConfig
+import il.soulSalttrader.shabbattimes.remote.backend.api.BackendSuccessResponse
+import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -53,4 +54,24 @@ internal object ContractFixtures {
 
 
     fun byName(name: String) = all().single { it.name == name }
+}
+
+internal fun testRetrofit(server: MockWebServer, client: OkHttpClient = OkHttpClient()): Retrofit =
+    Retrofit.Builder()
+        .baseUrl(server.url("/"))
+        .client(client)
+        .addConverterFactory(JsonConfig.json.asConverterFactory("application/json".toMediaType()))
+        .build()
+
+internal fun MockWebServer.enqueueJson(status: Int, body: String, vararg headers: Pair<String, String>) {
+    enqueue(
+        MockResponse.Builder().code(status).addHeader("Content-Type", "application/json")
+            .apply { headers.forEach { (k, v) -> addHeader(k, v) } }
+            .body(body).build()
+    )
+}
+
+internal fun MockWebServer.enqueueFixture(name: String) {
+    val fixture = ContractFixtures.byName(name)
+    enqueueJson(fixture.status, fixture.body.toString())
 }

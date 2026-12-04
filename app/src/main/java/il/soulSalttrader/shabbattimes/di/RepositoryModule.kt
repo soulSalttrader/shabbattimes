@@ -15,8 +15,6 @@ import il.soulSalttrader.shabbattimes.repository.GpsLocationRepositoryImpl
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryInMemory
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepositoryImpl
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepositoryImpl
 import il.soulSalttrader.shabbattimes.settings.UserPreferences
@@ -53,13 +51,6 @@ abstract class RepositoryModule {
             geoapifyService: GeoapifyService,
             dispatcher: CoroutineDispatcher,
         ): GeocodingRepository = GeocodingRepositoryImpl(geoapifyService, dispatcher)
-
-        @Provides
-        @Singleton
-        fun provideSolarTimesRepository(
-            apiService: SolarTimesService,
-            dispatcher: CoroutineDispatcher,
-        ): SolarTimesRepository = SolarTimesRepositoryImpl(apiService, dispatcher)
 
         @Provides
         @Singleton

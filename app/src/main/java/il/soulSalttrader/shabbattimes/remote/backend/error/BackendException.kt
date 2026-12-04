@@ -1,7 +1,6 @@
 package il.soulSalttrader.shabbattimes.remote.backend.error
 
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendFieldError
-import kotlin.collections.joinToString
 
 internal sealed class BackendException(
     message: String,
@@ -36,4 +35,5 @@ internal sealed class BackendException(
     class Timeout(cause: Throwable) : BackendException("timeout", cause)
     class Network(cause: Throwable) : BackendException("network error", cause)
     class Unexpected(cause: Throwable) : BackendException("unexpected", cause)
+    class InvalidResponse(cause: Throwable) : BackendException("invalid response", cause)
 }
