@@ -27,7 +27,7 @@ class NetworkCallbackFlowTest {
         )
 
         val emissions = mutableListOf<Boolean>()
-        val job = launch { observer.isConnected.toList(emissions) }
+        val job = launch { observer.hasInternetAccess.toList(emissions) }
         runCurrent() // the collector subscribe before emitting
 
         sourceFlow.emit(true)

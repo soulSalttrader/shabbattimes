@@ -10,7 +10,7 @@ import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.ShabbatResultState
 import il.soulSalttrader.shabbattimes.model.toUnavailabilityWarning
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.network.observer.NetworkObserver
+import il.soulSalttrader.shabbattimes.network.observer.InternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.toBatchOutcome
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
@@ -55,14 +55,14 @@ class ShabbatViewModel @Inject constructor(
     observeGpsLocationUseCase: ObserveGpsLocationUseCase,
     userPreferencesRepository: UserPreferencesRepository,
     permissionRepository: PermissionRepository,
-    networkConnectivityObserver: NetworkObserver,
+    internetAccessObserver: InternetAccessObserver,
     oneTimeMessageTracker: OneTimeMessageTracker,
 ) : BaseViewModel(oneTimeMessageTracker) {
     private val reloadTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     init {
         viewModelScope.launch {
-            networkConnectivityObserver.isConnected
+            internetAccessObserver.hasInternetAccess
                 .distinctUntilChanged()
                 .drop(1)
                 .collect { connected ->
@@ -100,7 +100,7 @@ class ShabbatViewModel @Inject constructor(
             successes.toUnavailabilityWarning()?.let { message ->
                 emitOnce(OneTimeMessage.UNAVAILABLE_TIME_WARNING, UiEffect.ShowSnackBar(message))
             }
-            val online = networkConnectivityObserver.isConnected.first()
+            val online = internetAccessObserver.hasInternetAccess.first()
             emitBatchOutcome(results.toBatchOutcome { it.userMessage(online) })
 
             emit(successes)

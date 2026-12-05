@@ -5,7 +5,7 @@ import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.gpsLocation
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
-import il.soulSalttrader.shabbattimes.network.FakeNetworkObserver
+import il.soulSalttrader.shabbattimes.network.observer.FakeInternetAccessObserver
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
@@ -36,7 +36,7 @@ import kotlinx.coroutines.test.setMain
 @OptIn(ExperimentalCoroutinesApi::class, ExperimentalKotest::class)
 class ShabbatViewModelTest : DescribeSpec({
     lateinit var removeLocationUseCase: RemoveSavedLocationUseCase
-    lateinit var fakeNetwork: FakeNetworkObserver
+    lateinit var fakeNetwork: FakeInternetAccessObserver
     lateinit var vm: ShabbatViewModel
     lateinit var getHalachicTimesUseCase: GetHalachicTimesUseCase
     lateinit var fakeSolarTimesRepository: FakeSolarTimesRepository
@@ -46,7 +46,7 @@ class ShabbatViewModelTest : DescribeSpec({
 
     beforeTest {
         removeLocationUseCase = mockk(relaxed = true)
-        fakeNetwork = FakeNetworkObserver(initialConnected = false)
+        fakeNetwork = FakeInternetAccessObserver(initialConnected = false)
         fakeSolarTimesRepository = FakeSolarTimesRepository()
         shabbatCalendar = mockk(relaxed = true)
         havdalahCalculator = mockk(relaxed = true)
@@ -70,7 +70,7 @@ class ShabbatViewModelTest : DescribeSpec({
             observeGpsLocationUseCase = mockk(relaxed = true),
             userPreferencesRepository = userPreferencesRepository,
             permissionRepository = mockk(relaxed = true),
-            networkConnectivityObserver = fakeNetwork,
+            internetAccessObserver = fakeNetwork,
             oneTimeMessageTracker = mockk(relaxed = true),
         )
     }
