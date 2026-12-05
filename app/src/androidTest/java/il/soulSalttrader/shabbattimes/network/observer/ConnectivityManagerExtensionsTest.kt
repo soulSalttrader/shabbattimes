@@ -23,7 +23,7 @@ class ConnectivityManagerExtensionsTest {
         every { connectivityManager.getNetworkCapabilities(any()) } returns null
 
         val job = launch {
-            connectivityManager.networkCallbackFlow().collect { }
+            connectivityManager.internetAccessFlow().collect { }
         }
 
         runCurrent()

@@ -16,14 +16,14 @@ import kotlinx.coroutines.test.runTest
 
 /**
  * [ConnectivityManagerFlowSource] exists specifically to wrap the
- * [ConnectivityManager.networkCallbackFlow] extension function behind an
+ * [ConnectivityManager.internetAccessFlow] extension function behind an
  * injectable interface ([ConnectivityFlowSource]), so that consumers like
  * [NetworkConnectivityObserver] can be unit tested with a plain fake instead
  * of needing static mocking themselves.
  *
  * This test verifies that thin wrapper's one job — delegation — which means
  * it's the one place that still needs to reach for [mockkStatic], since
- * [networkCallbackFlow] is a top-level extension function and can't be
+ * [internetAccessFlow] is a top-level extension function and can't be
  * mocked as a regular member via [mockk].
  *
  * `mockkStatic` is intentionally scoped to just this class rather than used
@@ -44,14 +44,14 @@ class ConnectivityManagerFlowSourceTest {
         // regular member call, so mockkStatic is the only option here.
         // Scoped narrowly to this one function reference (not the whole file)
         // to keep the static-mock surface as small as possible.
-        mockkStatic(ConnectivityManager::networkCallbackFlow)
+        mockkStatic(ConnectivityManager::internetAccessFlow)
     }
 
     @After
     fun tearDown() {
         // Always unregister to avoid leaking this static mock into other
         // tests in the suite (mockkStatic is process-global, not test-scoped).
-        unmockkStatic(ConnectivityManager::networkCallbackFlow)
+        unmockkStatic(ConnectivityManager::internetAccessFlow)
     }
 
     @Test
@@ -59,14 +59,14 @@ class ConnectivityManagerFlowSourceTest {
         val expectedFlow = flowOf(true, false)
         val connectivityManager = mockk<ConnectivityManager>()
 
-        every { connectivityManager.networkCallbackFlow() } returns expectedFlow
+        every { connectivityManager.internetAccessFlow() } returns expectedFlow
 
         val source = ConnectivityManagerFlowSource(connectivityManager)
 
         assertEquals(listOf(true, false), source.observe().toList())
         verify(exactly = 1) {
             @Suppress("UnusedFlow")
-            connectivityManager.networkCallbackFlow()
+            connectivityManager.internetAccessFlow()
         }
     }
 }
