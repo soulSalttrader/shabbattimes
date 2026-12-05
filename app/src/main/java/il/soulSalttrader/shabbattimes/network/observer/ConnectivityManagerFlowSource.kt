@@ -7,5 +7,5 @@ import kotlinx.coroutines.flow.Flow
 class ConnectivityManagerFlowSource @Inject constructor(
     private val connectivityManager: ConnectivityManager,
 ) : ConnectivityFlowSource {
-    override fun observe(): Flow<Boolean> = connectivityManager.networkCallbackFlow()
+    override fun observe(): Flow<Boolean> = connectivityManager.internetAccessFlow()
 }
