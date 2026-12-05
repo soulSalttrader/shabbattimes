@@ -21,7 +21,7 @@ class NetworkCallbackFlowTest {
             override fun observe(): Flow<Boolean> = sourceFlow
         }
 
-        val observer = NetworkConnectivityObserver(
+        val observer = DebouncedInternetAccessObserver(
             connectivityFlowSource = fakeSource,
             scope = backgroundScope,
         )

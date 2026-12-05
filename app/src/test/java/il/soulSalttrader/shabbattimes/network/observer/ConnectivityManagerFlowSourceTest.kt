@@ -18,7 +18,7 @@ import kotlinx.coroutines.test.runTest
  * [ConnectivityManagerFlowSource] exists specifically to wrap the
  * [ConnectivityManager.internetAccessFlow] extension function behind an
  * injectable interface ([ConnectivityFlowSource]), so that consumers like
- * [NetworkConnectivityObserver] can be unit tested with a plain fake instead
+ * [DebouncedInternetAccessObserver] can be unit tested with a plain fake instead
  * of needing static mocking themselves.
  *
  * This test verifies that thin wrapper's one job — delegation — which means
