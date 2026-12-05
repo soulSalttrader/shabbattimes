@@ -10,7 +10,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.network.observer.ConnectivityFlowSource
 import il.soulSalttrader.shabbattimes.network.observer.ConnectivityManagerFlowSource
-import il.soulSalttrader.shabbattimes.network.observer.NetworkConnectivityObserver
+import il.soulSalttrader.shabbattimes.network.observer.DebouncedInternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.observer.NetworkObserver
 import jakarta.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -36,5 +36,5 @@ object NetworkConnectivityObserverModule {
     fun provideNetworkObserver(
         connectivityFlowSource: ConnectivityFlowSource,
         @ApplicationScope scope: CoroutineScope,
-    ): NetworkObserver = NetworkConnectivityObserver(connectivityFlowSource, scope)
+    ): NetworkObserver = DebouncedInternetAccessObserver(connectivityFlowSource, scope)
 }
