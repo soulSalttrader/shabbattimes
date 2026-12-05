@@ -22,17 +22,17 @@ import kotlinx.coroutines.flow.conflate
  *
  * Requires minSdk >= 26 (the `onCapabilitiesChanged` ordering guarantee above).
  */
-internal fun ConnectivityManager.networkCallbackFlow(): Flow<Boolean> = callbackFlow {
+internal fun ConnectivityManager.internetAccessFlow(): Flow<Boolean> = callbackFlow {
     // The callback stays silent when there is no default network at all, so seed that case.
     // Seeding *before* registering means a fresher callback value can never be overwritten by a stale seed.
-    trySend(getNetworkCapabilities(activeNetwork).isOnline())
+    trySend(getNetworkCapabilities(activeNetwork).hasValidatedInternet())
 
     val callback = object : NetworkCallback() {
         override fun onCapabilitiesChanged(
             network: Network,
             networkCapabilities: NetworkCapabilities,
         ) {
-            trySend(networkCapabilities.isOnline())
+            trySend(networkCapabilities.hasValidatedInternet())
         }
 
         override fun onLost(network: Network) {
