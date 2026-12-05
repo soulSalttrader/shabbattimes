@@ -17,12 +17,12 @@ class NetworkCallbackFlowTest {
     @Test
     fun `NETWORK_S4_2 - should emit distinct debounced values and replay last value to new subscribers`() = runTest {
         val sourceFlow = MutableSharedFlow<Boolean>(replay = 0)
-        val fakeSource = object : ConnectivityFlowSource {
+        val fakeSource = object : InternetAccessSource {
             override fun observe(): Flow<Boolean> = sourceFlow
         }
 
         val observer = DebouncedInternetAccessObserver(
-            connectivityFlowSource = fakeSource,
+            source = fakeSource,
             scope = backgroundScope,
         )
 

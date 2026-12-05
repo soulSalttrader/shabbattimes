@@ -8,8 +8,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import il.soulSalttrader.shabbattimes.network.observer.ConnectivityFlowSource
-import il.soulSalttrader.shabbattimes.network.observer.ConnectivityManagerFlowSource
+import il.soulSalttrader.shabbattimes.network.observer.InternetAccessSource
+import il.soulSalttrader.shabbattimes.network.observer.ConnectivityManagerInternetAccessSource
 import il.soulSalttrader.shabbattimes.network.observer.DebouncedInternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.observer.NetworkObserver
 import jakarta.inject.Singleton
@@ -29,12 +29,12 @@ object NetworkConnectivityObserverModule {
     @Provides
     fun provideConnectivityFlowSource(
         connectivityManager: ConnectivityManager,
-    ): ConnectivityFlowSource = ConnectivityManagerFlowSource(connectivityManager)
+    ): InternetAccessSource = ConnectivityManagerInternetAccessSource(connectivityManager)
 
     @Singleton
     @Provides
     fun provideNetworkObserver(
-        connectivityFlowSource: ConnectivityFlowSource,
+        source: InternetAccessSource,
         @ApplicationScope scope: CoroutineScope,
-    ): NetworkObserver = DebouncedInternetAccessObserver(connectivityFlowSource, scope)
+    ): NetworkObserver = DebouncedInternetAccessObserver(source, scope)
 }

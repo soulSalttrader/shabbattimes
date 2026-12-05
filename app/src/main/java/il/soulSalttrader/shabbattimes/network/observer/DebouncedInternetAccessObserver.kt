@@ -14,12 +14,12 @@ import kotlinx.coroutines.flow.shareIn
 
 @Singleton
 class DebouncedInternetAccessObserver @Inject constructor(
-    connectivityFlowSource: ConnectivityFlowSource,
+    source: InternetAccessSource,
     @param:ApplicationScope private val scope: CoroutineScope,
 ) : NetworkObserver {
 
     @OptIn(FlowPreview::class)
-    override val isConnected: Flow<Boolean> = connectivityFlowSource
+    override val isConnected: Flow<Boolean> = source
         .observe()
         .debounce(DEBOUNCE_MS.milliseconds)
         // Must come AFTER debounce: a dip that settles back to the previous value
