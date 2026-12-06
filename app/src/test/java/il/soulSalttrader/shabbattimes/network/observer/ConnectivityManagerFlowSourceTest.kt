@@ -15,10 +15,10 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 
 /**
- * [ConnectivityManagerFlowSource] exists specifically to wrap the
+ * [ConnectivityManagerInternetAccessSource] exists specifically to wrap the
  * [ConnectivityManager.internetAccessFlow] extension function behind an
- * injectable interface ([ConnectivityFlowSource]), so that consumers like
- * [NetworkConnectivityObserver] can be unit tested with a plain fake instead
+ * injectable interface ([InternetAccessSource]), so that consumers like
+ * [DebouncedInternetAccessObserver] can be unit tested with a plain fake instead
  * of needing static mocking themselves.
  *
  * This test verifies that thin wrapper's one job — delegation — which means
@@ -34,7 +34,7 @@ import kotlinx.coroutines.test.runTest
  * Keeping it contained to this single delegation
  * test — with strict setUp/tearDown pairing — means the blast radius of
  * that risk is as small as possible, and every other test in the network
- * layer can rely on the [ConnectivityFlowSource] fake instead of touching
+ * layer can rely on the [InternetAccessSource] fake instead of touching
  * static mocking at all.
  */
 class ConnectivityManagerFlowSourceTest {
@@ -61,7 +61,7 @@ class ConnectivityManagerFlowSourceTest {
 
         every { connectivityManager.internetAccessFlow() } returns expectedFlow
 
-        val source = ConnectivityManagerFlowSource(connectivityManager)
+        val source = ConnectivityManagerInternetAccessSource(connectivityManager)
 
         assertEquals(listOf(true, false), source.observe().toList())
         verify(exactly = 1) {
