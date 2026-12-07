@@ -21,11 +21,11 @@ fun Throwable?.userMessage(
 
     is BackendException.Timeout         -> UiText.Resource(R.string.error_timeout)
     is BackendException.Network         -> UiText.Resource(
-        if (isOnline) R.string.error_server_connection else R.string.error_no_internet,
+        if (isOnline) R.string.error_no_server_connection else R.string.error_no_internet_connection,
     )
     is BackendException.InvalidRequest  -> UiText.Resource(R.string.error_invalid_request)
     is BackendException.Unexpected      -> UiText.Resource(R.string.error_unknown)
-    is IOException                      -> UiText.Resource(R.string.error_no_internet)
+    is IOException                      -> UiText.Resource(R.string.error_no_internet_connection)
     is TimeoutException                 -> UiText.Resource(R.string.error_timeout)
     is HttpException                    -> UiText.Resource(R.string.error_server)
     null                                -> UiText.Resource(R.string.error_unknown)
