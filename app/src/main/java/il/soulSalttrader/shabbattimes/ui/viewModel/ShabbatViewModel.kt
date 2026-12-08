@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import il.soulSalttrader.shabbattimes.R
+import il.soulSalttrader.shabbattimes.common.pairwise
 import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.di.Persisted
@@ -10,8 +11,12 @@ import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.ShabbatResultState
 import il.soulSalttrader.shabbattimes.model.toUnavailabilityWarning
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.network.observer.InternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.toBatchOutcome
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionObserver
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.BackendUnreachable
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.Connected
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.NoInternet
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
@@ -20,6 +25,7 @@ import il.soulSalttrader.shabbattimes.settings.OneTimeMessage
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
+import il.soulSalttrader.shabbattimes.ui.effect.UiEffect.ShowToast
 import il.soulSalttrader.shabbattimes.ui.event.ShabbatEvent
 import il.soulSalttrader.shabbattimes.ui.event.UiEvent
 import il.soulSalttrader.shabbattimes.ui.shabbat.ShabbatUiState
@@ -35,9 +41,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onStart
@@ -55,23 +59,31 @@ class ShabbatViewModel @Inject constructor(
     observeGpsLocationUseCase: ObserveGpsLocationUseCase,
     userPreferencesRepository: UserPreferencesRepository,
     permissionRepository: PermissionRepository,
-    internetAccessObserver: InternetAccessObserver,
+    backendConnectionObserver: BackendConnectionObserver,
     oneTimeMessageTracker: OneTimeMessageTracker,
 ) : BaseViewModel(oneTimeMessageTracker) {
     private val reloadTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
+    // null = "no status yet" (the first probe is still running).
+    // The observer itself deliberately has no initial value.
+    private val connectionStatus: StateFlow<BackendConnectionStatus?> =
+        backendConnectionObserver.status
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = null,
+            )
+
     init {
         viewModelScope.launch {
-            internetAccessObserver.hasInternetAccess
-                .distinctUntilChanged()
-                .drop(1)
-                .collect { connected ->
-                    when (connected) {
-                        true -> emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.restored_internet)))
-                        else -> emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.error_no_internet)))
-                    }
+            connectionStatus
+                .filterNotNull()
+                .pairwise() // the first status only seeds "previous": nothing to announce yet
+                .collect { (previous, current) ->
+                    connectionChangeMessage(previous, current)?.let { emitEffect(ShowToast(it)) }
 
-                    if (connected) {
+                    // Reload on every transition INTO Connected: internet came back, or the backend did.
+                    if (current == Connected) {
                         reloadTrigger.tryEmit(Unit)
                     }
                 }
@@ -100,15 +112,15 @@ class ShabbatViewModel @Inject constructor(
             successes.toUnavailabilityWarning()?.let { message ->
                 emitOnce(OneTimeMessage.UNAVAILABLE_TIME_WARNING, UiEffect.ShowSnackBar(message))
             }
-            val online = internetAccessObserver.hasInternetAccess.first()
-            emitBatchOutcome(results.toBatchOutcome { it.userMessage(online) })
+            val connection = connectionStatus.value // BackendConnectionStatus?, null = not known yet
+            emitBatchOutcome(results.toBatchOutcome { it.userMessage(connection) })
 
             emit(successes)
         }
     }
         .catch { cause ->
             dispatch(ShabbatEvent.ShabbatEntryLoadFailed(cause))
-            emitEffect(UiEffect.ShowToast(cause.userMessage()))
+            emitEffect(ShowToast(cause.userMessage()))
             emit(emptyList())
         }
         .stateIn(
@@ -163,6 +175,27 @@ class ShabbatViewModel @Inject constructor(
     private fun handleDeleteLocation(event: ShabbatEvent.LocationDeleted) {
         viewModelScope.launch {
             removeLocationUseCase(event.savedLocation, event.isCurrent)
+        }
+    }
+}
+
+/**
+ * The text to announce when the connection moves from [previous] to [current], or null when there is
+ * nothing to say.
+ */
+internal fun connectionChangeMessage(
+    previous: BackendConnectionStatus,
+    current: BackendConnectionStatus,
+): UiText? {
+    if (previous == current) return null
+
+    return when (current) {
+        NoInternet -> UiText.Resource(R.string.error_no_internet_connection)
+        BackendUnreachable -> UiText.Resource(R.string.error_no_server_connection)
+        Connected -> when (previous) {
+            NoInternet -> UiText.Resource(R.string.restored_internet_connection)
+            BackendUnreachable -> UiText.Resource(R.string.restored_server_connection)
+            Connected -> null
         }
     }
 }
