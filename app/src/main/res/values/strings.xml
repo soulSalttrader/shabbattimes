@@ -154,8 +154,8 @@
     <string name="error_unexpected">Unexpected error</string>
     <string name="error_times_failed">Some times failed to load</string>
     <string name="error_something_went_wrong">Oops! Something went wrong</string>
-    <string name="error_no_internet">You\'re offline</string>
-    <string name="error_server_connection">Couldn\'t connect to the server. Please try again later</string>
+    <string name="error_no_internet_connection">You\'re offline</string>
+    <string name="error_no_server_connection">Couldn\'t connect to the server.</string>
     <string name="error_critical_failure">Something went wrong</string>
     <string name="error_no_results">No results found</string>
     <string name="error_unauthorized">Session expired, please sign in again</string>
@@ -166,7 +166,8 @@
     <string name="error_invalid_request">Invalid request, please try again</string>
     <string name="error_invalid_date">Invalid date, please try again</string>
 
-    <string name="restored_internet">Back online</string>
+    <string name="restored_internet_connection">Back online</string>
+    <string name="restored_server_connection">Connected to the server</string>
 
     <string name="batch_partial_failure">Couldn\'t update %1$d of %2$d items</string>
     <string name="batch_all_failed_mixed">Several errors occurred</string>

@@ -6,6 +6,7 @@ The project follows modern Android practices with a focus on MVI, Clean Architec
 ## Chapters
 
 - [Backend client](architecture/backend-client.md): Architecture and implementation of the app's communication with the Ktor backend.
+- [Backend connection status](architecture/backend-connection-status.md): Architecture and implementation of the app's backend connection monitoring.
 - [Core Architecture](architecture/core-architecture.md): UI patterns, DI, Data/Domain layers, and Use Cases.
 - [Current Location & Persistence](architecture/current-location-feature.md): GPS detection logic, Room database structure, and repository strategies.
 - [Date & Time Handling](architecture/date-time-handling.md): Parsers, formatters, and utility extensions for temporal accuracy.
