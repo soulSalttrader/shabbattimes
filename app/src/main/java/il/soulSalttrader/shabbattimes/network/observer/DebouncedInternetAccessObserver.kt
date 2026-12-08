@@ -27,7 +27,10 @@ class DebouncedInternetAccessObserver @Inject constructor(
         .distinctUntilChanged()
         .shareIn(
             scope = scope,
-            started = WhileSubscribed(STOP_TIMEOUT_MS),
+            started = WhileSubscribed(
+                stopTimeoutMillis = STOP_TIMEOUT_MS,
+                replayExpirationMillis = 0,
+            ),
             replay = 1,
         )
 
