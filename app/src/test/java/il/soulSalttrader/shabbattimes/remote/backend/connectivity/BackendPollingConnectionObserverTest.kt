@@ -180,7 +180,13 @@ class BackendPollingConnectionObserverTest : FunSpec({
 private class PollingConnectionFixture(scope: CoroutineScope) {
     val network = FakeInternetAccessObserver()
     val server = FakeBackendReachabilityChecker()
-    val observer = BackendPollingConnectionObserver(network, server, scope)
+    val probeRequests = BackendProbeRequests()
+    val observer = BackendPollingConnectionObserver(
+        networkObserver = network,
+        backendReachability = server,
+        probeRequests = probeRequests,
+        scope = scope,
+    )
 }
 
 private fun connectionTest(block: suspend TestScope.(PollingConnectionFixture) -> Unit) = runTest {

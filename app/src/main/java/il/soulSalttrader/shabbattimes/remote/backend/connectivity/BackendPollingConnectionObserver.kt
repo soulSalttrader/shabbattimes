@@ -2,6 +2,9 @@ package il.soulSalttrader.shabbattimes.remote.backend.connectivity
 
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.network.observer.InternetAccessObserver
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -12,24 +15,23 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.shareIn
-import javax.inject.Inject
-import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Layers "can we reach OUR server" on top of "does the device have internet":
+ * Layers "can we reach our server?" on top of "does the device have internet access?"
  *
- *  - no internet            -> [BackendConnectionStatus.NoInternet], the server is not probed at all
- *  - internet, probe fails  -> [BackendConnectionStatus.BackendUnreachable], re-probed quickly
- *  - internet, probe passes -> [BackendConnectionStatus.Connected], re-probed slowly
+ * - No internet: [BackendConnectionStatus.NoInternet]; the server is not probed.
+ * - Internet, probe fails: [BackendConnectionStatus.BackendUnreachable]; probe frequently.
+ * - Internet, probe succeeds: [BackendConnectionStatus.Connected]; probe less frequently.
  *
- * Probing only runs while someone collects [status] (plus a short grace period).
+ * Probing runs only while [status] has active collectors, plus a short grace period.
  */
 @Singleton
 internal class BackendPollingConnectionObserver @Inject constructor(
     networkObserver: InternetAccessObserver,
     private val backendReachability: BackendReachabilityChecker,
-    @param:ApplicationScope scope: CoroutineScope,
+    private val probeRequests: BackendProbeRequests,
+    @ApplicationScope scope: CoroutineScope,
 ) : BackendConnectionObserver {
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -44,23 +46,33 @@ internal class BackendPollingConnectionObserver @Inject constructor(
             scope = scope,
             started = SharingStarted.WhileSubscribed(
                 stopTimeoutMillis = STOP_TIMEOUT_MS,
-                // Do not replay a status that may be minutes old to a new collector.
+                // Do not replay a status that may be minutes old to a new collector...
                 replayExpirationMillis = 0,
             ),
+            // ...but DO replay the latest one while sharing is active: the status only emits on change.
             replay = 1,
         )
 
     private fun pollBackendStatus(): Flow<BackendConnectionStatus> = flow {
+        probeRequests.discardPending()
+
         while (true) {
             val reachable = backendReachability.isReachable()
             emit(if (reachable) BackendConnectionStatus.Connected else BackendConnectionStatus.BackendUnreachable)
-            delay(if (reachable) HEALTHY_POLL_INTERVAL else UNREACHABLE_POLL_INTERVAL)
+
+            val interval = if (reachable) HEALTHY_POLL_INTERVAL else UNREACHABLE_POLL_INTERVAL
+            delay(MIN_PROBE_GAP)
+            withTimeoutOrNull(interval - MIN_PROBE_GAP) { probeRequests.awaitRequest() }
         }
     }
 
     internal companion object {
         val HEALTHY_POLL_INTERVAL = 30.seconds
         val UNREACHABLE_POLL_INTERVAL = 5.seconds
+
+        // Must stay below both intervals.
+        // A trailing probe after a burst of reports is at most this far away.
+        val MIN_PROBE_GAP = 2.seconds
         const val STOP_TIMEOUT_MS = 5_000L
     }
 }
