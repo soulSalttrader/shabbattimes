@@ -9,7 +9,12 @@ sealed interface UiText {
     data class Resource(
         @param:StringRes val id: Int,
         val args: List<Any> = emptyList(),
-    ) : UiText
+    ) : UiText {
+        constructor(pair: Pair<Int, List<Any>>) : this(
+            id = pair.first,
+            args = pair.second,
+        )
+    }
     data class Dynamic(val value: String) : UiText
 
     @Composable
