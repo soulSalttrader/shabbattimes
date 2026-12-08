@@ -44,6 +44,7 @@ Later versions were renumbered from the original tags.
 - Implemented core backend client and contract test infrastructure
 - Validated BackendApiConfig and increased client read timeout
 - Introduced suspendRunCatching and direct cause unwrapping in NetworkResult
+- Implemented backend connection status polling and transition handling
 
 ## [v0.12.4] - 2026-08-23
 
