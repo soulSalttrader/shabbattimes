@@ -3,6 +3,9 @@ package il.soulSalttrader.shabbattimes.remote.backend.api
 import retrofit2.Response
 import retrofit2.http.GET
 
+/** Shared with the failure-reporting interceptor, which must not react to the probe's own failures. */
+internal const val BACKEND_ALIVE_PATH = "/health/live"
+
 interface BackendHealthApi {
 
     /**
@@ -10,9 +13,7 @@ interface BackendHealthApi {
      * throwing HttpException, and the (empty) body is discarded.
      *
      * The leading slash resolves against the host ROOT and ignores any path in the Retrofit base URL.
-     * Keep it if `/health/live` is mounted at the root of the Ktor app; drop it if the route lives
-     * under the same prefix as the rest of the API (e.g. base URL `https://host/api/`).
      */
-    @GET("/health/live")
+    @GET(BACKEND_ALIVE_PATH)
     suspend fun alive(): Response<Unit>
 }
