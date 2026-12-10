@@ -8,6 +8,8 @@ import il.soulSalttrader.shabbattimes.BuildConfig
 import il.soulSalttrader.shabbattimes.Debug
 import il.soulSalttrader.shabbattimes.network.JsonConfig
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendApiConfig
+import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendProbeTrigger
+import il.soulSalttrader.shabbattimes.remote.backend.network.BackendFailureReportingInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendInstallationIdInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.createBackendHttpClient
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.BackendSolarTimesApi
@@ -33,8 +35,14 @@ internal object BackendModule {
     @Provides
     @Singleton
     @BackendOkHttp
-    internal fun provideBackendHttpClient(installationId: InstallationIdRepository): OkHttpClient =
-        createBackendHttpClient(Debug.enabled, BackendInstallationIdInterceptor(installationId))
+    internal fun provideBackendHttpClient(
+        installationId: InstallationIdRepository,
+        probeTrigger: BackendProbeTrigger,
+    ): OkHttpClient = createBackendHttpClient(
+        isDebug = Debug.enabled,
+        installationId = BackendInstallationIdInterceptor(installationId),
+        failureReporting = BackendFailureReportingInterceptor(probeTrigger),
+    )
 
     @Provides
     @Singleton
