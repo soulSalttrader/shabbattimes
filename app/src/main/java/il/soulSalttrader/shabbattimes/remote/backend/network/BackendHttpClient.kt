@@ -11,12 +11,14 @@ import java.util.concurrent.TimeUnit.SECONDS
 internal fun createBackendHttpClient(
     isDebug: Boolean,
     installationId: Interceptor,
+    failureReporting: Interceptor,
     logger: Logger = Logger.DEFAULT,
 ): OkHttpClient = OkHttpClient.Builder().apply {
     connectTimeout(10, SECONDS)
     readTimeout(25, SECONDS)
     callTimeout(30, SECONDS)
     addInterceptor(installationId)
+    addInterceptor(failureReporting)
 
     if (isDebug) {
         addInterceptor(

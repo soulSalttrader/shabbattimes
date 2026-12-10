@@ -98,10 +98,12 @@ class BackendPollingConnectionObserverSharingTest : FunSpec({
             runTest {
                 val source = FakeInternetAccessSource()
                 val backend = FakeBackendReachabilityChecker()
+                val probeRequests = BackendProbeRequests()
                 val observer = BackendPollingConnectionObserver(
                     networkObserver = DebouncedInternetAccessObserver(source, backgroundScope),
                     backendReachability = backend,
                     scope = backgroundScope,
+                    probeRequests = probeRequests,
                 )
 
                 source.emit(true)
@@ -129,10 +131,12 @@ private val STOP_TIMEOUT = BackendPollingConnectionObserver.STOP_TIMEOUT_MS.mill
 private class Fixture(scope: CoroutineScope) {
     val internet = FakeInternetAccessObserver(initialConnected = true)
     val backend = FakeBackendReachabilityChecker()
+    val probeRequests = BackendProbeRequests()
     val observer = BackendPollingConnectionObserver(
         networkObserver = internet,
         backendReachability = backend,
         scope = scope,
+        probeRequests = probeRequests,
     )
 }
 

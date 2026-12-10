@@ -45,6 +45,7 @@ Later versions were renumbered from the original tags.
 - Validated BackendApiConfig and increased client read timeout
 - Introduced suspendRunCatching and direct cause unwrapping in NetworkResult
 - Implemented backend connection status polling and transition handling
+- Triggered on-demand backend reachability probe on request failure
 
 ## [v0.12.4] - 2026-08-23
 
