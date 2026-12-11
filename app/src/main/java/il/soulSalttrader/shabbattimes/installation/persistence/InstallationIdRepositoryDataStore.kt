@@ -1,10 +1,11 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.installation.persistence
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import il.soulSalttrader.shabbattimes.di.InstallationStore
+import il.soulSalttrader.shabbattimes.installation.di.InstallationStore
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import kotlin.uuid.Uuid

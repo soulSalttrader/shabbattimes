@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.remote.backend.network
 
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendHeaders.INSTALLATION_ID_HEADER
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
 import okhttp3.Interceptor
 import okhttp3.Response
 import java.io.IOException

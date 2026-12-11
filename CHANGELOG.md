@@ -39,6 +39,7 @@ Later versions were renumbered from the original tags.
 - Expired replay buffer immediately on stop in DebouncedInternetAccessObserver
 - Extracted solar times providers into BackendSolarTimesModule
 - Migrated network connectivity module to InternetAccessModule using Binds
+- Extracted installation ID components to dedicated package structure
 
 ### Added
 

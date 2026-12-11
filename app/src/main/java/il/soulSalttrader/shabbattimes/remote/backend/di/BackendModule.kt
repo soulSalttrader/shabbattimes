@@ -6,13 +6,13 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.BuildConfig
 import il.soulSalttrader.shabbattimes.Debug
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
 import il.soulSalttrader.shabbattimes.network.JsonConfig
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendApiConfig
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendProbeTrigger
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendFailureReportingInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendInstallationIdInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.createBackendHttpClient
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
 import jakarta.inject.Singleton
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient

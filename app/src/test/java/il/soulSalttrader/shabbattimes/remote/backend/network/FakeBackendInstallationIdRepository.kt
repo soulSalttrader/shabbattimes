@@ -1,6 +1,6 @@
 package il.soulSalttrader.shabbattimes.remote.backend.network
 
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
 import kotlin.uuid.Uuid
 
 internal class FakeBackendInstallationIdRepository(
