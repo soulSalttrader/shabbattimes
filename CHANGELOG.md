@@ -37,6 +37,7 @@ Later versions were renumbered from the original tags.
 - Optimized connectivity observer to register default network callback
 - Reordered debounce before distinctUntilChanged in network observer
 - Expired replay buffer immediately on stop in DebouncedInternetAccessObserver
+- Extracted solar times providers into BackendSolarTimesModule
 
 ### Added
 
