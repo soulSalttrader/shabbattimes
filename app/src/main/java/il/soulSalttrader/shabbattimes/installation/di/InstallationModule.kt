@@ -9,10 +9,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import il.soulSalttrader.shabbattimes.di.InstallationStore
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
+import il.soulSalttrader.shabbattimes.installation.persistence.InstallationIdRepositoryDataStore
 import il.soulSalttrader.shabbattimes.installation.persistence.installationDataStore
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepositoryDataStore
 import jakarta.inject.Singleton
 
 @Module
