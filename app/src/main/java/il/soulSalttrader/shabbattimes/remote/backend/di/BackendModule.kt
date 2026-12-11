@@ -12,16 +12,12 @@ import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendProbeTr
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendFailureReportingInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendInstallationIdInterceptor
 import il.soulSalttrader.shabbattimes.remote.backend.network.createBackendHttpClient
-import il.soulSalttrader.shabbattimes.remote.backend.solartimes.BackendSolarTimesApi
-import il.soulSalttrader.shabbattimes.remote.backend.solartimes.BackendSolarTimesRepository
 import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import jakarta.inject.Singleton
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import kotlinx.coroutines.CoroutineDispatcher
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -53,16 +49,4 @@ internal object BackendModule {
             .client(client)
             .addConverterFactory(JsonConfig.json.asConverterFactory("application/json".toMediaType()))
             .build()
-
-    @Provides
-    @Singleton
-    fun provideBackendSolarTimesApi(@BackendRetrofit retrofit: Retrofit): BackendSolarTimesApi =
-        retrofit.create(BackendSolarTimesApi::class.java)
-
-    @Provides
-    @Singleton
-    internal fun provideBackendSolarTimesRepository(
-        api: BackendSolarTimesApi,
-        dispatcher: CoroutineDispatcher,
-    ): SolarTimesRepository = BackendSolarTimesRepository(api, dispatcher)
 }
