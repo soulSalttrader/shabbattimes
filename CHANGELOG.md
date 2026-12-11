@@ -38,6 +38,7 @@ Later versions were renumbered from the original tags.
 - Reordered debounce before distinctUntilChanged in network observer
 - Expired replay buffer immediately on stop in DebouncedInternetAccessObserver
 - Extracted solar times providers into BackendSolarTimesModule
+- Migrated network connectivity module to InternetAccessModule using Binds
 
 ### Added
 
