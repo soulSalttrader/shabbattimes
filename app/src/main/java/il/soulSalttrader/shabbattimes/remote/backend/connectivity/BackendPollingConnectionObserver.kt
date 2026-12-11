@@ -1,6 +1,7 @@
 package il.soulSalttrader.shabbattimes.remote.backend.connectivity
 
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
+import il.soulSalttrader.shabbattimes.lifecycle.AppForegroundObserver
 import il.soulSalttrader.shabbattimes.network.observer.InternetAccessObserver
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -11,6 +12,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -31,6 +33,7 @@ internal class BackendPollingConnectionObserver @Inject constructor(
     networkObserver: InternetAccessObserver,
     private val backendReachability: BackendReachabilityChecker,
     private val probeRequests: BackendProbeRequests,
+    private val appForeground: AppForegroundObserver,
     @ApplicationScope scope: CoroutineScope,
 ) : BackendConnectionObserver {
 
@@ -53,7 +56,15 @@ internal class BackendPollingConnectionObserver @Inject constructor(
             replay = 1,
         )
 
-    private fun pollBackendStatus(): Flow<BackendConnectionStatus> = flow {
+    // The probing loop only exists while the app is visible.
+    // Leaving the foreground cancels it (flatMapLatest), returning starts a fresh one, which probes immediately.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun pollBackendStatus(): Flow<BackendConnectionStatus> = appForeground.isInForeground
+        .distinctUntilChanged()
+        .flatMapLatest { inForeground -> if (inForeground) probeLoop() else emptyFlow() }
+
+    private fun probeLoop(): Flow<BackendConnectionStatus> = flow {
+        // A report made while nobody was probing (NoInternet, or the app in the background) is old news.
         probeRequests.discardPending()
 
         while (true) {
