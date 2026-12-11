@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.remote.backend.connectivity
 
+import il.soulSalttrader.shabbattimes.lifecycle.FakeAppForegroundObserver
 import il.soulSalttrader.shabbattimes.network.observer.FakeInternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.observer.advanceAndRun
 import il.soulSalttrader.shabbattimes.network.observer.collectValues
@@ -120,11 +121,13 @@ private class ObserverProbeFixture(scope: CoroutineScope) {
     val internet = FakeInternetAccessObserver(initialConnected = true)
     val backend = FakeBackendReachabilityChecker()
     val probeRequests = BackendProbeRequests()
+    val appForeground = FakeAppForegroundObserver()
     val observer = BackendPollingConnectionObserver(
         networkObserver = internet,
         backendReachability = backend,
         probeRequests = probeRequests,
         scope = scope,
+        appForeground = appForeground,
     )
 }
 

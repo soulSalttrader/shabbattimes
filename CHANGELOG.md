@@ -46,6 +46,7 @@ Later versions were renumbered from the original tags.
 - Introduced suspendRunCatching and direct cause unwrapping in NetworkResult
 - Implemented backend connection status polling and transition handling
 - Triggered on-demand backend reachability probe on request failure
+- Paused backend reachability polling while app is in the background
 
 ## [v0.12.4] - 2026-08-23
 

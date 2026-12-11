@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.remote.backend.connectivity
 
+import il.soulSalttrader.shabbattimes.lifecycle.FakeAppForegroundObserver
 import il.soulSalttrader.shabbattimes.network.observer.FakeInternetAccessObserver
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendHealthApi
 import il.soulSalttrader.shabbattimes.remote.backend.network.BackendFailureReportingInterceptor
@@ -41,11 +42,13 @@ class BackendProbeOnFailureEndToEndSpec : FunSpec({
         val retrofit = Retrofit.Builder().baseUrl(server.url("/")).client(client).build()
         val ping = retrofit.create(PingApi::class.java)
 
+        val appForeground = FakeAppForegroundObserver()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val observer = BackendPollingConnectionObserver(
             networkObserver = FakeInternetAccessObserver(initialConnected = true),
             backendReachability = BackendRetrofitReachabilityChecker(retrofit.create(BackendHealthApi::class.java)),
             probeRequests = probeRequests,
+            appForeground = appForeground,
             scope = scope,
         )
         val statuses = Channel<BackendConnectionStatus>(Channel.UNLIMITED)
