@@ -116,18 +116,14 @@ class ShabbatViewModel @Inject constructor(
             emitBatchOutcome(results.toBatchOutcome { it.userMessage(connection) })
 
             emit(successes)
+        }.catch { cause ->
+            emitEffect(ShowToast(cause.userMessage(connectionStatus.value)))
         }
-    }
-        .catch { cause ->
-            dispatch(ShabbatEvent.ShabbatEntryLoadFailed(cause))
-            emitEffect(ShowToast(cause.userMessage()))
-            emit(emptyList())
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList(),
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList(),
+    )
 
     private val _state: MutableStateFlow<ShabbatUiState> = MutableStateFlow(value = ShabbatUiState())
 

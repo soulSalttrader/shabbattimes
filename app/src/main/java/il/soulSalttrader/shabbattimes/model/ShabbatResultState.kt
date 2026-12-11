@@ -13,6 +13,4 @@ sealed interface ShabbatResultState : State {
     data object Empty : ShabbatResultState
     @Immutable
     data class Ready(val entries: ImmutableList<ShabbatEntry>) : ShabbatResultState
-    @Immutable
-    data class Failure(val cause: Throwable? = null) : ShabbatResultState
 }
