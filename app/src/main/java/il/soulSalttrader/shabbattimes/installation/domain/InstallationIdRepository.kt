@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.installation.domain
 
 import kotlin.uuid.Uuid
 

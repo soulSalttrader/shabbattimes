@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.di
+package il.soulSalttrader.shabbattimes.installation.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -9,8 +9,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepository
-import il.soulSalttrader.shabbattimes.repository.InstallationIdRepositoryDataStore
+import il.soulSalttrader.shabbattimes.installation.domain.InstallationIdRepository
+import il.soulSalttrader.shabbattimes.installation.persistence.InstallationIdRepositoryDataStore
+import il.soulSalttrader.shabbattimes.installation.persistence.installationDataStore
 import jakarta.inject.Singleton
 
 @Module
