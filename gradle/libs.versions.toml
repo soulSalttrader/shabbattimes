@@ -56,6 +56,7 @@ robolectric = "4.18.1"
 # Code Style
 ktlint-gradle = "14.2.0"
 ktlint-engine = "1.8.0"
+lifecycleProcess = "2.11.1"
 
 [libraries]
 # AndroidX Core
@@ -124,6 +125,7 @@ hilt-android-testing = { module = "com.google.dagger:hilt-android-testing", vers
 kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
 kotest-runner-junit5 = { group = "io.kotest", name = "kotest-runner-junit5", version.ref = "kotest" }
+androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-process", version.ref = "lifecycleProcess" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

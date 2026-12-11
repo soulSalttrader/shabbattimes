@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.remote.backend.connectivity
 
+import il.soulSalttrader.shabbattimes.lifecycle.FakeAppForegroundObserver
 import il.soulSalttrader.shabbattimes.network.observer.DebouncedInternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.observer.FakeInternetAccessObserver
 import il.soulSalttrader.shabbattimes.network.observer.FakeInternetAccessSource
@@ -99,11 +100,13 @@ class BackendPollingConnectionObserverSharingTest : FunSpec({
                 val source = FakeInternetAccessSource()
                 val backend = FakeBackendReachabilityChecker()
                 val probeRequests = BackendProbeRequests()
+                val appForeground = FakeAppForegroundObserver()
                 val observer = BackendPollingConnectionObserver(
                     networkObserver = DebouncedInternetAccessObserver(source, backgroundScope),
                     backendReachability = backend,
                     scope = backgroundScope,
                     probeRequests = probeRequests,
+                    appForeground = appForeground,
                 )
 
                 source.emit(true)
@@ -132,11 +135,13 @@ private class Fixture(scope: CoroutineScope) {
     val internet = FakeInternetAccessObserver(initialConnected = true)
     val backend = FakeBackendReachabilityChecker()
     val probeRequests = BackendProbeRequests()
+    val appForeground = FakeAppForegroundObserver()
     val observer = BackendPollingConnectionObserver(
         networkObserver = internet,
         backendReachability = backend,
         scope = scope,
         probeRequests = probeRequests,
+        appForeground = appForeground,
     )
 }
 
