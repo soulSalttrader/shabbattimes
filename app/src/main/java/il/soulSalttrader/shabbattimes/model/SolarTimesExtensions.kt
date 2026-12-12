@@ -17,7 +17,7 @@ fun SolarTimes.resolveCandleLighting(
 
 fun SolarTimes.resolveHavdalah(
     preferences: ShabbatPreferences,
-    startEvent: SolarTimesRequest,
+    startEvent: SolarTimesQuery,
     havdalahCalculator: SolarDepressionTimeCalculator,
 ): TimeState {
     val criterion = preferences.havdalahCriterion

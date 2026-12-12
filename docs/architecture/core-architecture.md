@@ -363,7 +363,7 @@ The data layer follows clean architecture principles with repository abstraction
 | `CurrentLocationRepository` | Shared GPS-resolved location between ViewModels. `GpsViewModel` writes via `UpdateCurrentLocationUseCase`, `ShabbatViewModel` reads |
 | `SavedLocationsRepository` | User-saved locations CRUD (Room)                                                                                                    |
 | `GeocodingRepository` | Reverse geocode + autocomplete via Geoapify                                                                                         |
-| `SolarTimesRepository` | Fetches solar times per `SolarTimesRequest` via sunrisesunset.io API                                                                          |
+| `SolarTimesRepository` | Fetches solar times per `SolarTimesQuery` via backend API                                                                          |
 
 ## KotlinX Serialization
 
@@ -378,7 +378,7 @@ Core domain models represent the business logic and data structures of the appli
 |-------|----------------------------------------------------------------------------------------------------------------------|
 | `SavedLocation`     | User-saved location with coordinates and timezone. Persisted via Room.                                               |
 | `ResolvedLocation`  | Geocoding API result. Never persisted — converted to `SavedLocation` on user save                                    |
-| `SolarTimesRequest` | Entry point for times domain. Contains coordinates, timezone and date only — no city concept                         |
+| `SolarTimesQuery` | Entry point for times domain. Contains coordinates, timezone and date only — no city concept                         |
 | `HalachicTimes`     | Raw Shabbat times (TimeState) — candle lighting and havdalah                                                         |
 | `ShabbatEntry`      | UI model combining `SavedLocation` with `HalachicTimesDisplay` and `LocationStatus`                                  |
 | `Coordinates`       | Latitude/longitude pair, always normalized to 4 decimal places for reliable matching                                 |

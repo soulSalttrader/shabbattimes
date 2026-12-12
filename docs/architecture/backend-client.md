@@ -4,6 +4,10 @@ How the app talks to the Ktor backend. Every third-party call is
 being replaced by backend endpoints, one slice at a time. Until a slice lands, its old direct
 client stays and **never** carries backend headers.
 
+## Terminology
+
+The app's `*Repository` corresponds to the server's `*Source`. Names are not unified yet (decision pending for the modularization step).
+
 ## Components
 
 | Piece                                               | Responsibility                                                       |

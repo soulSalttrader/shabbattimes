@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.remote.backend.solartimes
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
-import il.soulSalttrader.shabbattimes.model.SolarTimesRequest
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendSuccessResponse
 import il.soulSalttrader.shabbattimes.remote.backend.enqueueFixture
@@ -26,7 +26,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 
 class BackendSolarTimesRepositoryTest : FunSpec({
-    val request = SolarTimesRequest(
+    val query = SolarTimesQuery(
         date = LocalDate.of(2026, 11, 20),
         coordinates = Coordinates(latitude = 49.1951, longitude = 16.6068),
         timeZone = ZoneId.of("Europe/Prague"),
@@ -50,14 +50,14 @@ class BackendSolarTimesRepositoryTest : FunSpec({
     }
 
     suspend fun failure(): BackendException =
-        repository.getSolarTimes(request)
+        repository.getSolarTimes(query)
             .shouldBeInstanceOf<NetworkResult.Failure>()
             .cause.shouldBeInstanceOf<BackendException>()
 
-    context("request") {
+    context("query") {
         test("should call the v1 endpoint with exactly the four required parameters") {
             server.enqueueFixture("success-regular-day")
-            repository.getSolarTimes(request)
+            repository.getSolarTimes(query)
 
             val url = server.takeRequest().url
             url.encodedPath shouldBe "/v1/astronomy/solartimes"
@@ -73,7 +73,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
             val previous = Locale.getDefault()
             try {
                 Locale.setDefault(Locale.forLanguageTag("ar-SA"))
-                repository.getSolarTimes(request.copy(date = LocalDate.of(2026, 3, 5)))
+                repository.getSolarTimes(query.copy(date = LocalDate.of(2026, 3, 5)))
             } finally {
                 Locale.setDefault(previous)
             }
@@ -85,7 +85,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         test("should map the regular-day fixture to SolarTimes") {
             server.enqueueFixture("success-regular-day")
 
-            val result = repository.getSolarTimes(request).shouldBeInstanceOf<NetworkResult.Success<*>>()
+            val result = repository.getSolarTimes(query).shouldBeInstanceOf<NetworkResult.Success<*>>()
 
             // values from success-regular-day.json
             result.data shouldBe SolarTimes(
@@ -100,7 +100,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         test("should map polar day to a success with null times") {
             server.enqueueFixture("success-polar-day-null-times")
 
-            val data = repository.getSolarTimes(request)
+            val data = repository.getSolarTimes(query)
                 .shouldBeInstanceOf<NetworkResult.Success<*>>().data as SolarTimes
 
             listOf(data.sunset, data.dusk, data.nauticalTwilightEnd).forEach { it shouldBe null }
@@ -163,7 +163,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         test("should fail with Timeout when the server answers too slowly") {
             val slow = OkHttpClient.Builder().readTimeout(100, TimeUnit.MILLISECONDS).build()
             server.enqueue(MockResponse.Builder().code(200).headersDelay(500, TimeUnit.MILLISECONDS).build())
-            val result = repositoryFor(slow).getSolarTimes(request)
+            val result = repositoryFor(slow).getSolarTimes(query)
 
             result.shouldBeInstanceOf<NetworkResult.Failure>().cause.shouldBeInstanceOf<BackendException.Timeout>()
         }
@@ -179,7 +179,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
             }
 
             shouldThrow<CancellationException> {
-                BackendSolarTimesRepository(cancelling, Dispatchers.Unconfined).getSolarTimes(request)
+                BackendSolarTimesRepository(cancelling, Dispatchers.Unconfined).getSolarTimes(query)
             }
         }
     }
