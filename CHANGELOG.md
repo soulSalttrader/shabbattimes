@@ -40,6 +40,7 @@ Later versions were renumbered from the original tags.
 - Extracted solar times providers into BackendSolarTimesModule
 - Migrated network connectivity module to InternetAccessModule using Binds
 - Extracted installation ID components to dedicated package structure
+- Removed dead Failure state and handled load errors via toast
 
 ### Added
 

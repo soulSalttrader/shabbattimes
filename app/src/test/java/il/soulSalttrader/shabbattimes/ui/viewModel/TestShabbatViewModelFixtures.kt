@@ -13,6 +13,10 @@ import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.useCase.GetHalachicTimesUseCase
 import il.soulSalttrader.shabbattimes.useCase.RemoveSavedLocationUseCase
+import io.kotest.assertions.withClue
+import io.kotest.matchers.shouldBe
+import io.mockk.clearMocks
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 
 internal const val CALLS_PER_LOAD = 2 // one repository call per day: Friday and Saturday
@@ -33,22 +38,52 @@ internal fun TestScope.subscribeToHalachicTimes(f: Fixture) {
     advanceUntilIdle()
 }
 
+/** Collects the ViewModel's effects from now on. Call BEFORE [subscribeToHalachicTimes] so no effect is missed. */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun TestScope.collectEffects(f: Fixture): MutableList<UiEffect> {
+    val effects = mutableListOf<UiEffect>()
+    backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+        f.vm.effects.collect { effects += it }
+    }
+    return effects
+}
+
+/** Makes the use case throw before it reaches the repository, so the exception escapes into the ViewModel's flow. */
+internal fun Fixture.throwOnLoadsWith(error: Throwable) {
+    coEvery { shabbatCalendar.upcomingCandleLightingDate() } throws error // coEvery works for suspend and non-suspend
+}
+
+/** Back to the relaxed default. */
+internal fun Fixture.stopThrowing() {
+    clearMocks(shabbatCalendar)
+}
+
+/** Guard against vacuous tests: if the repository was called, the failure became a NetworkResult.Failure instead. */
+internal fun Fixture.shouldHaveEscapedUseCase(callsBefore: Int) =
+    withClue("the exception must escape before the repository is reached; otherwise it was mapped to a Failure") {
+        solarTimes.callCount shouldBe callsBefore
+    }
+
 internal class Fixture(initialStatus: BackendConnectionStatus?) {
     val connection = FakeBackendConnectionObserver(initialStatus)
     val solarTimes = FakeSolarTimesRepository()
     val removeLocation = mockk<RemoveSavedLocationUseCase>(relaxed = true)
 
+    val savedLocations = MutableStateFlow(listOf(jerusalemLocation()))
+    val preferences = MutableStateFlow(mockk<ShabbatPreferences>(relaxed = true))
+    val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true)
+
     val vm: ShabbatViewModel
 
     init {
-        val shabbatPreferences = mockk<ShabbatPreferences>(relaxed = true)
         val currentLocationRepository = mockk<CurrentLocationRepository>(relaxed = true)
         val savedLocationsRepository = mockk<SavedLocationsRepository>(relaxed = true)
         val userPreferencesRepository = mockk<UserPreferencesRepository>(relaxed = true)
 
+
         every { currentLocationRepository.location } returns MutableStateFlow(null)
-        every { savedLocationsRepository.locations } returns MutableStateFlow(listOf(jerusalemLocation()))
-        every { userPreferencesRepository.shabbatPreferences } returns MutableStateFlow(shabbatPreferences)
+        every { savedLocationsRepository.locations } returns savedLocations
+        every { userPreferencesRepository.shabbatPreferences } returns preferences
 
         vm = ShabbatViewModel(
             currentLocationRepository = currentLocationRepository,
@@ -56,7 +91,7 @@ internal class Fixture(initialStatus: BackendConnectionStatus?) {
             reorderLocationsUseCase = mockk(relaxed = true),
             getHalachicTimesUseCase = GetHalachicTimesUseCase(
                 solarTimes,
-                mockk<ShabbatCalendar>(relaxed = true),
+                shabbatCalendar,
                 mockk<SolarDepressionTimeCalculator>(relaxed = true),
             ),
             removeLocationUseCase = removeLocation,

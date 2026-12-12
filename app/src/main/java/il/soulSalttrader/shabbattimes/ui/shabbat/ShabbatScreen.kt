@@ -16,7 +16,6 @@ import il.soulSalttrader.shabbattimes.model.LocationStatus
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
 import il.soulSalttrader.shabbattimes.model.ShabbatResultState
-import il.soulSalttrader.shabbattimes.ui.FailureScreen
 import il.soulSalttrader.shabbattimes.ui.LoadingScreen
 import il.soulSalttrader.shabbattimes.ui.effect.handleUiEffect
 import il.soulSalttrader.shabbattimes.ui.event.GpsEvent
@@ -130,11 +129,6 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
                 },
             )
         }
-
-        is ShabbatResultState.Failure -> FailureScreen(
-            cause = entries.cause,
-            onRetry = { shabbatViewModel.dispatch(ShabbatEvent.RetryLoadShabbatEntry) },
-        )
     }
 
     LaunchedEffect(Unit) {

@@ -1,7 +1,5 @@
 package il.soulSalttrader.shabbattimes.ui.event
 
-import android.util.Log
-import il.soulSalttrader.shabbattimes.Debug
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.LocationPermission
@@ -42,17 +40,6 @@ sealed interface ShabbatEvent : UiEvent, Reducible<ShabbatUiState> {
                     else -> ShabbatResultState.Ready(shabbatEntries)
                 },
             )
-        }
-    }
-
-    data object RetryLoadShabbatEntry : ShabbatEvent {
-        override val reducer = ShabbatReducer { state -> state }
-    }
-
-    class ShabbatEntryLoadFailed(val cause: Throwable?) : ShabbatEvent {
-        override val reducer = ShabbatReducer { state ->
-            if (Debug.enabled) Log.d("ShabbatEvent", "cause: $cause")
-            state.copy(shabbat = ShabbatResultState.Failure(cause))
         }
     }
 
