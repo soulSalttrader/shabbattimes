@@ -68,4 +68,4 @@ interface ShabbatCalendar {
 }
 ```
 
-`SolarTimesRepository` only fetches solar times for a given `SolarTimesRequest` — it has no knowledge of Shabbat, candle lighting, or havdalah concepts.
+`SolarTimesRepository` only fetches solar times for a given `SolarTimesQuery` — it has no knowledge of Shabbat, candle lighting, or havdalah concepts.

@@ -100,7 +100,7 @@ its own new line after `=`.
 ```kotlin
 // Allowed here:
 getHalachicTimes(
-    startEvent = SolarTimesRequest(
+    startEvent = SolarTimesQuery(
         date = shabbatCalendar.upcomingCandleLightingDate(),
         coordinates = location.coordinates,
         timeZone = location.timeZoneId,
@@ -109,8 +109,7 @@ getHalachicTimes(
 
 // What the rule would otherwise force:
 getHalachicTimes(
-    startEvent =
-        SolarTimesRequest(
+    startEvent = SolarTimesQuery(
             date = shabbatCalendar.upcomingCandleLightingDate(),
             coordinates = location.coordinates,
             timeZone = location.timeZoneId,
