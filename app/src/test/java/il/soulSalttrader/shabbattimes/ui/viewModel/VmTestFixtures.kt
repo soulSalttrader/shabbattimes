@@ -2,6 +2,7 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.lifecycle.viewModelScope
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
+import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import io.kotest.core.spec.style.FunSpec
 import kotlin.coroutines.ContinuationInterceptor
 import kotlinx.coroutines.Dispatchers
@@ -35,10 +36,11 @@ internal fun FunSpec.resetMainAfterSpec() {
 @OptIn(ExperimentalCoroutinesApi::class)
 internal fun vmTest(
     initialStatus: BackendConnectionStatus? = BackendConnectionStatus.Connected,
+    decorate: (SolarTimesRepository) -> SolarTimesRepository = { it },
     block: suspend TestScope.(Fixture) -> Unit,
 ) = runTest(TestCoroutineScheduler()) {
     Dispatchers.setMain(StandardTestDispatcher(testScheduler))
-    val fixture = Fixture(initialStatus)
+    val fixture = Fixture(initialStatus, decorate)
     try {
         check(fixture.vm.viewModelScope.coroutineContext[ContinuationInterceptor] != null) {
             "viewModelScope has no dispatcher: Dispatchers.Main was not set when the ViewModel was created"

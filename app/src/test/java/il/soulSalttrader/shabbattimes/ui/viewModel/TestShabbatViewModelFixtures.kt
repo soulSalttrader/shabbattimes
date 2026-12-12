@@ -2,16 +2,19 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.annotation.StringRes
 import il.soulSalttrader.shabbattimes.jerusalemLocation
+import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.useCase.GetHalachicTimesUseCase
+import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import il.soulSalttrader.shabbattimes.useCase.RemoveSavedLocationUseCase
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
@@ -64,13 +67,17 @@ internal fun Fixture.shouldHaveEscapedUseCase(callsBefore: Int) =
         solarTimes.callCount shouldBe callsBefore
     }
 
-internal class Fixture(initialStatus: BackendConnectionStatus?) {
+internal class Fixture(
+    initialStatus: BackendConnectionStatus?,
+    decorate: (SolarTimesRepository) -> SolarTimesRepository = { it },
+) {
     val connection = FakeBackendConnectionObserver(initialStatus)
     val solarTimes = FakeSolarTimesRepository()
     val removeLocation = mockk<RemoveSavedLocationUseCase>(relaxed = true)
 
     val savedLocations = MutableStateFlow(listOf(jerusalemLocation()))
-    val preferences = MutableStateFlow(mockk<ShabbatPreferences>(relaxed = true))
+    val currentLocation = MutableStateFlow<SavedLocation?>(null)
+    val preferences = MutableStateFlow(HalachicTimesFixtures.preferences())
     val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true)
 
     val vm: ShabbatViewModel
@@ -81,7 +88,7 @@ internal class Fixture(initialStatus: BackendConnectionStatus?) {
         val userPreferencesRepository = mockk<UserPreferencesRepository>(relaxed = true)
 
 
-        every { currentLocationRepository.location } returns MutableStateFlow(null)
+        every { currentLocationRepository.location } returns currentLocation
         every { savedLocationsRepository.locations } returns savedLocations
         every { userPreferencesRepository.shabbatPreferences } returns preferences
 
@@ -90,7 +97,7 @@ internal class Fixture(initialStatus: BackendConnectionStatus?) {
             savedLocationsRepository = savedLocationsRepository,
             reorderLocationsUseCase = mockk(relaxed = true),
             getHalachicTimesUseCase = GetHalachicTimesUseCase(
-                solarTimes,
+                decorate(solarTimes),
                 shabbatCalendar,
                 mockk<SolarDepressionTimeCalculator>(relaxed = true),
             ),
