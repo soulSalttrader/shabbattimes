@@ -14,3 +14,6 @@ internal fun FakeSolarTimesRepository.failLoadsWith(error: Throwable) {
 }
 
 internal fun failureToast(@StringRes message: Int): UiEffect = UiEffect.ShowToast(UiText.Resource(message))
+
+/** A throwable the use case doesn't map to a NetworkResult.Failure, so it escapes into the ViewModel's flow. */
+internal fun unexpectedError(): Throwable = IllegalStateException("unexpected")
