@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import il.soulSalttrader.shabbattimes.model.SolarTimes
-import il.soulSalttrader.shabbattimes.model.SolarTimesRequest
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import java.time.LocalDate
@@ -19,7 +19,7 @@ class FakeSolarTimesRepository : SolarTimesRepository {
         ),
     )
 
-    override suspend fun getSolarTimes(request: SolarTimesRequest): NetworkResult<SolarTimes> {
+    override suspend fun getSolarTimes(query: SolarTimesQuery): NetworkResult<SolarTimes> {
         callCount++
         return result
     }

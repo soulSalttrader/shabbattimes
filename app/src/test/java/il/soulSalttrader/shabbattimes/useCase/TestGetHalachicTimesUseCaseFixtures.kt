@@ -4,7 +4,7 @@ import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.model.SolarTimes
-import il.soulSalttrader.shabbattimes.model.SolarTimesRequest
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.model.TimeState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
@@ -54,12 +54,12 @@ internal object HalachicTimesFixtures {
         saturdaySunset: Instant?,
         zoneOffset: ZoneOffset,
     ) {
-        val startRequest = SolarTimesRequest(
+        val startQuery = SolarTimesQuery(
             date = fridayDate,
             coordinates = location.coordinates,
             timeZone = location.timeZoneId,
         )
-        val endRequest = SolarTimesRequest(
+        val endQuery = SolarTimesQuery(
             date = saturdayDate,
             coordinates = location.coordinates,
             timeZone = location.timeZoneId,
@@ -139,14 +139,14 @@ internal class UseCaseHarness {
         havdalahCalculator = calculator,
     )
 
-    fun givenSolarTimes(request: SolarTimesRequest, result: NetworkResult<SolarTimes>) {
-        coEvery { repository.getSolarTimes(request) } returns result
+    fun givenSolarTimes(query: SolarTimesQuery, result: NetworkResult<SolarTimes>) {
+        coEvery { repository.getSolarTimes(query) } returns result
     }
 
     fun givenSolarTimesAvailableFor(vararg fixtures: HalachicTimesFixtures.LocationFixture) {
         fixtures.forEach { fixture ->
-            givenSolarTimes(fixture.startRequest, NetworkResult.Success(fixture.startSolar))
-            givenSolarTimes(fixture.endRequest, NetworkResult.Success(fixture.endSolar))
+            givenSolarTimes(fixture.startQuery, NetworkResult.Success(fixture.startSolar))
+            givenSolarTimes(fixture.endQuery, NetworkResult.Success(fixture.endSolar))
         }
     }
 }

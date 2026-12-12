@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.remote.backend.solartimes
 
 import il.soulSalttrader.shabbattimes.model.SolarTimes
-import il.soulSalttrader.shabbattimes.model.SolarTimesRequest
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.error.backendResult
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
@@ -16,14 +16,14 @@ internal class BackendSolarTimesRepository @Inject constructor(
     private val dispatcher: CoroutineDispatcher,
 ) : SolarTimesRepository {
 
-    override suspend fun getSolarTimes(request: SolarTimesRequest): NetworkResult<SolarTimes> =
+    override suspend fun getSolarTimes(query: SolarTimesQuery): NetworkResult<SolarTimes> =
         withContext(dispatcher) {
             backendResult {
                 api.getSolarTimes(
-                    lat = request.coordinates.latitude,
-                    lng = request.coordinates.longitude,
-                    date = request.date.toString(),
-                    timezone = request.timeZone.id,
+                    lat = query.coordinates.latitude,
+                    lng = query.coordinates.longitude,
+                    date = query.date.toString(),
+                    timezone = query.timeZone.id,
                 ).data.toDomain()
             }
         }

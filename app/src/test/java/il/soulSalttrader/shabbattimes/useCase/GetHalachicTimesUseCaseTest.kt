@@ -43,8 +43,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
 
             harness.useCase(listOf(brno.location), preferences)
 
-            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.startRequest) }
-            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.endRequest) }
+            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.startQuery) }
+            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.endQuery) }
         }
 
         test("should resolve candle lighting from the start-event solar times") {
@@ -64,7 +64,7 @@ class GetHalachicTimesUseCaseTest : FunSpec({
 
             val times = harness.useCase(listOf(brno.location), preferences).single().successData()
 
-            times.havdalah shouldBe brno.endSolar.resolveHavdalah(preferences, brno.startRequest, harness.calculator)
+            times.havdalah shouldBe brno.endSolar.resolveHavdalah(preferences, brno.startQuery, harness.calculator)
         }
 
         test("should compute a solar-depression havdalah via the calculator with the end-event solar times and the location's coordinates") {
@@ -104,11 +104,11 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val brno = HalachicTimesFixtures.brno()
             val jerusalem = HalachicTimesFixtures.jerusalem()
             harness.givenSolarTimesAvailableFor(jerusalem)
-            coEvery { harness.repository.getSolarTimes(brno.startRequest) } coAnswers {
+            coEvery { harness.repository.getSolarTimes(brno.startQuery) } coAnswers {
                 delay(100.milliseconds) // Brno is the slowest, Jerusalem completes first
                 NetworkResult.Success(brno.startSolar)
             }
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             val results = harness.useCase(listOf(brno.location, jerusalem.location), preferences)
 
@@ -134,8 +134,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
             val jerusalem = HalachicTimesFixtures.jerusalem()
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(IOException("no network")))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(IOException("no network")))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
             harness.givenSolarTimesAvailableFor(jerusalem)
 
             val results = harness.useCase(listOf(brno.location, jerusalem.location), preferences)
@@ -150,8 +150,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
         test("should return a failure when the start-event request fails") {
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(IOException("start failed")))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(IOException("start failed")))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             val results = harness.useCase(listOf(brno.location), preferences)
 
@@ -161,8 +161,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
         test("should return a failure when the end-event request fails") {
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Success(brno.startSolar))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Failure(IOException("end failed")))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Success(brno.startSolar))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Failure(IOException("end failed")))
 
             val results = harness.useCase(listOf(brno.location), preferences)
 
@@ -173,8 +173,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
             val original = IOException("solar times unavailable")
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(original))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(original))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             val cause = harness.useCase(listOf(brno.location), preferences).single().failureCause()
 
@@ -193,8 +193,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val brno = HalachicTimesFixtures.brno()
             val startError = IOException("start failed")
             val endError = IOException("end failed")
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(startError))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Failure(endError))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(startError))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Failure(endError))
 
             val cause = harness.useCase(listOf(brno.location), preferences).single().failureCause()
 
@@ -205,8 +205,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
         test("should replace a missing cause with an IllegalStateException") {
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(cause = null))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(cause = null))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             val cause = harness.useCase(listOf(brno.location), preferences).single().failureCause()
 
@@ -217,13 +217,13 @@ class GetHalachicTimesUseCaseTest : FunSpec({
         test("should still request both solar times when one of them fails") {
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
-            harness.givenSolarTimes(brno.startRequest, NetworkResult.Failure(IOException("start failed")))
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            harness.givenSolarTimes(brno.startQuery, NetworkResult.Failure(IOException("start failed")))
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             harness.useCase(listOf(brno.location), preferences)
 
-            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.startRequest) }
-            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.endRequest) }
+            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.startQuery) }
+            coVerify(exactly = 1) { harness.repository.getSolarTimes(brno.endQuery) }
         }
     }
 
@@ -232,8 +232,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
             val original = IOException("socket closed")
-            coEvery { harness.repository.getSolarTimes(brno.startRequest) } throws original
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            coEvery { harness.repository.getSolarTimes(brno.startQuery) } throws original
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
 
             val cause = harness.useCase(listOf(brno.location), preferences).single().failureCause()
 
@@ -245,8 +245,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val harness = UseCaseHarness()
             val brno = HalachicTimesFixtures.brno()
             val jerusalem = HalachicTimesFixtures.jerusalem()
-            coEvery { harness.repository.getSolarTimes(brno.startRequest) } throws IOException("socket closed")
-            harness.givenSolarTimes(brno.endRequest, NetworkResult.Success(brno.endSolar))
+            coEvery { harness.repository.getSolarTimes(brno.startQuery) } throws IOException("socket closed")
+            harness.givenSolarTimes(brno.endQuery, NetworkResult.Success(brno.endSolar))
             harness.givenSolarTimesAvailableFor(jerusalem)
 
             val results = harness.useCase(listOf(brno.location, jerusalem.location), preferences)

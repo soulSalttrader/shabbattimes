@@ -4,7 +4,7 @@ import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
-import il.soulSalttrader.shabbattimes.model.SolarTimesRequest
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
 import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
@@ -31,12 +31,12 @@ class GetHalachicTimesUseCase @Inject constructor(
                 async {
                     getHalachicTimes(
                         preferences = preferences,
-                        startEvent = SolarTimesRequest(
+                        startEvent = SolarTimesQuery(
                             date = shabbatCalendar.upcomingCandleLightingDate(),
                             coordinates = location.coordinates,
                             timeZone = location.timeZoneId,
                         ),
-                        endEvent = SolarTimesRequest(
+                        endEvent = SolarTimesQuery(
                             date = shabbatCalendar.upcomingHavdalahDate(),
                             coordinates = location.coordinates,
                             timeZone = location.timeZoneId,
@@ -48,8 +48,8 @@ class GetHalachicTimesUseCase @Inject constructor(
 
     private suspend fun getHalachicTimes(
         preferences: ShabbatPreferences,
-        startEvent: SolarTimesRequest,
-        endEvent: SolarTimesRequest,
+        startEvent: SolarTimesQuery,
+        endEvent: SolarTimesQuery,
     ): NetworkResult<HalachicTimes> = suspendRunCatching {
         coroutineScope {
             awaitAll(
