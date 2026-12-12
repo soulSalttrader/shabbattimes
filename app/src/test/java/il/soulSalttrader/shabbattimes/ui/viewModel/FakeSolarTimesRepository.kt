@@ -19,7 +19,7 @@ class FakeSolarTimesRepository : SolarTimesRepository {
         ),
     )
 
-    override suspend fun getSolarTimes(request: SolarTimesRequest): NetworkResult<SolarTimes> {
+    override suspend fun getSolarTimes(query: SolarTimesRequest): NetworkResult<SolarTimes> {
         callCount++
         return result
     }

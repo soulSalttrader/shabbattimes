@@ -16,14 +16,14 @@ internal class BackendSolarTimesRepository @Inject constructor(
     private val dispatcher: CoroutineDispatcher,
 ) : SolarTimesRepository {
 
-    override suspend fun getSolarTimes(request: SolarTimesRequest): NetworkResult<SolarTimes> =
+    override suspend fun getSolarTimes(query: SolarTimesRequest): NetworkResult<SolarTimes> =
         withContext(dispatcher) {
             backendResult {
                 api.getSolarTimes(
-                    lat = request.coordinates.latitude,
-                    lng = request.coordinates.longitude,
-                    date = request.date.toString(),
-                    timezone = request.timeZone.id,
+                    lat = query.coordinates.latitude,
+                    lng = query.coordinates.longitude,
+                    date = query.date.toString(),
+                    timezone = query.timeZone.id,
                 ).data.toDomain()
             }
         }
