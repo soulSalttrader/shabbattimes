@@ -9,6 +9,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
@@ -67,6 +68,44 @@ class InMemoryCacheStoreTest : FunSpec({
 
             store.find(testKey("a")) shouldBe cacheEntry("a")
             store.find(testKey("b")) shouldBe cacheEntry("b2")
+        }
+
+        test("should keep the newer entry when an older one is written") {
+            val store = InMemoryCacheStore<TestValue>(maxEntries = 2)
+            store.upsert(testKey("a"), cacheEntry("newer", createdAt = T0 + 5.seconds))
+
+            store.upsert(testKey("a"), cacheEntry("older", createdAt = T0))
+
+            store.find(testKey("a")) shouldBe cacheEntry("newer", createdAt = T0 + 5.seconds)
+        }
+
+        test("should replace an entry with a newer one") {
+            val store = InMemoryCacheStore<TestValue>(maxEntries = 2)
+            store.upsert(testKey("a"), cacheEntry("older", createdAt = T0))
+
+            store.upsert(testKey("a"), cacheEntry("newer", createdAt = T0 + 5.seconds))
+
+            store.find(testKey("a")) shouldBe cacheEntry("newer", createdAt = T0 + 5.seconds)
+        }
+
+        test("should replace an entry written at the same instant") {
+            val store = InMemoryCacheStore<TestValue>(maxEntries = 2)
+            store.upsert(testKey("a"), cacheEntry("first", createdAt = T0))
+
+            store.upsert(testKey("a"), cacheEntry("second", createdAt = T0))
+
+            store.find(testKey("a")) shouldBe cacheEntry("second", createdAt = T0)
+        }
+
+        test("should not count a rejected write as a use") {
+            val store = InMemoryCacheStore<TestValue>(maxEntries = 2)
+            store.upsert(testKey("a"), cacheEntry("a", createdAt = T0 + 5.seconds))
+            store.upsert(testKey("b"), cacheEntry("b"))
+
+            store.upsert(testKey("a"), cacheEntry("older", createdAt = T0)) // rejected
+            store.upsert(testKey("c"), cacheEntry("c"))
+
+            store.find(testKey("a")).shouldBeNull() // still the least recently used
         }
     }
 
