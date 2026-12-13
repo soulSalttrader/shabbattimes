@@ -53,6 +53,7 @@ Later versions were renumbered from the original tags.
 - Triggered on-demand backend reachability probe on request failure
 - Paused backend reachability polling while app is in the background
 - Implemented core ReadThroughCache infrastructure framework
+- Integrated CachedSolarTimesRepository decorator and DI bindings
 
 ## [v0.12.4] - 2026-08-23
 
