@@ -1,6 +1,7 @@
 package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.annotation.StringRes
+import il.soulSalttrader.shabbattimes.core.date.stubWeekendDates
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
@@ -9,7 +10,6 @@ import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
@@ -59,6 +59,7 @@ internal fun Fixture.throwOnLoadsWith(error: Throwable) {
 /** Back to the relaxed default. */
 internal fun Fixture.stopThrowing() {
     clearMocks(shabbatCalendar)
+    shabbatCalendar.stubWeekendDates()
 }
 
 /** Guard against vacuous tests: if the repository was called, the failure became a NetworkResult.Failure instead. */
@@ -78,7 +79,7 @@ internal class Fixture(
     val savedLocations = MutableStateFlow(listOf(jerusalemLocation()))
     val currentLocation = MutableStateFlow<SavedLocation?>(null)
     val preferences = MutableStateFlow(HalachicTimesFixtures.preferences())
-    val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true)
+    val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true).apply { stubWeekendDates() }
 
     val vm: ShabbatViewModel
 
