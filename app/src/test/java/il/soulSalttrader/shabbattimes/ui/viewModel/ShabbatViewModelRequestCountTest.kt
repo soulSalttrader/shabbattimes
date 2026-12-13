@@ -188,7 +188,7 @@ class ShabbatViewModelRequestCountTest : FunSpec({
         }
 
         test("should start the saved card's requests a second time while the first load is in flight") {
-            // TODO(#SOL_32): Replace this characterization assertion
+            // #SOL_32 FIXED
             // when saved-card requests are made single-flight.
             // Currently documents 2 + 4 requests:
             // the cancelled initial run + GPS and saved-card requests.
@@ -204,7 +204,23 @@ class ShabbatViewModelRequestCountTest : FunSpec({
 
                 // A cancelled load stores nothing, so the cache cannot help: 2 (cancelled run) + 4 (GPS + saved card).
                 // Commit 7 (single-flight) flips this to 2 * CALLS_PER_LOAD.
-                gate.started shouldBe (1 + 2) * CALLS_PER_LOAD
+                // gate.started shouldBe (1 + 2) * CALLS_PER_LOAD
+                gate.started shouldBe 2 * CALLS_PER_LOAD
+            }
+        }
+
+        test("should request each card's days only once while the first load is in flight") {
+            val gate = RequestGate()
+            vmTest(decorate = { withSolarTimesCache(gate.decorate(it)) }) { f ->
+                subscribeToHalachicTimes(f)
+
+                f.currentLocation.value = gpsLocation()
+                advanceUntilIdle()
+                gate.release()
+                advanceUntilIdle()
+
+                gate.started shouldBe 2 * CALLS_PER_LOAD
+                f.vm.halachicTimesFlow.value shouldHaveSize 2
             }
         }
     }
