@@ -2,11 +2,13 @@ package il.soulSalttrader.shabbattimes.remote.backend.solartimes
 
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.telAvivLocation
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
+import kotlin.math.abs
 
 internal fun threeCards(): List<SavedLocation> =
     listOf(jerusalemLocation(), telAvivLocation(), HalachicTimesFixtures.brno().location)
@@ -16,3 +18,7 @@ internal fun ShabbatPreferences.withOtherCandleLightingOffset(): ShabbatPreferen
 
 internal fun ShabbatPreferences.withOtherHavdalahOffset(): ShabbatPreferences =
     copy(havdalahCriterion = HavdalahCriterion.entries.first { it != havdalahCriterion })
+
+internal fun SolarTimesQuery.isFor(location: SavedLocation): Boolean =
+    abs(coordinates.latitude - location.coordinates.latitude) < 0.001 &&
+        abs(coordinates.longitude - location.coordinates.longitude) < 0.001
