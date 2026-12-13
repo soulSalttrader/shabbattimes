@@ -8,6 +8,7 @@ import il.soulSalttrader.shabbattimes.infrastructure.cache.store.InMemoryCacheSt
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import kotlin.time.Clock
+import kotlinx.coroutines.CoroutineScope
 
 internal const val SOLAR_TIMES_CACHE_NAME = "solartimes"
 
@@ -15,6 +16,7 @@ internal fun createCachedSolarTimesRepository(
     delegate: SolarTimesRepository,
     config: SolarTimesCacheConfig,
     clock: Clock,
+    scope: CoroutineScope,
     errorReporter: CacheErrorReporter,
     store: CacheStore<SolarTimes> = InMemoryCacheStore(config.maxEntries),
 ): CachedSolarTimesRepository = CachedSolarTimesRepository(
@@ -23,6 +25,7 @@ internal fun createCachedSolarTimesRepository(
         store = store,
         ttlPolicy = FixedTtlPolicy(config.ttl),
         clock = clock,
+        scope = scope,
         onStoreError = { operation, cause -> errorReporter.report(SOLAR_TIMES_CACHE_NAME, operation, cause) },
     ),
     keyStrategy = RoundedSolarTimesCacheKeyStrategy(config.keyPrecisionDecimals),

@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache
 import il.soulSalttrader.shabbattimes.infrastructure.cache.FixedTtlPolicy
 import il.soulSalttrader.shabbattimes.infrastructure.cache.ReadThroughCache
 import il.soulSalttrader.shabbattimes.infrastructure.cache.store.InMemoryCacheStore
+import il.soulSalttrader.shabbattimes.infrastructure.cache.testScope
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
@@ -16,6 +17,7 @@ import java.time.ZoneOffset
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
+import kotlinx.coroutines.CoroutineScope
 
 internal fun buildSolarTimes(
     date: LocalDate = HalachicTimesFixtures.fridayDate,
@@ -37,8 +39,9 @@ internal fun cachedSolarTimesRepository(
     decimals: Int = 3,
     ttl: Duration = 1.hours,
     maxEntries: Int = 16,
+    scope: CoroutineScope = testScope(),
 ) = CachedSolarTimesRepository(
     delegate = delegate,
-    cache = ReadThroughCache(InMemoryCacheStore(maxEntries), FixedTtlPolicy(ttl), clock),
+    cache = ReadThroughCache(InMemoryCacheStore(maxEntries), FixedTtlPolicy(ttl), clock, scope),
     keyStrategy = RoundedSolarTimesCacheKeyStrategy(decimals),
 )

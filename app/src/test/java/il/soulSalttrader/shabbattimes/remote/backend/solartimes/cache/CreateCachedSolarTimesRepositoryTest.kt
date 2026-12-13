@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache
 import il.soulSalttrader.shabbattimes.infrastructure.cache.CacheErrorReporter
 import il.soulSalttrader.shabbattimes.infrastructure.cache.RecordingCacheErrorReporter
 import il.soulSalttrader.shabbattimes.infrastructure.cache.store.ThrowingCacheStore
+import il.soulSalttrader.shabbattimes.infrastructure.cache.testScope
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.network.NetworkResult
@@ -25,6 +26,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                     config = SolarTimesCacheConfig(keyPrecisionDecimals = decimals),
                     clock = MutableClock(),
                     errorReporter = CacheErrorReporter.None,
+                    scope = testScope(),
                 )
 
                 repository.getSolarTimes(solarTimesQuery(coordinates = brno))
@@ -42,6 +44,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 config = SolarTimesCacheConfig(ttl = 1.hours),
                 clock = clock,
                 errorReporter = CacheErrorReporter.None,
+                scope = testScope(),
             )
             repository.getSolarTimes(solarTimesQuery())
 
@@ -58,6 +61,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 config = SolarTimesCacheConfig(maxEntries = 1),
                 clock = MutableClock(),
                 errorReporter = CacheErrorReporter.None,
+                scope = testScope(),
             )
             val jerusalem = solarTimesQuery(coordinates = Coordinates(31.7683, 35.2137))
 
@@ -79,6 +83,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 config = SolarTimesCacheConfig(),
                 clock = MutableClock(),
                 errorReporter = reporter,
+                scope = testScope(),
                 store = store,
             )
 
@@ -98,6 +103,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 config = SolarTimesCacheConfig(),
                 clock = MutableClock(),
                 errorReporter = CacheErrorReporter.None,
+                scope = testScope(),
                 store = store,
             )
 
@@ -111,6 +117,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 config = SolarTimesCacheConfig(),
                 clock = MutableClock(),
                 errorReporter = reporter,
+                scope = testScope(),
             )
 
             repository.getSolarTimes(solarTimesQuery())

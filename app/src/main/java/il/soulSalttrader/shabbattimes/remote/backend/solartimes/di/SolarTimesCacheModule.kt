@@ -5,6 +5,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.infrastructure.cache.CacheErrorReporter
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.CachedSolarTimesRepository
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.SolarTimesCacheConfig
@@ -13,6 +14,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTime
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import jakarta.inject.Singleton
 import kotlin.time.Clock
+import kotlinx.coroutines.CoroutineScope
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -34,7 +36,8 @@ internal abstract class SolarTimesCacheModule {
             @RemoteSolarTimes delegate: SolarTimesRepository,
             config: SolarTimesCacheConfig,
             clock: Clock,
+            @ApplicationScope scope: CoroutineScope,
             errorReporter: CacheErrorReporter,
-        ): CachedSolarTimesRepository = createCachedSolarTimesRepository(delegate, config, clock, errorReporter)
+        ): CachedSolarTimesRepository = createCachedSolarTimesRepository(delegate, config, clock, scope, errorReporter)
     }
 }
