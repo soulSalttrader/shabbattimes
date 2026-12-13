@@ -9,6 +9,7 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -242,6 +243,17 @@ class ReadThroughCacheTest : FunSpec({
             cache.getOrLoad(testKey(), loader.load) shouldBe CacheResult.Fresh(TestValue("b"))
         }
 
+        test("should keep fresh a reload that started at the very instant of an invalidation") {
+            val cache = readThroughCache(MutableClock()) // the clock never moves
+            val loader = ScriptedLoader(ok("a"), ok("b"), ok("never used"))
+            cache.getOrLoad(testKey(), loader.load)
+            cache.invalidate()
+            cache.getOrLoad(testKey(), loader.load) // reloads in the same tick
+
+            cache.getOrLoad(testKey(), loader.load) shouldBe CacheResult.Fresh(TestValue("b"))
+            loader.callCount shouldBe 2
+        }
+
         test("should not treat a load that started before an invalidation as fresh") {
             runTest {
                 val clock = MutableClock()
@@ -258,6 +270,26 @@ class ReadThroughCacheTest : FunSpec({
                 val loader = ScriptedLoader(ok("new"))
                 cache.getOrLoad(testKey(), loader.load) shouldBe CacheResult.Fresh(TestValue("new"))
                 loader.callCount shouldBe 1
+            }
+        }
+
+        listOf(Duration.ZERO, 1.seconds).forEach { gap ->
+            test("should not store a load that started $gap before an invalidation") {
+                runTest {
+                    val clock = MutableClock()
+                    val store = InMemoryCacheStore<TestValue>(maxEntries = 4)
+                    val cache = readThroughCache(clock, store, scope = backgroundScope)
+                    val gated = GatedLoader(ok("old"))
+                    val inFlight = async { cache.getOrLoad(testKey(), gated.load) }
+                    runCurrent()
+                    clock.advance(gap)
+
+                    cache.invalidate()
+                    gated.release()
+
+                    inFlight.await() shouldBe CacheResult.Fresh(TestValue("old")) // its own caller still gets the value
+                    store.find(testKey()).shouldBeNull()
+                }
             }
         }
     }
@@ -305,6 +337,20 @@ class ReadThroughCacheTest : FunSpec({
 
             shouldThrow<CancellationException> { cache.getOrLoad(testKey(), ScriptedLoader(ok("a")).load) }
         }
+
+        test("should still serve the value when the error callback throws on a failing find") {
+            val store = ThrowingCacheStore<TestValue>().apply { findFailure = IllegalStateException("db down") }
+            val cache = readThroughCache(store = store, onStoreError = { _, _ -> throw IllegalStateException("reporter bug") })
+
+            cache.getOrLoad(testKey(), ScriptedLoader(ok("a")).load) shouldBe CacheResult.Fresh(TestValue("a"))
+        }
+
+        test("should still serve the value when the error callback throws on a failing upsert") {
+            val store = ThrowingCacheStore<TestValue>().apply { upsertFailure = IllegalStateException("db full") }
+            val cache = readThroughCache(store = store, onStoreError = { _, _ -> throw IllegalStateException("reporter bug") })
+
+            cache.getOrLoad(testKey(), ScriptedLoader(ok("a")).load) shouldBe CacheResult.Fresh(TestValue("a"))
+        }
     }
 
     context("cancellation") {
@@ -323,18 +369,35 @@ class ReadThroughCacheTest : FunSpec({
             }
         }
 
-        test("should load again after a cancelled load") {
+        test("should load again after the load of a cancelled caller failed") {
             runTest {
-                val cache = readThroughCache()
-                val gated = GatedLoader(ok("a"))
+                val cache = readThroughCache(scope = backgroundScope)
+                val gated = GatedLoader(failed())
                 val inFlight = async { cache.getOrLoad(testKey(), gated.load) }
                 runCurrent()
                 inFlight.cancel()
+                gated.release()
+                runCurrent() // the flight finishes with a failure, stores nothing and removes itself
                 val loader = ScriptedLoader(ok("b"))
 
                 cache.getOrLoad(testKey(), loader.load) shouldBe CacheResult.Fresh(TestValue("b"))
                 loader.callCount shouldBe 1
             }
+        }
+    }
+
+    context("racing writes") {
+        test("should not let a slower older write replace a newer entry") {
+            val store = InterceptingCacheStore<TestValue>()
+            val cache = readThroughCache(MutableClock(), store)
+            // while this load's write is on its way, a newer load stored its entry
+            store.beforeUpsert = { key, _ ->
+                store.delegate.upsert(key, cacheEntry("newer", createdAt = T0 + 5.seconds))
+            }
+
+            cache.getOrLoad(testKey(), ScriptedLoader(ok("older")).load)
+
+            store.delegate.find(testKey())?.value shouldBe TestValue("newer")
         }
     }
 })
