@@ -9,7 +9,7 @@ import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
 import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import jakarta.inject.Inject
@@ -18,7 +18,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 class GetHalachicTimesUseCase @Inject constructor(
-    private val solarTimesRepository: SolarTimesRepository,
+    private val solarTimes: SolarTimesLookup,
     private val shabbatCalendar: ShabbatCalendar,
     private val havdalahCalculator: SolarDepressionTimeCalculator,
 ) {
@@ -53,9 +53,9 @@ class GetHalachicTimesUseCase @Inject constructor(
     ): NetworkResult<HalachicTimes> = suspendRunCatching {
         coroutineScope {
             awaitAll(
-                async { solarTimesRepository.getSolarTimes(startEvent) },
-                async { solarTimesRepository.getSolarTimes(endEvent) },
-            ).map { it.getOrThrow() }
+                async { solarTimes.lookUp(startEvent) },
+                async { solarTimes.lookUp(endEvent) },
+            ).map { it.getOrThrow().value }
         }
     }.fold(
         onSuccess = { (startSolar, endSolar) ->
