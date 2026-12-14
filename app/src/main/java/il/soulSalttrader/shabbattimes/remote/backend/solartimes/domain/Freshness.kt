@@ -14,3 +14,6 @@ sealed interface Freshness {
 }
 
 data class Loaded<out T>(val value: T, val freshness: Freshness)
+
+fun worstOf(first: Freshness, second: Freshness): Freshness =
+    first as? Freshness.Stale ?: second
