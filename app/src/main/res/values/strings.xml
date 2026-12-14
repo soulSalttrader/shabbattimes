@@ -174,4 +174,8 @@
 
     <string name="error_rate_limited">Too many requests. Please try again in a minute.</string>
     <string name="error_rate_limited_in">Too many requests. Try again in %1$d seconds.</string>
+
+    <!-- Pull to refresh -->
+    <string name="refresh_failed_showing_saved">Couldn\'t refresh. Showing your saved times.</string>
+    <string name="refresh_failed_partial">Couldn\'t refresh %1$d of %2$d. Showing saved times for those.</string>
 </resources>
