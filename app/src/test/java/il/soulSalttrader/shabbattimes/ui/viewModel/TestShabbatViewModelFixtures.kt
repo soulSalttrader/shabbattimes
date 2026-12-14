@@ -6,6 +6,8 @@ import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
@@ -70,7 +72,7 @@ internal fun Fixture.shouldHaveEscapedUseCase(callsBefore: Int) =
 
 internal class Fixture(
     initialStatus: BackendConnectionStatus?,
-    decorate: (SolarTimesRepository) -> SolarTimesRepository = { it },
+    decorate: (SolarTimesRepository) -> SolarTimesLookup = { it.asFreshLookup() },
 ) {
     val connection = FakeBackendConnectionObserver(initialStatus)
     val solarTimes = FakeSolarTimesRepository()
