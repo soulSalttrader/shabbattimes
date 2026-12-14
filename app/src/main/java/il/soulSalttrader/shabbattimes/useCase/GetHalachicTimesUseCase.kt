@@ -10,6 +10,7 @@ import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.worstOf
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import jakarta.inject.Inject
@@ -55,18 +56,19 @@ class GetHalachicTimesUseCase @Inject constructor(
             awaitAll(
                 async { solarTimes.lookUp(startEvent) },
                 async { solarTimes.lookUp(endEvent) },
-            ).map { it.getOrThrow().value }
+            ).map { it.getOrThrow() }
         }
     }.fold(
-        onSuccess = { (startSolar, endSolar) ->
-            val candleLightingState = startSolar.resolveCandleLighting(preferences)
-            val havdalahState = endSolar.resolveHavdalah(preferences, startEvent, havdalahCalculator)
+        onSuccess = { (start, end) ->
+            val candleLightingState = start.value.resolveCandleLighting(preferences)
+            val havdalahState = end.value.resolveHavdalah(preferences, startEvent, havdalahCalculator)
 
             NetworkResult.Success(
                 HalachicTimes(
                     coordinates = startEvent.coordinates,
                     candleLighting = candleLightingState,
                     havdalah = havdalahState,
+                    freshness = worstOf(start.freshness, end.freshness),
                 ),
             )
         },
