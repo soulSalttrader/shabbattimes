@@ -9,7 +9,8 @@ import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
 import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.worstOf
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import jakarta.inject.Inject
@@ -18,7 +19,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 class GetHalachicTimesUseCase @Inject constructor(
-    private val solarTimesRepository: SolarTimesRepository,
+    private val solarTimes: SolarTimesLookup,
     private val shabbatCalendar: ShabbatCalendar,
     private val havdalahCalculator: SolarDepressionTimeCalculator,
 ) {
@@ -53,20 +54,21 @@ class GetHalachicTimesUseCase @Inject constructor(
     ): NetworkResult<HalachicTimes> = suspendRunCatching {
         coroutineScope {
             awaitAll(
-                async { solarTimesRepository.getSolarTimes(startEvent) },
-                async { solarTimesRepository.getSolarTimes(endEvent) },
+                async { solarTimes.lookUp(startEvent) },
+                async { solarTimes.lookUp(endEvent) },
             ).map { it.getOrThrow() }
         }
     }.fold(
-        onSuccess = { (startSolar, endSolar) ->
-            val candleLightingState = startSolar.resolveCandleLighting(preferences)
-            val havdalahState = endSolar.resolveHavdalah(preferences, startEvent, havdalahCalculator)
+        onSuccess = { (start, end) ->
+            val candleLightingState = start.value.resolveCandleLighting(preferences)
+            val havdalahState = end.value.resolveHavdalah(preferences, startEvent, havdalahCalculator)
 
             NetworkResult.Success(
                 HalachicTimes(
                     coordinates = startEvent.coordinates,
                     candleLighting = candleLightingState,
                     havdalah = havdalahState,
+                    freshness = worstOf(start.freshness, end.freshness),
                 ),
             )
         },

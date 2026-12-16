@@ -2,6 +2,8 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.lifecycle.viewModelScope
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import io.kotest.core.spec.style.FunSpec
 import kotlin.coroutines.ContinuationInterceptor
@@ -36,7 +38,7 @@ internal fun FunSpec.resetMainAfterSpec() {
 @OptIn(ExperimentalCoroutinesApi::class)
 internal fun vmTest(
     initialStatus: BackendConnectionStatus? = BackendConnectionStatus.Connected,
-    decorate: (SolarTimesRepository) -> SolarTimesRepository = { it },
+    decorate: (SolarTimesRepository) -> SolarTimesLookup = { it.asFreshLookup() },
     block: suspend TestScope.(Fixture) -> Unit,
 ) = runTest(TestCoroutineScheduler()) {
     Dispatchers.setMain(StandardTestDispatcher(testScheduler))

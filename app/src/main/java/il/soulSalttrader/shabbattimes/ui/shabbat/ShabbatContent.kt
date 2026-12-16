@@ -14,16 +14,20 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.TestTags
+import il.soulSalttrader.shabbattimes.core.ui.PullToRefresh
+import il.soulSalttrader.shabbattimes.core.ui.RefreshConfig
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
 import il.soulSalttrader.shabbattimes.ui.FabAction
@@ -42,6 +46,7 @@ fun ShabbatContent(
     items: ImmutableList<ShabbatEntry>,
     swipeConfig: SwipeConfig<ShabbatEntry> = SwipeConfig(),
     searchConfig: SearchConfig,
+    refreshConfig: RefreshConfig? = null,
     isDraggable: Boolean = true,
 
     onClick: () -> Unit = {},
@@ -53,29 +58,32 @@ fun ShabbatContent(
     Box(
         modifier = Modifier.fillMaxSize(),
     ) {
-        LazyColumn(
-            state = state.lazyListState,
-            contentPadding = PaddingValues(vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            reorderableList(
-                state = state,
-                header = header,
-                items = state.list,
-                keyOf = { it.location.id },
-                swipeConfig = swipeConfig,
-            ) { item, modifier ->
-                ShabbatCard(
-                    modifier = modifier, // drag modifier
-                    testTag = when (item.location.id) {
-                        SavedLocation.GPS_ID -> TestTags.GPS_CARD
-                        SavedLocation.EMPTY_ID -> TestTags.EMPTY_CARD
-                        else -> TestTags.LOCATION_CARD
-                    },
-                    item = item,
-                    isDraggable = isDraggable,
-                    onClick = { onClick() },
-                )
+        OptionalPullToRefresh(refreshConfig) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                state = state.lazyListState,
+                contentPadding = PaddingValues(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                reorderableList(
+                    state = state,
+                    header = header,
+                    items = state.list,
+                    keyOf = { it.location.id },
+                    swipeConfig = swipeConfig,
+                ) { item, modifier ->
+                    ShabbatCard(
+                        modifier = modifier, // drag modifier
+                        testTag = when (item.location.id) {
+                            SavedLocation.GPS_ID -> TestTags.GPS_CARD
+                            SavedLocation.EMPTY_ID -> TestTags.EMPTY_CARD
+                            else -> TestTags.LOCATION_CARD
+                        },
+                        item = item,
+                        isDraggable = isDraggable,
+                        onClick = { onClick() },
+                    )
+                }
             }
         }
 
@@ -147,6 +155,23 @@ private fun BoxScope.AnimatedSearchFab(
                     }
                 }
             },
+        )
+    }
+}
+
+@Composable
+private fun OptionalPullToRefresh(
+    refreshConfig: RefreshConfig?,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    if (refreshConfig == null) {
+        Box(modifier = Modifier.fillMaxSize(), content = content)
+    } else {
+        PullToRefresh(
+            isRefreshing = refreshConfig.isRefreshing,
+            onRefresh = refreshConfig.onRefresh,
+            modifier = Modifier.fillMaxSize(),
+            content = content,
         )
     }
 }

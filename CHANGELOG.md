@@ -54,6 +54,7 @@ Later versions were renumbered from the original tags.
 - Paused backend reachability polling while app is in the background
 - Implemented core ReadThroughCache infrastructure framework
 - Integrated CachedSolarTimesRepository decorator and DI bindings
+- Added pull-to-refresh support and cache invalidation flow
 
 ## [v0.12.4] - 2026-08-23
 

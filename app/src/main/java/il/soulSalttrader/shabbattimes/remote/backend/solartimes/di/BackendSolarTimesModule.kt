@@ -23,7 +23,6 @@ internal object BackendSolarTimesModule {
 
     @Provides
     @Singleton
-    @RemoteSolarTimes
     internal fun provideBackendSolarTimesRepository(
         api: BackendSolarTimesApi,
         dispatcher: CoroutineDispatcher,

@@ -53,4 +53,13 @@ sealed interface ShabbatEvent : UiEvent, Reducible<ShabbatUiState> {
         // which triggers ShabbatEntryLoaded to rebuild entries in the correct order reactively
         override val reducer = ShabbatReducer { state -> state }
     }
+
+    data object RefreshRequested : ShabbatEvent {
+        // the side effect (invalidate and reload) lives in the ViewModel
+        override val reducer = ShabbatReducer { state -> state.copy(isRefreshing = true) }
+    }
+
+    data object RefreshFinished : ShabbatEvent {
+        override val reducer = ShabbatReducer { state -> state.copy(isRefreshing = false) }
+    }
 }

@@ -11,6 +11,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.CachedSola
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.SolarTimesCacheConfig
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.createCachedSolarTimesRepository
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesCacheControl
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import jakarta.inject.Singleton
 import kotlin.time.Clock
@@ -21,7 +22,7 @@ import kotlinx.coroutines.CoroutineScope
 internal abstract class SolarTimesCacheModule {
 
     @Binds
-    abstract fun bindSolarTimesRepository(impl: CachedSolarTimesRepository): SolarTimesRepository
+    abstract fun bindSolarTimesLookup(impl: CachedSolarTimesRepository): SolarTimesLookup
 
     @Binds
     abstract fun bindSolarTimesCacheControl(impl: CachedSolarTimesRepository): SolarTimesCacheControl
@@ -33,7 +34,7 @@ internal abstract class SolarTimesCacheModule {
         @Provides
         @Singleton
         fun provideCachedSolarTimesRepository(
-            @RemoteSolarTimes delegate: SolarTimesRepository,
+            delegate: SolarTimesRepository,
             config: SolarTimesCacheConfig,
             clock: Clock,
             @ApplicationScope scope: CoroutineScope,

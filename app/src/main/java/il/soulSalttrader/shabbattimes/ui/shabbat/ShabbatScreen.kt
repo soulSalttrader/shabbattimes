@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import il.soulSalttrader.shabbattimes.core.ui.RefreshConfig
 import il.soulSalttrader.shabbattimes.model.LocationStatus
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
@@ -121,6 +122,10 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
                     )
                 },
                 searchConfig = searchConfig,
+                refreshConfig = RefreshConfig(
+                    isRefreshing = shabbatState.isRefreshing,
+                    onRefresh = { shabbatViewModel.dispatch(ShabbatEvent.RefreshRequested) },
+                ),
                 onClick = onCardClick,
                 onReorder = { from, to ->
                     shabbatViewModel.dispatch(
