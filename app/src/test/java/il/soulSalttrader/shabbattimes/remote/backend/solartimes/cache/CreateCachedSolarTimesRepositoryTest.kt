@@ -7,6 +7,7 @@ import il.soulSalttrader.shabbattimes.infrastructure.cache.testScope
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.network.NetworkResult
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.fresh
 import il.soulSalttrader.shabbattimes.ui.viewModel.MutableClock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -29,8 +30,8 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                     scope = testScope(),
                 )
 
-                repository.getSolarTimes(solarTimesQuery(coordinates = brno))
-                repository.getSolarTimes(solarTimesQuery(coordinates = thousandthsApart))
+                repository.lookUp(solarTimesQuery(coordinates = brno))
+                repository.lookUp(solarTimesQuery(coordinates = thousandthsApart))
 
                 delegate.callCount shouldBe expectedCalls
             }
@@ -46,10 +47,10 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 errorReporter = CacheErrorReporter.None,
                 scope = testScope(),
             )
-            repository.getSolarTimes(solarTimesQuery())
+            repository.lookUp(solarTimesQuery())
 
             clock.advance(1.hours)
-            repository.getSolarTimes(solarTimesQuery())
+            repository.lookUp(solarTimesQuery())
 
             delegate.callCount shouldBe 2
         }
@@ -65,9 +66,9 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
             )
             val jerusalem = solarTimesQuery(coordinates = Coordinates(31.7683, 35.2137))
 
-            repository.getSolarTimes(solarTimesQuery())
-            repository.getSolarTimes(jerusalem)
-            repository.getSolarTimes(solarTimesQuery())
+            repository.lookUp(solarTimesQuery())
+            repository.lookUp(jerusalem)
+            repository.lookUp(solarTimesQuery())
 
             delegate.callCount shouldBe 3
         }
@@ -87,7 +88,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 store = store,
             )
 
-            repository.getSolarTimes(solarTimesQuery())
+            repository.lookUp(solarTimesQuery())
 
             reporter.reports shouldBe listOf(RecordingCacheErrorReporter.Report("solartimes", "find", cause))
         }
@@ -107,7 +108,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 store = store,
             )
 
-            repository.getSolarTimes(solarTimesQuery()) shouldBe NetworkResult.Success(data)
+            repository.lookUp(solarTimesQuery()) shouldBe fresh(data)
         }
 
         test("should report nothing when the store works") {
@@ -120,7 +121,7 @@ class CreateCachedSolarTimesRepositoryTest : FunSpec({
                 scope = testScope(),
             )
 
-            repository.getSolarTimes(solarTimesQuery())
+            repository.lookUp(solarTimesQuery())
 
             reporter.reports.shouldBeEmpty()
         }

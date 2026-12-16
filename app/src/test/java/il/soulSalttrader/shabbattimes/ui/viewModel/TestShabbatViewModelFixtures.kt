@@ -3,10 +3,18 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 import androidx.annotation.StringRes
 import il.soulSalttrader.shabbattimes.core.date.stubWeekendDates
 import il.soulSalttrader.shabbattimes.jerusalemLocation
+import il.soulSalttrader.shabbattimes.model.CurrentLocationState
+import il.soulSalttrader.shabbattimes.model.LocationPermission
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.RecordingCacheControl
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.InvalidateSolarTimesUseCase
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesCacheControl
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
@@ -15,6 +23,7 @@ import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.useCase.GetHalachicTimesUseCase
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
+import il.soulSalttrader.shabbattimes.useCase.ObserveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.RemoveSavedLocationUseCase
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
@@ -70,7 +79,7 @@ internal fun Fixture.shouldHaveEscapedUseCase(callsBefore: Int) =
 
 internal class Fixture(
     initialStatus: BackendConnectionStatus?,
-    decorate: (SolarTimesRepository) -> SolarTimesRepository = { it },
+    decorate: (SolarTimesRepository) -> SolarTimesLookup = { it.asFreshLookup() },
 ) {
     val connection = FakeBackendConnectionObserver(initialStatus)
     val solarTimes = FakeSolarTimesRepository()
@@ -81,31 +90,40 @@ internal class Fixture(
     val preferences = MutableStateFlow(HalachicTimesFixtures.preferences())
     val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true).apply { stubWeekendDates() }
 
+    val cacheControl: RecordingCacheControl
     val vm: ShabbatViewModel
 
     init {
         val currentLocationRepository = mockk<CurrentLocationRepository>(relaxed = true)
         val savedLocationsRepository = mockk<SavedLocationsRepository>(relaxed = true)
         val userPreferencesRepository = mockk<UserPreferencesRepository>(relaxed = true)
-
+        val permissionRepository = mockk<PermissionRepository>(relaxed = true)
+        val observeGpsLocation = mockk<ObserveGpsLocationUseCase>(relaxed = true)
 
         every { currentLocationRepository.location } returns currentLocation
         every { savedLocationsRepository.locations } returns savedLocations
         every { userPreferencesRepository.shabbatPreferences } returns preferences
+        every { permissionRepository.permissionState } returns MutableStateFlow(mockk<LocationPermission>(relaxed = true))
+        every { observeGpsLocation() } returns MutableStateFlow(CurrentLocationState.Idle)
+
+        val lookup = decorate(solarTimes)
+        // the real cache is its own control, with a plain lookup the calls are only recorded
+        cacheControl = RecordingCacheControl(forwardTo = lookup as? SolarTimesCacheControl)
 
         vm = ShabbatViewModel(
             currentLocationRepository = currentLocationRepository,
             savedLocationsRepository = savedLocationsRepository,
             reorderLocationsUseCase = mockk(relaxed = true),
             getHalachicTimesUseCase = GetHalachicTimesUseCase(
-                decorate(solarTimes),
+                lookup,
                 shabbatCalendar,
                 mockk<SolarDepressionTimeCalculator>(relaxed = true),
             ),
             removeLocationUseCase = removeLocation,
-            observeGpsLocationUseCase = mockk(relaxed = true),
+            invalidateSolarTimesUseCase = InvalidateSolarTimesUseCase(cacheControl),
+            observeGpsLocationUseCase = observeGpsLocation,
             userPreferencesRepository = userPreferencesRepository,
-            permissionRepository = mockk(relaxed = true),
+            permissionRepository = permissionRepository,
             backendConnectionObserver = connection,
             oneTimeMessageTracker = mockk(relaxed = true),
         )

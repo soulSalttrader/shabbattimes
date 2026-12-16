@@ -7,6 +7,7 @@ import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.model.TimeState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
@@ -134,7 +135,7 @@ internal class UseCaseHarness {
     val calculator: SolarDepressionTimeCalculator = mockk()
 
     val useCase = GetHalachicTimesUseCase(
-        solarTimesRepository = repository,
+        solarTimes = repository.asFreshLookup(),
         shabbatCalendar = HalachicTimesFixtures.calendar,
         havdalahCalculator = calculator,
     )
