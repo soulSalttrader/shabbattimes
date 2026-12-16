@@ -15,5 +15,9 @@ internal data class BackendApiConfig(val baseUrl: HttpUrl) {
 
             return BackendApiConfig(url)
         }
+
+        const val CONNECTION_TIMEOUT_SECONDS = 10L
+        const val READ_TIMEOUT_SECONDS = 25L
+        const val CALL_TIMEOUT_SECONDS = 30L
     }
 }
