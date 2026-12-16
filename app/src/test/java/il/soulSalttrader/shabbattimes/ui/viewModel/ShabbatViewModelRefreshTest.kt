@@ -8,6 +8,7 @@ import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.observer.advanceAndRun
 import il.soulSalttrader.shabbattimes.network.observer.collectValues
+import il.soulSalttrader.shabbattimes.remote.backend.api.BackendApiConfig.Companion.CALL_TIMEOUT_SECONDS
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.buildSolarTimes
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.withSolarTimesCache
@@ -25,8 +26,10 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotContain
+import io.kotest.matchers.comparables.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -279,6 +282,12 @@ class ShabbatViewModelRefreshTest : FunSpec({
 
                 effects.toasts() shouldNotContain toast(R.string.refresh_failed_showing_saved)
             }
+        }
+    }
+
+    context("refresh guard duration") {
+        test("should exceed the backend call timeout") {
+            REFRESH_GUARD shouldBeGreaterThan CALL_TIMEOUT_SECONDS.seconds
         }
     }
 })
