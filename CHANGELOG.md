@@ -28,33 +28,35 @@ Later versions were renumbered from the original tags.
 
 ## [Unreleased]
 
+## [v0.13.0] - 2026-12-16
+
 ### Changed
 
-- Updated AGP, Kotlin, Hilt, and Gradle wrapper
-- Updated project dependencies and SDK configuration
-- Migrated solar times repository to Ktor backend API
-- Distinguished between offline state and server connection failure
-- Optimized connectivity observer to register default network callback
-- Reordered debounce before distinctUntilChanged in network observer
-- Expired replay buffer immediately on stop in DebouncedInternetAccessObserver
-- Extracted solar times providers into BackendSolarTimesModule
-- Migrated network connectivity module to InternetAccessModule using Binds
-- Extracted installation ID components to dedicated package structure
-- Removed dead Failure state and handled load errors via toast
-- Renamed SolarTimesRequest to SolarTimesQuery
+- Updated AGP, Kotlin, Hilt, and Gradle wrapper [pull/32](https://github.com/soulSalttrader/shabbattimes/pull/32)
+- Updated project dependencies and SDK configuration [pull/33](https://github.com/soulSalttrader/shabbattimes/pull/33)
+- Migrated solar times repository to Ktor backend API [pull/38](https://github.com/soulSalttrader/shabbattimes/pull/38)
+- Distinguished between offline state and server connection failure [pull/39](https://github.com/soulSalttrader/shabbattimes/pull/39)
+- Optimized connectivity observer to register default network callback [pull/40](https://github.com/soulSalttrader/shabbattimes/pull/40)
+- Reordered debounce before distinctUntilChanged in network observer [pull/41](https://github.com/soulSalttrader/shabbattimes/pull/41)
+- Expired replay buffer immediately on stop in DebouncedInternetAccessObserver [pull/42](https://github.com/soulSalttrader/shabbattimes/pull/42)
+- Extracted solar times providers into BackendSolarTimesModule [pull/46](https://github.com/soulSalttrader/shabbattimes/pull/46)
+- Migrated network connectivity module to InternetAccessModule using Binds [pull/47](https://github.com/soulSalttrader/shabbattimes/pull/47)
+- Extracted installation ID components to dedicated package structure [pull/48](https://github.com/soulSalttrader/shabbattimes/pull/48)
+- Removed dead Failure state and handled load errors via toast [pull/49](https://github.com/soulSalttrader/shabbattimes/pull/49)
+- Renamed SolarTimesRequest to SolarTimesQuery [pull/50](https://github.com/soulSalttrader/shabbattimes/pull/50)
 
 ### Added
 
-- Introduced anonymous installation ID repository and storage
-- Implemented core backend client and contract test infrastructure
-- Validated BackendApiConfig and increased client read timeout
-- Introduced suspendRunCatching and direct cause unwrapping in NetworkResult
-- Implemented backend connection status polling and transition handling
-- Triggered on-demand backend reachability probe on request failure
-- Paused backend reachability polling while app is in the background
-- Implemented core ReadThroughCache infrastructure framework
-- Integrated CachedSolarTimesRepository decorator and DI bindings
-- Added pull-to-refresh support and cache invalidation flow
+- Introduced anonymous installation ID repository and storage [pull/34](https://github.com/soulSalttrader/shabbattimes/pull/34)
+- Implemented core backend client and contract test infrastructure [pull/35](https://github.com/soulSalttrader/shabbattimes/pull/35)
+- Validated BackendApiConfig and increased client read timeout [pull/36](https://github.com/soulSalttrader/shabbattimes/pull/36)
+- Introduced suspendRunCatching and direct cause unwrapping in NetworkResult [pull/37](https://github.com/soulSalttrader/shabbattimes/pull/37)
+- Implemented backend connection status polling and transition handling [pull/43](https://github.com/soulSalttrader/shabbattimes/pull/43)
+- Triggered on-demand backend reachability probe on request failure [pull/44](https://github.com/soulSalttrader/shabbattimes/pull/44)
+- Paused backend reachability polling while app is in the background [pull/45](https://github.com/soulSalttrader/shabbattimes/pull/45)
+- Implemented core ReadThroughCache infrastructure framework [pull/51](https://github.com/soulSalttrader/shabbattimes/pull/51)
+- Integrated CachedSolarTimesRepository decorator and DI bindings [pull/52](https://github.com/soulSalttrader/shabbattimes/pull/52)
+- Added pull-to-refresh support and cache invalidation flow [pull/53](https://github.com/soulSalttrader/shabbattimes/pull/53)
 
 ## [v0.12.4] - 2026-08-23
 
@@ -186,6 +188,7 @@ Later versions were renumbered from the original tags.
 
 - initial commit
 
+[v0.13.0]: https://github.com/soulSalttrader/shabbat-times/compare/v0.12.4...v0.13.0
 [v0.12.4]: https://github.com/soulSalttrader/shabbat-times/compare/v0.12.3...v0.12.4
 [v0.12.3]: https://github.com/soulSalttrader/shabbat-times/compare/v0.12.2...v0.12.3
 [v0.12.2]: https://github.com/soulSalttrader/shabbat-times/compare/v0.12.1...v0.12.2
