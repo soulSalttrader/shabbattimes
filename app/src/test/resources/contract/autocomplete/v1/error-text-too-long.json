@@ -1,0 +1,17 @@
+{
+  "request": "/v1/geocoding/autocomplete?text=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&lang=en",
+  "status": 400,
+  "body": {
+    "errorCode": "VALIDATION_FAILED",
+    "message": "Validation failed",
+    "traceId": "00000000-0000-0000-0000-000000000000",
+    "retryAfterSeconds": null,
+    "fieldErrors": [
+      {
+        "field": "text",
+        "code": "INVALID_AUTOCOMPLETE_TEXT",
+        "message": "Required 'text' must not exceed 50 characters"
+      }
+    ]
+  }
+}

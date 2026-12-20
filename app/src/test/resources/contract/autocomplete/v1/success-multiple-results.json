@@ -1,0 +1,28 @@
+{
+  "request": "/v1/geocoding/autocomplete?text=jerusalem&lang=he",
+  "status": 200,
+  "body": {
+    "code": "AUTOCOMPLETE_PROVIDED",
+    "message": "Autocomplete geocoding provided successfully",
+    "data": [
+      {
+        "latitude": 31.7788472,
+        "longitude": 35.2257856,
+        "cityName": "Jerusalem",
+        "locationName": "Jerusalem",
+        "countryCode": "il",
+        "fullAddress": "ירושלים, Jerusalem, Jerusalem District, Israel",
+        "timezone": "Asia/Jerusalem"
+      },
+      {
+        "latitude": 49.6623832,
+        "longitude": 14.036114,
+        "cityName": "Příbram",
+        "locationName": "Jerusalem",
+        "countryCode": "cz",
+        "fullAddress": "Jerusalem, Příbram, Středočeský kraj, צכיה",
+        "timezone": "Europe/Prague"
+      }
+    ]
+  }
+}

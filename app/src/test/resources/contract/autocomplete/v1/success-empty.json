@@ -1,0 +1,9 @@
+{
+  "request": "/v1/geocoding/autocomplete?text=qqqqqqqq&lang=en",
+  "status": 200,
+  "body": {
+    "code": "AUTOCOMPLETE_PROVIDED",
+    "message": "Autocomplete geocoding provided successfully",
+    "data": []
+  }
+}
