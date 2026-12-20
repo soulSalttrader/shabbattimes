@@ -10,7 +10,7 @@
       {
         "field": "lat",
         "code": "INVALID_LATITUDE",
-        "message": "Latitude must be between -90 and 90 degrees"
+        "message": "Required latitude must be between -90 and 90 degrees"
       }
     ]
   }

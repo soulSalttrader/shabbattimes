@@ -9,8 +9,8 @@
     "fieldErrors": [
       {
         "field": "elevation",
-        "code": "INVALID_ELEVATION",
-        "message": "Elevation must be false or omitted."
+        "code": "INVALID_SOLARTIMES_ELEVATION",
+        "message": "Elevation must be 'true' or 'false'"
       }
     ]
   }
