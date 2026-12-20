@@ -1,0 +1,17 @@
+{
+  "request": "/v1/geocoding/reverse?lng=4.89&lang=en",
+  "status": 400,
+  "body": {
+    "errorCode": "VALIDATION_FAILED",
+    "message": "Validation failed",
+    "traceId": "00000000-0000-0000-0000-000000000000",
+    "retryAfterSeconds": null,
+    "fieldErrors": [
+      {
+        "field": "lat",
+        "code": "INVALID_LATITUDE",
+        "message": "Required latitude 'lat' parameter is missing"
+      }
+    ]
+  }
+}

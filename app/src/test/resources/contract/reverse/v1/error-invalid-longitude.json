@@ -1,0 +1,17 @@
+{
+  "request": "/v1/geocoding/reverse?lat=52.37&lng=180.1&lang=en",
+  "status": 400,
+  "body": {
+    "errorCode": "VALIDATION_FAILED",
+    "message": "Validation failed",
+    "traceId": "00000000-0000-0000-0000-000000000000",
+    "retryAfterSeconds": null,
+    "fieldErrors": [
+      {
+        "field": "lng",
+        "code": "INVALID_LONGITUDE",
+        "message": "Required longitude must be between -180 and 180 degrees"
+      }
+    ]
+  }
+}
