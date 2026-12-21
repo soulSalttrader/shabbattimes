@@ -5,9 +5,9 @@ import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendSuccessResponse
-import il.soulSalttrader.shabbattimes.remote.backend.enqueueFixture
-import il.soulSalttrader.shabbattimes.remote.backend.enqueueJson
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
+import il.soulSalttrader.shabbattimes.remote.backend.support.enqueueFixture
+import il.soulSalttrader.shabbattimes.remote.backend.support.enqueueJson
 import il.soulSalttrader.shabbattimes.remote.backend.testRetrofit
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -56,7 +56,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
 
     context("query") {
         test("should call the v1 endpoint with exactly the four required parameters") {
-            server.enqueueFixture("success-regular-day")
+            server.enqueueFixture("solartimes/v1/success-regular-day")
             repository.getSolarTimes(query)
 
             val url = server.takeRequest().url
@@ -69,7 +69,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         }
 
         test("should send the date as ISO yyyy-MM-dd regardless of locale") {
-            server.enqueueFixture("success-regular-day")
+            server.enqueueFixture("solartimes/v1/success-regular-day")
             val previous = Locale.getDefault()
             try {
                 Locale.setDefault(Locale.forLanguageTag("ar-SA"))
@@ -83,7 +83,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
 
     context("success") {
         test("should map the regular-day fixture to SolarTimes") {
-            server.enqueueFixture("success-regular-day")
+            server.enqueueFixture("solartimes/v1/success-regular-day")
 
             val result = repository.getSolarTimes(query).shouldBeInstanceOf<NetworkResult.Success<*>>()
 
@@ -98,7 +98,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         }
 
         test("should map polar day to a success with null times") {
-            server.enqueueFixture("success-polar-day-null-times")
+            server.enqueueFixture("solartimes/v1/success-polar-day-null-times")
 
             val data = repository.getSolarTimes(query)
                 .shouldBeInstanceOf<NetworkResult.Success<*>>().data as SolarTimes
@@ -109,7 +109,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
 
     context("failures") {
         test("should fail with InvalidRequest on 400 and keep the field errors") {
-            server.enqueueFixture("error-invalid-timezone")
+            server.enqueueFixture("solartimes/v1/error-invalid-timezone")
 
             val error = failure().shouldBeInstanceOf<BackendException.InvalidRequest>()
 
@@ -124,7 +124,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         }
 
         test("should fail with a retryable ServiceProblem on 503") {
-            server.enqueueFixture("error-service-unavailable")
+            server.enqueueFixture("common/v1/error-service-unavailable")
 
             val error = failure().shouldBeInstanceOf<BackendException.ServiceProblem>()
 
@@ -134,7 +134,7 @@ class BackendSolarTimesRepositoryTest : FunSpec({
         }
 
         test("should fail with a non-retryable ServiceProblem on a rejected provider call") {
-            server.enqueueFixture("error-remote-rejected")
+            server.enqueueFixture("solartimes/v1/error-remote-rejected")
 
             failure().shouldBeInstanceOf<BackendException.ServiceProblem>().retryable shouldBe false
         }
