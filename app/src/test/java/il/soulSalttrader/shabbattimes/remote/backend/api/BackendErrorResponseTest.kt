@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes.remote.backend.api
 
-import il.soulSalttrader.shabbattimes.remote.backend.ContractFixtures
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
 import il.soulSalttrader.shabbattimes.remote.backend.network.backendCall
 import il.soulSalttrader.shabbattimes.remote.backend.probeApi
+import il.soulSalttrader.shabbattimes.remote.backend.support.ContractFixtures
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
@@ -46,12 +46,12 @@ class BackendErrorResponseTest : FunSpec({
         val fixtures = ContractFixtures.errors()
 
         test("should have an expectation for every error fixture and no stale ones") {
-            fixtures.map { it.name } shouldContainExactlyInAnyOrder expected.keys
+            fixtures.map { it.id } shouldContainExactlyInAnyOrder expected.keys
         }
 
         fixtures.forEach { fixture ->
-            val exp = expected[fixture.name] ?: return@forEach
-            test("should map ${fixture.name} to $exp") {
+            val exp = expected[fixture.id] ?: return@forEach
+            test("should map ${fixture.id} to $exp") {
                 val error = failureFor(fixture.status, fixture.body.toString())
                 val errorCode = fixture.body.getValue("errorCode").jsonPrimitive.content
 
