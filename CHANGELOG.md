@@ -28,6 +28,10 @@ Later versions were renumbered from the original tags.
 
 ## [Unreleased]
 
+### Changed
+
+- Refactored contract test fixtures to support namespaced areas
+
 ## [v0.13.0] - 2026-12-16
 
 ### Changed
