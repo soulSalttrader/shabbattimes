@@ -8,18 +8,18 @@ internal sealed interface Expected {
 // The app's decision for every recorded server error.
 // A new server fixture fails the drift guard until it is added here.
 internal val expected: Map<String, Expected> = mapOf(
-    "error-installation-header-malformed" to Expected.Invalid,
-    "error-installation-header-missing" to Expected.Invalid,
-    "error-service-unavailable" to Expected.Service(retryable = true),
+    "common/v1/error-installation-header-malformed" to Expected.Invalid,
+    "common/v1/error-installation-header-missing" to Expected.Invalid,
+    "common/v1/error-service-unavailable" to Expected.Service(retryable = true),
 
-    "error-internal" to Expected.Service(retryable = true),
-    "error-invalid-elevation" to Expected.Invalid,
-    "error-invalid-latitude" to Expected.Invalid,
-    "error-invalid-timezone" to Expected.Invalid,
-    "error-invalid-timezone-fixed-offset" to Expected.Invalid,
-    "error-missing-date" to Expected.Invalid,
-    "error-multiple-fields" to Expected.Invalid,
-    "error-remote-rejected" to Expected.Service(retryable = false),
-    "error-remote-timeout" to Expected.Service(retryable = true),
-    "error-remote-unavailable" to Expected.Service(retryable = true),
+    "solartimes/v1/error-internal" to Expected.Service(retryable = true),
+    "solartimes/v1/error-invalid-elevation" to Expected.Invalid,
+    "solartimes/v1/error-invalid-latitude" to Expected.Invalid,
+    "solartimes/v1/error-invalid-timezone" to Expected.Invalid,
+    "solartimes/v1/error-invalid-timezone-fixed-offset" to Expected.Invalid,
+    "solartimes/v1/error-missing-date" to Expected.Invalid,
+    "solartimes/v1/error-multiple-fields" to Expected.Invalid,
+    "solartimes/v1/error-remote-rejected" to Expected.Service(retryable = false),
+    "solartimes/v1/error-remote-timeout" to Expected.Service(retryable = true),
+    "solartimes/v1/error-remote-unavailable" to Expected.Service(retryable = true),
 )
