@@ -4,23 +4,29 @@ import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
+import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.repository.GeocodingAutocompleteRepository
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import java.net.SocketTimeoutException
 import java.time.ZoneId
 
 class GetLocationSuggestionsUseCaseTest : FunSpec({
     lateinit var repository: GeocodingAutocompleteRepository
     lateinit var useCase: GetLocationSuggestionsUseCase
 
-    val jerusalem = ResolvedLocation(
-        id = "il:31.7788:35.2258",
-        name = "Jerusalem",
-        coordinates = Coordinates(31.7788, 35.2258),
-        timeZoneId = ZoneId.of("Asia/Jerusalem"),
+    val jerusalem = LocationSuggestion(
+        location = ResolvedLocation(
+            id = "il:31.7788:35.2258",
+            name = "Jerusalem",
+            coordinates = Coordinates(31.7788, 35.2258),
+            timeZoneId = ZoneId.of("Asia/Jerusalem"),
+
+        ),
+        description = "Jerusalem, Israel",
     )
 
     beforeTest {
@@ -46,7 +52,7 @@ class GetLocationSuggestionsUseCaseTest : FunSpec({
         }
 
         test("should return a repository failure unchanged") {
-            val failure = NetworkResult.Failure(BackendException.Timeout(java.net.SocketTimeoutException()))
+            val failure = NetworkResult.Failure(BackendException.Timeout(SocketTimeoutException()))
             coEvery { repository.autocomplete(any()) } returns failure
 
             useCase("jerusalem") shouldBe failure
