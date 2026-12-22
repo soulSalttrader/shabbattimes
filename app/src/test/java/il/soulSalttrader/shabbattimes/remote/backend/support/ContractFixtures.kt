@@ -16,5 +16,6 @@ internal object ContractFixtures {
 
     fun all(prefix: String = "") = classpath.all(prefix)
     fun errors() = classpath.errors()
+    fun success(area: String) = classpath.success(area)
     fun byId(id: String) = classpath.byId(id)
 }
