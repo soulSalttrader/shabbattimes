@@ -6,8 +6,10 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryImpl
+import il.soulSalttrader.shabbattimes.repository.GeocodingAutocompleteRepository
 import il.soulSalttrader.shabbattimes.repository.GeocodingRepository
 import il.soulSalttrader.shabbattimes.repository.GeocodingRepositoryImpl
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
@@ -34,6 +36,10 @@ abstract class RepositoryModule {
     @Singleton
     @InMemory
     abstract fun bindCurrentLocationRepository(impl: CurrentLocationRepositoryImpl): CurrentLocationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAutocompleteRepository(impl: GeocodingAutocompleteRepository): AutocompleteRepository
 
     companion object {
         @Provides
