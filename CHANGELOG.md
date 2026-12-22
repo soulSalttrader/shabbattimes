@@ -32,6 +32,10 @@ Later versions were renumbered from the original tags.
 
 - Refactored contract test fixtures to support namespaced areas
 
+### Added
+
+- Introduced backendLanguageFor device language subtag normalizer
+
 ## [v0.13.0] - 2026-12-16
 
 ### Changed
