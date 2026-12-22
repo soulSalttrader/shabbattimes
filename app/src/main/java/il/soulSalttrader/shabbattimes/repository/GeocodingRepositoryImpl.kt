@@ -28,19 +28,4 @@ class GeocodingRepositoryImpl @Inject constructor(
             onFailure = { cause -> NetworkResult.Failure(cause) },
         )
     }
-
-    override suspend fun autocompleteGeocode(query: String) = withContext(dispatcher) {
-        val normalized = query.trim()
-        if (normalized.length < 2) {
-            return@withContext NetworkResult.Success(emptyList())
-        }
-
-        suspendRunCatching {
-            val response = geoapifyService.api.autocomplete(queryText = normalized)
-            response.results?.map { it.toResolvedLocation() } ?: emptyList()
-        }.fold(
-            onSuccess = { data -> NetworkResult.Success(data) },
-            onFailure = { cause -> NetworkResult.Failure(cause) },
-        )
-    }
 }
