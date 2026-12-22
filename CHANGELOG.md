@@ -31,6 +31,7 @@ Later versions were renumbered from the original tags.
 ### Changed
 
 - Refactored contract test fixtures to support namespaced areas
+- Extracted AutocompleteRepository from GeocodingRepository
 
 ### Added
 

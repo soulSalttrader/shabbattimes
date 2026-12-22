@@ -6,5 +6,4 @@ import il.soulSalttrader.shabbattimes.network.NetworkResult
 
 interface GeocodingRepository {
     suspend fun reverseGeocode(coordinates: Coordinates): NetworkResult<ResolvedLocation>
-    suspend fun autocompleteGeocode(query: String): NetworkResult<List<ResolvedLocation>>
 }
