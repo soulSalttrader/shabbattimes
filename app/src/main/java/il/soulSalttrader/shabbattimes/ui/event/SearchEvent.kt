@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.ui.event
 import android.util.Log
 import il.soulSalttrader.shabbattimes.Debug
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.ui.Input
 import il.soulSalttrader.shabbattimes.ui.Selection
 import il.soulSalttrader.shabbattimes.ui.reducer.Reducible
@@ -35,14 +36,14 @@ sealed interface SearchEvent : UiEvent, Reducible<SearchUiState> {
         }
     }
 
-    data class SuggestionsLoaded(val resolvedLocations: List<ResolvedLocation>) : SearchEvent {
+    data class SuggestionsLoaded(val suggestions: List<LocationSuggestion>) : SearchEvent {
         override val reducer = SearchReducer { state ->
             state.copy(
                 suggestionResults = when {
                     state.query is Input.Idle -> SearchResultState.Idle
                     state.query is Input.Empty -> SearchResultState.Idle
-                    resolvedLocations.isEmpty() -> SearchResultState.Empty
-                    else -> SearchResultState.Suggestions(resolvedLocations)
+                    suggestions.isEmpty() -> SearchResultState.Empty
+                    else -> SearchResultState.Suggestions(suggestions)
                 },
             )
         }

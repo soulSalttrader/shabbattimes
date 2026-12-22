@@ -22,12 +22,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import il.soulSalttrader.shabbattimes.TestTags
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 
 @Composable
 fun ColumnScope.LocationSearchSuggestionPanel(
     query: String,
     expanded: Boolean,
-    suggestions: List<ResolvedLocation>,
+    suggestions: List<LocationSuggestion>,
     onSuggestionSelected: (ResolvedLocation) -> Unit,
 
     modifier: Modifier = Modifier,
@@ -68,7 +69,7 @@ fun ColumnScope.LocationSearchSuggestionPanel(
 }
 
 private fun LazyListScope.suggestionList(
-    suggestions: List<ResolvedLocation>,
+    suggestions: List<LocationSuggestion>,
     onSuggestionSelected: (ResolvedLocation) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -92,18 +93,16 @@ private fun LazyListScope.suggestionList(
 
 @Composable
 private fun SuggestionListItem(
-    suggestion: ResolvedLocation,
+    suggestion: LocationSuggestion,
     modifier: Modifier,
     onSuggestionSelected: (ResolvedLocation) -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(suggestion.name) },
-        supportingContent = { Text("${suggestion.timeZoneId}") },
+        headlineContent = { Text(suggestion.location.name) },
+        supportingContent = suggestion.description?.let { description -> { Text(description) } },
         modifier = modifier
             .fillMaxWidth()
-            .clickable {
-                onSuggestionSelected(suggestion)
-            }
+            .clickable { onSuggestionSelected(suggestion.location) }
             .testTag(TestTags.SEARCH_SUGGESTION_ITEM),
     )
 }

@@ -5,10 +5,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.constants.LocationConfig.MAX_SAVED_LOCATIONS
 import il.soulSalttrader.shabbattimes.common.userMessage
-import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.model.SaveLocationResult
 import il.soulSalttrader.shabbattimes.network.onFailure
 import il.soulSalttrader.shabbattimes.network.onSuccess
+import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
@@ -20,6 +20,7 @@ import il.soulSalttrader.shabbattimes.ui.search.SearchUiState
 import il.soulSalttrader.shabbattimes.useCase.GetLocationSuggestionsUseCase
 import il.soulSalttrader.shabbattimes.useCase.SaveLocationUseCase
 import jakarta.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
@@ -49,8 +50,8 @@ class SearchViewModel @Inject constructor(
         .distinctUntilChanged()
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private val suggestionsLocationFlow: StateFlow<List<ResolvedLocation>> = queryFlow
-        .debounce(300)
+    private val suggestionsLocationFlow: StateFlow<List<LocationSuggestion>> = queryFlow
+        .debounce(300.milliseconds)
         .flatMapLatest { query ->
             flow {
                 getLocationSuggestion(query)
