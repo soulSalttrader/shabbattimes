@@ -35,6 +35,7 @@ Later versions were renumbered from the original tags.
 ### Added
 
 - Introduced backendLanguageFor device language subtag normalizer
+- Synchronized geocoding contract test JSON fixtures from backend server
 
 ## [v0.13.0] - 2026-12-16
 

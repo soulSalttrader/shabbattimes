@@ -10,7 +10,7 @@
       {
         "field": "date",
         "code": "INVALID_DATE",
-        "message": "Date parameter is missing or invalid"
+        "message": "Required date `date` parameter is missing"
       }
     ]
   }

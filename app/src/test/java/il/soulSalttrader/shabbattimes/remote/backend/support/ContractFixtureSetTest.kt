@@ -62,4 +62,19 @@ class ContractFixtureSetTest : FunSpec({
                 listOf("solartimes/v1/error-internal", "autocomplete/v1/error-internal")
         }
     }
+
+    context("success(area)") {
+        test("should return only the success fixtures of that area") {
+            fixtures.success("autocomplete").map { it.id } shouldBe listOf("autocomplete/v1/success-empty")
+        }
+
+        test("should fail loudly for an area without success fixtures, naming the known areas") {
+            shouldThrow<IllegalStateException> { fixtures.success("solartimes") }
+                .message shouldContain "autocomplete"
+        }
+
+        test("should fail loudly for an unknown area") {
+            shouldThrow<IllegalStateException> { fixtures.success("nope") }
+        }
+    }
 })

@@ -26,6 +26,11 @@ internal class ContractFixtureSet(private val root: File) {
 
     fun errors(): List<ContractFixture> = all("error-")
 
+    fun success(area: String): List<ContractFixture> =
+        all("success-").filter { it.area == area }.ifEmpty {
+            error("No success fixtures for area '$area'. Areas: ${all().map { it.area }.distinct().joinToString()}")
+        }
+
     fun byId(id: String): ContractFixture {
         val all = all()
         return all.firstOrNull { it.id == id }

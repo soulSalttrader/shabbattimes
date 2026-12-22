@@ -10,17 +10,17 @@
       {
         "field": "date",
         "code": "INVALID_DATE",
-        "message": "Date must be a valid ISO-8601 date"
+        "message": "Required date must be a valid ISO-8601 date"
       },
       {
         "field": "lat",
         "code": "INVALID_LATITUDE",
-        "message": "Latitude must be between -90 and 90 degrees"
+        "message": "Required latitude must be between -90 and 90 degrees"
       },
       {
         "field": "lng",
         "code": "INVALID_LONGITUDE",
-        "message": "Longitude must be between -180 and 180 degrees"
+        "message": "Required longitude must be between -180 and 180 degrees"
       }
     ]
   }

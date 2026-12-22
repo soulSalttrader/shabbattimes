@@ -20,6 +20,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
 class BackendErrorResponseTest : FunSpec({
@@ -56,7 +57,7 @@ class BackendErrorResponseTest : FunSpec({
                 val errorCode = fixture.body.getValue("errorCode").jsonPrimitive.content
 
                 when (exp) {
-                    Expected.Invalid -> {
+                    is Expected.Invalid -> {
                         val invalid = error.shouldBeInstanceOf<BackendException.InvalidRequest>()
                         invalid.fieldErrors.size shouldBe ((fixture.body["fieldErrors"] as? JsonArray)?.size ?: 0)
                         invalid.traceId shouldBe fixture.body["traceId"]?.jsonPrimitive?.contentOrNull
@@ -67,6 +68,8 @@ class BackendErrorResponseTest : FunSpec({
                         service.errorCode shouldBe errorCode
                         service.retryable shouldBe exp.retryable
                     }
+                    is Expected.RateLimited -> error.shouldBeInstanceOf<BackendException.RateLimited>()
+                        .retryAfterSeconds shouldBe fixture.body["retryAfterSeconds"]?.jsonPrimitive?.intOrNull
                 }
             }
         }

@@ -1,0 +1,11 @@
+{
+  "request": "/does-not-exist",
+  "status": 404,
+  "body": {
+    "errorCode": "ROUTE_NOT_FOUND",
+    "message": "The requested endpoint does not exist",
+    "traceId": null,
+    "retryAfterSeconds": null,
+    "fieldErrors": null
+  }
+}

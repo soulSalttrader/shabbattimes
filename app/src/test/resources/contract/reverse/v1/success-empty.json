@@ -1,0 +1,9 @@
+{
+  "request": "/v1/geocoding/reverse?lat=0.0&lng=-30.0&lang=en",
+  "status": 200,
+  "body": {
+    "code": "REVERSE_PROVIDED",
+    "message": "Reverse geocoding provided successfully",
+    "data": []
+  }
+}
