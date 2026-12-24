@@ -7,18 +7,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-@OptIn(ExperimentalMaterial3Api::class, FlowPreview::class)
 @Composable
 fun LocationSearchScreen(
     searchConfig: SearchConfig,
@@ -29,7 +25,6 @@ fun LocationSearchScreen(
     LaunchedEffect(Unit) {
         snapshotFlow { state.text.toString() }
             .distinctUntilChanged()
-            .debounce(300)
             .collect { query -> searchConfig.action.onQueryChanged(query) }
     }
 
@@ -61,7 +56,7 @@ fun LocationSearchScreen(
             LocationSearchSuggestionPanel(
                 query = state.text.toString(),
                 expanded = searchConfig.state.searchActive,
-                suggestions = searchConfig.state.suggestions,
+                results = searchConfig.state.results,
                 onSuggestionSelected = { suggestion ->
                     searchConfig.action.onSuggestionSelected(suggestion)
                     state.setTextAndPlaceCursorAtEnd(suggestion.name)

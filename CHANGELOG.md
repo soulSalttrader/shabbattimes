@@ -32,6 +32,7 @@ Later versions were renumbered from the original tags.
 
 - Refactored contract test fixtures to support namespaced areas
 - Extracted AutocompleteRepository from GeocodingRepository
+- Handled SearchResultState in the UI panel and filtered out stale asynchronous responses
 
 ### Added
 

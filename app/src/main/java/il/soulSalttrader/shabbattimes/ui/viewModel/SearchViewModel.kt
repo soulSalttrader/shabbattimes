@@ -4,11 +4,8 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.constants.LocationConfig.MAX_SAVED_LOCATIONS
-import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.model.SaveLocationResult
-import il.soulSalttrader.shabbattimes.network.onFailure
-import il.soulSalttrader.shabbattimes.network.onSuccess
-import il.soulSalttrader.shabbattimes.model.LocationSuggestion
+import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
@@ -16,25 +13,25 @@ import il.soulSalttrader.shabbattimes.ui.event.SearchEvent
 import il.soulSalttrader.shabbattimes.ui.event.UiEvent
 import il.soulSalttrader.shabbattimes.ui.normalizedOrEmpty
 import il.soulSalttrader.shabbattimes.ui.normalizedOrNull
+import il.soulSalttrader.shabbattimes.ui.search.SearchResultState
 import il.soulSalttrader.shabbattimes.ui.search.SearchUiState
 import il.soulSalttrader.shabbattimes.useCase.GetLocationSuggestionsUseCase
 import il.soulSalttrader.shabbattimes.useCase.SaveLocationUseCase
 import jakarta.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
@@ -44,42 +41,10 @@ class SearchViewModel @Inject constructor(
     private val getLocationSuggestion: GetLocationSuggestionsUseCase,
     oneTimeMessageTracker: OneTimeMessageTracker,
 ) : BaseViewModel(oneTimeMessageTracker) {
-    private val _state: MutableStateFlow<SearchUiState> = MutableStateFlow(value = SearchUiState())
-    private val queryFlow: Flow<String> = _state
-        .map { it.query.normalizedOrEmpty() }
-        .distinctUntilChanged()
+    private val _state = MutableStateFlow(SearchUiState())
+    val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    private val suggestionsLocationFlow: StateFlow<List<LocationSuggestion>> = queryFlow
-        .debounce(300.milliseconds)
-        .flatMapLatest { query ->
-            flow {
-                getLocationSuggestion(query)
-                    .onSuccess { suggestions -> emit(suggestions) }
-                    .onFailure { e -> emitEffect(UiEffect.ShowToast(e.cause.userMessage())) }
-            }
-        }
-        .catch { cause ->
-            SearchEvent.SuggestionsLoadFailed(cause).reducer reduce _state.value
-            emitEffect(UiEffect.ShowToast(cause.userMessage()))
-            emit(emptyList())
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList(),
-        )
-
-    val state: StateFlow<SearchUiState> = combine(
-        _state,
-        suggestionsLocationFlow,
-    ) { state, suggestions ->
-        SearchEvent.SuggestionsLoaded(suggestions).reducer reduce state
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SearchUiState(),
-    )
+    init { observeSearches() }
 
     fun dispatch(event: UiEvent) {
         val newState = _state.updateAndGet { current ->
@@ -94,6 +59,37 @@ class SearchViewModel @Inject constructor(
             else -> Unit
         }
     }
+
+    /**
+     * A search is pending exactly while the state says Loading.
+     * A new or cleared query cancels it.
+     * */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun observeSearches() {
+        viewModelScope.launch {
+            _state
+                .map { state ->
+                    state.query.normalizedOrEmpty()
+                        .takeIf { state.suggestionResults is SearchResultState.Loading }
+                }
+                .distinctUntilChanged()
+                .flatMapLatest { query -> if (query == null) emptyFlow() else search(query) }
+                .collect { result -> _state.update { result.reducer reduce it } }
+        }
+    }
+
+    private fun search(query: String): Flow<SearchEvent> =
+        flow {
+            delay(SEARCH_DEBOUNCE)
+            val event = when (val result = getLocationSuggestion(query)) {
+                is NetworkResult.Success -> SearchEvent.SuggestionsLoaded(query, result.data)
+                is NetworkResult.Failure -> SearchEvent.SuggestionsLoadFailed(query, result.cause)
+            }
+            emit(event)
+        }.catch { cause ->
+            // Inside flatMapLatest, so one failure does not end later searches.
+            emit(SearchEvent.SuggestionsLoadFailed(query, cause))
+        }
 
     private fun handleSuggestionSelected(state: SearchUiState) {
         val resolved = state.selectedSuggestion.normalizedOrNull() ?: return
@@ -110,8 +106,13 @@ class SearchViewModel @Inject constructor(
                         onAction = { dispatch(SearchEvent.SearchVisibilityChanged(false)) },
                     ),
                 )
-                SaveLocationResult.Success -> emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.location_added)))
+                SaveLocationResult.Success ->
+                    emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.location_added)))
             }
         }
+    }
+
+    private companion object {
+        val SEARCH_DEBOUNCE = 300.milliseconds
     }
 }

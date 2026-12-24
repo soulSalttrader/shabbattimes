@@ -2,33 +2,40 @@ package il.soulSalttrader.shabbattimes.ui.search
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.TestTags
-import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
+import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.ui.UiText.Resource
 
 @Composable
 fun ColumnScope.LocationSearchSuggestionPanel(
     query: String,
     expanded: Boolean,
-    suggestions: List<LocationSuggestion>,
+    results: SearchResultState,
     onSuggestionSelected: (ResolvedLocation) -> Unit,
 
     modifier: Modifier = Modifier,
@@ -43,6 +50,9 @@ fun ColumnScope.LocationSearchSuggestionPanel(
     listModifier: Modifier = Modifier,
     itemsContent: LazyListScope.() -> Unit = {},
 ) {
+    val errorMessage = (results as? SearchResultState.Failure)?.let { it.cause.userMessage().asString() }
+    val noResultsHint = Resource(R.string.search_no_results,listOf(query.trim())).asString()
+
     AnimatedVisibility(
         modifier = modifier.then(visibilityModifier),
         visible = expanded,
@@ -59,9 +69,12 @@ fun ColumnScope.LocationSearchSuggestionPanel(
             ) {
                 itemsContent()
 
-                when {
-                    suggestions.isNotEmpty() -> suggestionList(suggestions, onSuggestionSelected)
-                    query.isNotEmpty() -> suggestionHint(query)
+                when (results) {
+                    is SearchResultState.Idle -> Unit
+                    is SearchResultState.Loading -> loadingIndicator()
+                    is SearchResultState.Empty -> suggestionHint(hint = noResultsHint)
+                    is SearchResultState.Suggestions -> suggestionList(results.suggestions, onSuggestionSelected)
+                    is SearchResultState.Failure -> errorMessage?.let { suggestionHint(hint = it) }
                 }
             }
         }
@@ -98,7 +111,7 @@ private fun SuggestionListItem(
     onSuggestionSelected: (ResolvedLocation) -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(suggestion.location.name) },
+        content = { Text(suggestion.location.name) },
         supportingContent = suggestion.description?.let { description -> { Text(description) } },
         modifier = modifier
             .fillMaxWidth()
@@ -108,14 +121,21 @@ private fun SuggestionListItem(
 }
 
 private fun LazyListScope.suggestionHint(
-    query: String,
     modifier: Modifier = Modifier,
-    hint: String = "No results for \"$query\"",
+    hint: String,
 ) {
     item {
-        Text(
-            text = hint,
-            modifier = modifier.padding(16.dp),
-        )
+        Text(text = hint, modifier = modifier.padding(16.dp))
+    }
+}
+
+private fun LazyListScope.loadingIndicator() {
+    item {
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator(modifier = Modifier.size(24.dp))
+        }
     }
 }
