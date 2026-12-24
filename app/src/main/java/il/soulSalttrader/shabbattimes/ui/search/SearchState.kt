@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes.ui.search
 
-import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 
 data class SearchState(
-    val suggestions: List<ResolvedLocation>,
+    val suggestions: List<LocationSuggestion>,
     val hasQuery: Boolean,
     val searchActive: Boolean,
 )
