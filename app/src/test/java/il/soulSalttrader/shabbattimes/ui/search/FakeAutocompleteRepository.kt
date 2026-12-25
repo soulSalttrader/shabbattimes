@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
-internal class FakeAutocompleteRepository : AutocompleteRepository{
+internal class FakeAutocompleteRepository : AutocompleteRepository {
     val queries = mutableListOf<String>()
 
     var answer: (String) -> NetworkResult<List<LocationSuggestion>> = {

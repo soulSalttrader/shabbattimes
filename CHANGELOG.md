@@ -39,6 +39,7 @@ Later versions were renumbered from the original tags.
 - Introduced backendLanguageFor device language subtag normalizer
 - Synchronized geocoding contract test JSON fixtures from backend server
 - Implemented LocationSuggestion domain model and supporting address description to autocomplete UI
+- Added backend client for autocomplete endpoint (/v1/geocoding/autocomplete)
 
 ## [v0.13.0] - 2026-12-16
 

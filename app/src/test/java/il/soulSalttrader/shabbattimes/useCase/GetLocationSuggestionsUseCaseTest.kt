@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
-import il.soulSalttrader.shabbattimes.repository.GeocodingAutocompleteRepository
+import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
 import il.soulSalttrader.shabbattimes.ui.search.jerusalemSuggestion
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -12,7 +12,7 @@ import io.mockk.mockk
 import java.net.SocketTimeoutException
 
 class GetLocationSuggestionsUseCaseTest : FunSpec({
-    lateinit var repository: GeocodingAutocompleteRepository
+    lateinit var repository: AutocompleteRepository
     lateinit var useCase: GetLocationSuggestionsUseCase
 
     beforeTest {
