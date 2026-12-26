@@ -16,5 +16,6 @@ class GetLocationSuggestionsUseCase @Inject constructor(
 
     companion object {
         const val MIN_QUERY_LENGTH = 2
+        const val MAX_QUERY_LENGTH = 50
     }
 }

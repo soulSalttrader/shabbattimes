@@ -7,6 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.remote.backend.di.BackendRetrofit
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.BackendAutocompleteApi
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.BackendAutocompleteRepository
+import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
 import jakarta.inject.Singleton
 import retrofit2.Retrofit
 import java.util.*
@@ -23,9 +24,9 @@ internal object BackendAutocompleteModule {
 
     @Provides
     @Singleton
-    internal fun provideBackendAutocompleteRepository(
+    internal fun provideAutocompleteRepository(
         api: BackendAutocompleteApi,
         dispatcher: CoroutineDispatcher,
-    ): BackendAutocompleteRepository =
+    ): AutocompleteRepository =
         BackendAutocompleteRepository(api, dispatcher) { Locale.getDefault().language }
 }
