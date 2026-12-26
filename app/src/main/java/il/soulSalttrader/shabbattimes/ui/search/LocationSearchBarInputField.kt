@@ -2,7 +2,9 @@ package il.soulSalttrader.shabbattimes.ui.search
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SearchBarDefaults
@@ -17,7 +19,7 @@ import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.TestTags
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIcon
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIconImage
-import kotlinx.coroutines.FlowPreview
+import il.soulSalttrader.shabbattimes.useCase.GetLocationSuggestionsUseCase
 
 @Composable
 fun LocationSearchBarInputField(
@@ -66,7 +68,7 @@ private fun onTrailingIconClick(
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class, FlowPreview::class)
+@OptIn(ExperimentalMaterial3Api::class)
 private fun SearchBarInputField(
     state: TextFieldState,
     expanded: Boolean,
@@ -89,6 +91,9 @@ private fun SearchBarInputField(
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         shape = shape,
+        inputTransformation = InputTransformation.maxLengthReject(
+            GetLocationSuggestionsUseCase.MAX_QUERY_LENGTH
+        ),
     )
 }
 
