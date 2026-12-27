@@ -34,6 +34,7 @@ Later versions were renumbered from the original tags.
 - Extracted AutocompleteRepository from GeocodingRepository
 - Handled SearchResultState in the UI panel and filtered out stale asynchronous responses
 - Removed Geoapify autocomplete endpoints and repository
+- Replaced GeocodingRepository with ReverseRepository interface and updated GPS location use case
 
 ### Added
 
