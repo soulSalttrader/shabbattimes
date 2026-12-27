@@ -45,11 +45,13 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
 
     val onCardClick = {
         when (permissionUiState.permission.dispatchCardAction()) {
-            CardAction.OpenGpsSearch         -> gpsViewMode.dispatch(GpsEvent.GpsLocationRequested)
-            CardAction.ShowDeniedPermanently -> permissionViewModel.dispatch(PermissionEvent.TappedCardDeniedPermanently)
-            CardAction.ShowDeniedRationale   -> permissionViewModel.dispatch(PermissionEvent.TappedCardDenied)
-            CardAction.PermissionRequested   -> permissionViewModel.dispatch(PermissionEvent.PermissionRequested)
-            CardAction.None                  -> Unit
+            CardAction.OpenGpsSearch -> gpsViewMode.dispatch(GpsEvent.GpsLocationRequested)
+            CardAction.ShowDeniedPermanently -> {
+                permissionViewModel.dispatch(PermissionEvent.TappedCardDeniedPermanently)
+            }
+            CardAction.ShowDeniedRationale -> permissionViewModel.dispatch(PermissionEvent.TappedCardDenied)
+            CardAction.PermissionRequested -> permissionViewModel.dispatch(PermissionEvent.PermissionRequested)
+            CardAction.None -> Unit
         }
     }
 
@@ -59,11 +61,11 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
     )
 
     when (val entries = shabbatState.shabbat) {
-        is ShabbatResultState.Idle    -> LoadingScreen()
+        is ShabbatResultState.Idle -> LoadingScreen()
 
         is ShabbatResultState.Loading -> LoadingScreen()
 
-        is ShabbatResultState.Empty   -> {
+        is ShabbatResultState.Empty -> {
             ShabbatContent(
                 items = listOf(
                     ShabbatEntry(
@@ -78,7 +80,7 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
             )
         }
 
-        is ShabbatResultState.Ready   -> {
+        is ShabbatResultState.Ready -> {
             ShabbatContent(
                 items = entries.entries,
                 swipeConfig = SwipeConfig(toLeft = SwipeState.Delete) { item ->
@@ -86,23 +88,22 @@ fun ShabbatScreen(snackbarHostState: SnackbarHostState) {
                         ShabbatEvent.LocationDeleted(
                             savedLocation = item.location,
                             isCurrent = item.status == LocationStatus.Current,
-                        )
+                        ),
                     )
                 },
                 searchConfig = searchConfig,
+                refreshConfig = RefreshConfig(
+                    isRefreshing = shabbatState.isRefreshing,
+                    onRefresh = { shabbatViewModel.dispatch(ShabbatEvent.RefreshRequested) },
+                ),
                 onClick = onCardClick,
                 onReorder = { from, to ->
                     shabbatViewModel.dispatch(
-                        ShabbatEvent.ReorderLocations(from = from, to = to)
+                        ShabbatEvent.ReorderLocations(from = from, to = to),
                     )
                 },
             )
         }
-
-        is ShabbatResultState.Failure -> FailureScreen(
-            cause = entries.cause,
-            onRetry = { shabbatViewModel.dispatch(ShabbatEvent.RetryLoadShabbatEntry) },
-        )
     }
 
     LaunchedEffect(Unit) {
@@ -156,21 +157,30 @@ abstract class RepositoryModule {
     @Singleton
     @InMemory
     abstract fun bindCurrentLocationRepository(impl: CurrentLocationRepositoryImpl): CurrentLocationRepository
-}
 
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class PersistenceModule {
+    companion object {
+        @Provides
+        @Singleton
+        fun provideGpsLocationRepository(
+            fusedClient: FusedLocationProviderClient,
+            @ApplicationScope scope: CoroutineScope,
+            permissionRepository: PermissionRepository,
+        ): GpsLocationRepository =
+            GpsLocationRepositoryImpl(fusedClient, scope, permissionRepository)
 
-    @Binds
-    @Singleton
-    @Persisted
-    abstract fun bindSavedLocationsRepo(impl: SavedLocationsRepositoryRoom): SavedLocationsRepository
+        @Provides
+        @Singleton
+        fun provideReverseRepository(
+            geoapifyService: GeoapifyService,
+            dispatcher: CoroutineDispatcher,
+        ): ReverseRepository = GeocodingReverseRepository(geoapifyService, dispatcher)
 
-    @Binds
-    @Singleton
-    @Persisted
-    abstract fun bindCurrentLocationRepo(impl: CurrentLocationRepositoryRoom): CurrentLocationRepository
+        @Provides
+        @Singleton
+        fun providePreferencesRepository(
+            userPreferences: UserPreferences,
+        ): UserPreferencesRepository = UserPreferencesRepositoryImpl(userPreferences)
+    }
 }
 ```
 
@@ -198,26 +208,48 @@ class ShabbatViewModel @Inject constructor(
     private val reorderLocationsUseCase: ReorderLocationsUseCase,
     private val getHalachicTimesUseCase: GetHalachicTimesUseCase,
     private val removeLocationUseCase: RemoveSavedLocationUseCase,
+    private val invalidateSolarTimesUseCase: InvalidateSolarTimesUseCase,
     observeGpsLocationUseCase: ObserveGpsLocationUseCase,
     userPreferencesRepository: UserPreferencesRepository,
     permissionRepository: PermissionRepository,
-    networkConnectivityObserver: NetworkObserver,
+    backendConnectionObserver: BackendConnectionObserver,
     oneTimeMessageTracker: OneTimeMessageTracker,
 ) : BaseViewModel(oneTimeMessageTracker) {
-    private val reloadTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    private data class LoadRequest(
+        val locations: List<SavedLocation>,
+        val preferences: ShabbatPreferences,
+        val refreshId: Long,
+    )
+
+    private val reloadTrigger = MutableSharedFlow<Long>(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+    )
+
+    private var latestRefreshId = 0L
+    private var answeredRefreshId = 0L
+    private var refreshGuard: Job? = null
+
+    private val connectionStatus: StateFlow<BackendConnectionStatus?> =
+        backendConnectionObserver.status
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = null,
+            )
 
     init {
         viewModelScope.launch {
-            networkConnectivityObserver.isConnected
-                .distinctUntilChanged()
-                .drop(1)
-                .collect { connected ->
-                    when (connected) {
-                        true -> emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.restored_internet)))
-                        else -> emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.error_no_internet)))
-                    }
+            connectionStatus
+                .filterNotNull()
+                .pairwise() // the first status only seeds "previous": nothing to announce yet
+                .collect { (previous, current) ->
+                    connectionChangeMessage(previous, current)?.let { emitEffect(ShowToast(it)) }
 
-                    if (connected) { reloadTrigger.tryEmit(Unit) }
+                    if (current == Connected) {
+                        reloadTrigger.tryEmit(latestRefreshId)
+                    }
                 }
         }
     }
@@ -227,38 +259,43 @@ class ShabbatViewModel @Inject constructor(
         currentLocationRepository.location,
         savedLocationsRepository.locations,
         userPreferencesRepository.shabbatPreferences,
-        reloadTrigger.onStart { emit(Unit) },
-    ) { gpsLocation, savedLocations, preferences, _ ->
+        reloadTrigger.onStart { emit(latestRefreshId) },
+    ) { gpsLocation, savedLocations, preferences, refreshId ->
         val locations = buildList {
             gpsLocation?.let { add(it) }
             addAll(savedLocations)
         }
 
-        locations to preferences
-    }.flatMapLatest { (savedLocations, preferences) ->
+        LoadRequest(locations, preferences, refreshId)
+    }.flatMapLatest { request ->
         flow {
-            val results = getHalachicTimesUseCase(savedLocations, preferences)
+            val results = getHalachicTimesUseCase(request.locations, request.preferences)
             val successes = results.filterIsInstance<NetworkResult.Success<HalachicTimes>>()
                 .map { it.data }
 
             successes.toUnavailabilityWarning()?.let { message ->
                 emitOnce(OneTimeMessage.UNAVAILABLE_TIME_WARNING, UiEffect.ShowSnackBar(message))
             }
-            emitBatchOutcome(results.toBatchOutcome())
+            val connection = connectionStatus.value // BackendConnectionStatus?, null = not known yet
+            val outcome = results.toBatchOutcome { it.userMessage(connection) }
+            emitBatchOutcome(outcome)
 
             emit(successes)
+
+            val answersPull = completeRun(request.refreshId)
+
+            if (answersPull && outcome is BatchOutcome.AllSucceeded) {
+                successes.toRefreshOutcome().toMessage()?.let { emitEffect(ShowToast(it)) }
+            }
+        }.catch { cause ->
+            emitEffect(ShowToast(cause.userMessage(connectionStatus.value)))
+            completeRun(request.refreshId)
         }
-    }
-        .catch { cause ->
-            dispatch(ShabbatEvent.ShabbatEntryLoadFailed(cause))
-            emitEffect(UiEffect.ShowToast(cause.userMessage()))
-            emit(emptyList())
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList(),
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList(),
+    )
 
     private val _state: MutableStateFlow<ShabbatUiState> = MutableStateFlow(value = ShabbatUiState())
 
@@ -269,7 +306,12 @@ class ShabbatViewModel @Inject constructor(
         savedLocationsRepository.locations,
         permissionRepository.permissionState,
     ) { state, halachicTimes, currentLocationState, savedLocations, permission ->
-        ShabbatEvent.ShabbatEntryLoaded(savedLocations, currentLocationState, halachicTimes, permission).reducer reduce state
+        ShabbatEvent.ShabbatEntryLoaded(
+            savedLocations,
+            currentLocationState,
+            halachicTimes,
+            permission,
+        ).reducer reduce state
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -280,15 +322,42 @@ class ShabbatViewModel @Inject constructor(
         _state.updateAndGet { current ->
             when (event) {
                 is ShabbatEvent -> event.reducer reduce current
-                else            -> current
+                else -> current
             }
         }
 
         when (event) {
-            is ShabbatEvent.LocationDeleted  -> handleDeleteLocation(event)
+            is ShabbatEvent.LocationDeleted -> handleDeleteLocation(event)
             is ShabbatEvent.ReorderLocations -> handleReorderLocations(event)
-            else                             -> Unit
+            is ShabbatEvent.RefreshRequested -> handleRefresh()
+            else -> Unit
         }
+    }
+
+    private fun handleRefresh() {
+        latestRefreshId++
+        startRefreshGuard()
+        invalidateSolarTimesUseCase()
+        reloadTrigger.tryEmit(latestRefreshId)
+    }
+
+    private fun startRefreshGuard() {
+        refreshGuard?.cancel()
+        refreshGuard = viewModelScope.launch {
+            delay(REFRESH_GUARD)
+            dispatch(ShabbatEvent.RefreshFinished)
+        }
+    }
+
+    private fun completeRun(refreshId: Long): Boolean {
+        val answersPull = refreshId > answeredRefreshId
+        if (answersPull) answeredRefreshId = refreshId
+
+        if (refreshId >= latestRefreshId) {
+            refreshGuard?.cancel()
+            dispatch(ShabbatEvent.RefreshFinished)
+        }
+        return answersPull
     }
 
     private fun handleReorderLocations(event: ShabbatEvent.ReorderLocations) {
@@ -362,7 +431,8 @@ The data layer follows clean architecture principles with repository abstraction
 | `GpsLocationRepository` | Live device GPS, emits raw `Flow<Location?>` — never persisted                                                                      |
 | `CurrentLocationRepository` | Shared GPS-resolved location between ViewModels. `GpsViewModel` writes via `UpdateCurrentLocationUseCase`, `ShabbatViewModel` reads |
 | `SavedLocationsRepository` | User-saved locations CRUD (Room)                                                                                                    |
-| `GeocodingRepository` | Reverse geocode + autocomplete via Geoapify                                                                                         |
+| `AutocompleteRepository` | Autocomplete autocomplete via Geoapify                                                                                         |
+| `ReverseRepository` | Reverse geocode via Geoapify                                                                                         |
 | `SolarTimesRepository` | Fetches solar times per `SolarTimesQuery` via backend API                                                                          |
 
 ## KotlinX Serialization
@@ -406,29 +476,25 @@ Use cases encapsulate specific business logic and coordinate data flow between r
 
 ```kotlin
 class ResolveGpsLocationUseCase @Inject constructor(
-    private val geocodingRepository: GeocodingRepository,
+    private val reverseRepository: ReverseRepository,
     private val observeGpsLocation: ObserveGpsLocationUseCase,
 ) {
     @OptIn(ExperimentalCoroutinesApi::class)
-    operator fun invoke(): Flow<GpsResultState> =
-        observeGpsLocation()
-          .flatMapLatest { state ->
-              when (state) {
+    operator fun invoke(): Flow<GpsResultState> = observeGpsLocation()
+        .flatMapLatest { state ->
+            when (state) {
                 is CurrentLocationState.Idle -> flowOf(GpsResultState.Idle)
                 is CurrentLocationState.Fetching -> flowOf(GpsResultState.Loading)
-                is CurrentLocationState.Available -> resolveLocation(state.coordinates)
-              }
-          }
-
-    private fun resolveLocation(coordinates: Coordinates): Flow<GpsResultState> = flow {
-        emit(GpsResultState.Loading)
-        val result = geocodingRepository.reverseGeocode(coordinates)
-        emit(
-            result.fold(
-              onSuccess = { GpsResultState.Resolved(it) },
-              onFailure = { GpsResultState.Failure(it) }
-            )
-        )
-    }
+                is CurrentLocationState.Available -> flow {
+                    emit(GpsResultState.Loading)
+                    reverseRepository.reverse(state.coordinates)
+                        .onSuccess { location ->
+                            emit(location?.let {
+                                GpsResultState.Resolved(it) } ?: GpsResultState.Failure(null))
+                        }
+                        .onFailure { emit(GpsResultState.Failure(it.cause)) }
+                }
+            }
+        }
 }
 ```
