@@ -28,6 +28,9 @@ interface SavedLocationDao {
     @Query("SELECT MAX(sortOrder) FROM saved_locations")
     suspend fun getMaxSortOrder(): Int?
 
+    @Query("SELECT MIN(sortOrder) FROM saved_locations")
+    suspend fun getMinSortOrder(): Int?
+
     @Query("SELECT * FROM saved_locations WHERE id = :id")
     suspend fun getById(id: String): SavedLocationEntity?
 
@@ -38,13 +41,12 @@ interface SavedLocationDao {
     suspend fun insertWithOrder(entity: SavedLocationEntity) {
         val existing = getById(entity.id)
         when {
-            entity.id == GPS_ID -> upsert(entity)
+            // an update never moves a card, GPS included
             existing != null -> upsert(entity.copy(sortOrder = existing.sortOrder))
+            // a new GPS card goes first and is not subject to the limit
+            entity.id == GPS_ID -> upsert(entity.copy(sortOrder = (getMinSortOrder() ?: 0) - 1))
             getCount() >= MAX_SAVED_LOCATIONS -> return
-            else -> {
-                val currentMax = getMaxSortOrder() ?: -1
-                upsert(entity.copy(sortOrder = currentMax + 1))
-            }
+            else -> upsert(entity.copy(sortOrder = (getMaxSortOrder() ?: -1) + 1))
         }
     }
 }
