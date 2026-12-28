@@ -12,20 +12,21 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
 @Singleton
-class GeocodingRepositoryImpl @Inject constructor(
+class GeocodingReverseRepository @Inject constructor(
     private val geoapifyService: GeoapifyService,
     private val dispatcher: CoroutineDispatcher,
-) : GeocodingRepository {
+) : ReverseRepository {
 
-    override suspend fun reverseGeocode(coordinates: Coordinates) = withContext(dispatcher) {
+    override suspend fun reverse(coordinates: Coordinates) = withContext(dispatcher) {
         suspendRunCatching {
-            val response = geoapifyService.api.reverseGeocode(coordinates.latitude, coordinates.longitude)
-            response.results?.firstOrNull()?.toResolvedLocation(
-                requestCoordinates = coordinates.normalize(),
-            ) ?: return@withContext NetworkResult.Failure()
+            geoapifyService.api
+                .reverseGeocode(coordinates.latitude, coordinates.longitude)
+                .results
+                ?.firstOrNull()
+                ?.toResolvedLocation(requestCoordinates = coordinates.normalize())
         }.fold(
-            onSuccess = { data -> NetworkResult.Success(data) },
-            onFailure = { cause -> NetworkResult.Failure(cause) },
+            onSuccess = { NetworkResult.Success(it) },
+            onFailure = { NetworkResult.Failure(it) },
         )
     }
 }

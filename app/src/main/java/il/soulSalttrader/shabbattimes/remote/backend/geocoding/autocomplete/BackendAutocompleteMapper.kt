@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
+import il.soulSalttrader.shabbattimes.model.normalize
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
 import java.time.ZoneId
 import kotlin.math.absoluteValue
@@ -33,17 +34,15 @@ private fun BackendAutocompleteResponse.toSuggestionOrNull(): LocationSuggestion
     // never replaced by the device zone; the id list also excludes fixed offsets
     val zone = timezone.takeIf { it in ZoneId.getAvailableZoneIds() } ?: return null
 
-    val latitudeUnits = latitude.toScaledUnits()
-    val longitudeUnits = longitude.toScaledUnits()
+    val coordinates = Coordinates(latitude, longitude).normalize()
+    val latitudeText = coordinates.latitude.toScaledUnits().toScaledDecimalString()
+    val longitudeText = coordinates.longitude.toScaledUnits().toScaledDecimalString()
 
     return LocationSuggestion(
         location = ResolvedLocation(
-            id = "${countryCode ?: "xx"}:${latitudeUnits.toScaledDecimalString()}:${longitudeUnits.toScaledDecimalString()}",
+            id = "${countryCode ?: "xx"}:$latitudeText:$longitudeText",
             name = name,
-            coordinates = Coordinates(
-                latitude = latitudeUnits.toDouble() / SCALE,
-                longitude = longitudeUnits.toDouble() / SCALE,
-            ),
+            coordinates = coordinates,
             timeZoneId = ZoneId.of(zone),
         ),
         description = fullAddress?.takeIf { it != name },

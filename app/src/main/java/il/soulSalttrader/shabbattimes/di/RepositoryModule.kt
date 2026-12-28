@@ -8,11 +8,11 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryImpl
-import il.soulSalttrader.shabbattimes.repository.GeocodingRepository
-import il.soulSalttrader.shabbattimes.repository.GeocodingRepositoryImpl
+import il.soulSalttrader.shabbattimes.repository.GeocodingReverseRepository
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepositoryImpl
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
+import il.soulSalttrader.shabbattimes.repository.ReverseRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryInMemory
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
@@ -47,10 +47,10 @@ abstract class RepositoryModule {
 
         @Provides
         @Singleton
-        fun provideGeocodingRepository(
+        fun provideReverseRepository(
             geoapifyService: GeoapifyService,
             dispatcher: CoroutineDispatcher,
-        ): GeocodingRepository = GeocodingRepositoryImpl(geoapifyService, dispatcher)
+        ): ReverseRepository = GeocodingReverseRepository(geoapifyService, dispatcher)
 
         @Provides
         @Singleton

@@ -1,6 +1,7 @@
 package il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
+import il.soulSalttrader.shabbattimes.model.normalize
 import il.soulSalttrader.shabbattimes.network.JsonConfig
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendSuccessResponse
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
@@ -63,6 +64,14 @@ class BackendAutocompleteMapperTest : FunSpec({
                 map(backendAutocompleteResponse()).location.id shouldBe "il:31.7788:35.2258"
             } finally {
                 Locale.setDefault(previous)
+            }
+        }
+
+        listOf(1.00005, -1.00005, -0.00005).forEach { value ->
+            test("should round $value like Coordinates.normalize") {
+                val result = backendAutocompleteResponse(latitude = value, longitude = value)
+
+                map(result).location.coordinates shouldBe Coordinates(value, value).normalize()
             }
         }
     }
