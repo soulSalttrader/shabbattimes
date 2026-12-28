@@ -2,14 +2,17 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
+import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.ui.event.GpsEvent
 import il.soulSalttrader.shabbattimes.ui.event.UiEvent
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
 import il.soulSalttrader.shabbattimes.ui.gps.GpsUiState
+import il.soulSalttrader.shabbattimes.useCase.ClearGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.ResolveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.UpdateCurrentLocationUseCase
 import jakarta.inject.Inject
@@ -26,6 +29,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class GpsViewModel @Inject constructor(
     private val updateCurrentLocationUseCase: UpdateCurrentLocationUseCase,
+    private val clearGpsLocationUseCase: ClearGpsLocationUseCase,
     private val gpsLocationRepository: GpsLocationRepository,
     resolveGpsLocationUseCase: ResolveGpsLocationUseCase,
     oneTimeMessageTracker: OneTimeMessageTracker,
@@ -33,12 +37,10 @@ class GpsViewModel @Inject constructor(
 
     private val _state: MutableStateFlow<GpsUiState> = MutableStateFlow(GpsUiState())
 
+    private var noPlaceAnnounced = false
+
     val state: StateFlow<GpsUiState> = resolveGpsLocationUseCase()
-        .onEach { resultState ->
-            if (resultState is GpsResultState.Resolved) {
-                updateCurrentLocationUseCase(resultState.location)
-            }
-        }
+        .onEach { resultState -> handleResult(resultState) }
         .catch { cause ->
             emitEffect(UiEffect.ShowToast(cause.userMessage()))
             emit(GpsResultState.Failure(cause))
@@ -61,6 +63,27 @@ class GpsViewModel @Inject constructor(
         when (event) {
             is GpsEvent.GpsLocationRequested -> viewModelScope.launch { gpsLocationRepository.fetchLastKnownLocation() }
             else -> Unit
+        }
+    }
+
+    private suspend fun handleResult(result: GpsResultState) {
+        when (result) {
+            is GpsResultState.Resolved -> {
+                noPlaceAnnounced = false
+                updateCurrentLocationUseCase(result.location)
+            }
+
+            GpsResultState.NoPlace -> {
+                clearGpsLocationUseCase()
+                if (!noPlaceAnnounced) {
+                    noPlaceAnnounced = true
+                    emitEffect(UiEffect.ShowToast(UiText.Resource(R.string.location_gps_no_place)))
+                }
+            }
+
+            GpsResultState.Idle,
+            GpsResultState.Loading,
+            is GpsResultState.Failure -> Unit
         }
     }
 }
