@@ -43,6 +43,7 @@ Later versions were renumbered from the original tags.
 - Implemented LocationSuggestion domain model and supporting address description to autocomplete UI
 - Added backend client for autocomplete endpoint (/v1/geocoding/autocomplete)
 - Wired BackendAutocompleteRepository in Hilt and enforced max query length constraint
+- Handled missing nearby locations with a dedicated NoPlace state and GPS location clearing
 
 ## [v0.13.0] - 2026-12-16
 
