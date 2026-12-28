@@ -26,7 +26,7 @@ class ResolveGpsLocationUseCase @Inject constructor(
                     emit(GpsResultState.Loading)
                     reverseRepository.reverse(state.coordinates)
                         .onSuccess { location ->
-                            emit(location?.let { GpsResultState.Resolved(it) } ?: GpsResultState.Failure(null))
+                            emit(location?.let { GpsResultState.Resolved(it) } ?: GpsResultState.NoPlace)
                         }
                         .onFailure { emit(GpsResultState.Failure(it.cause)) }
                 }

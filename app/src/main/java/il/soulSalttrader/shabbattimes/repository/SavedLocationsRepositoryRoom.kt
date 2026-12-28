@@ -41,4 +41,6 @@ class SavedLocationsRepositoryRoom @Inject constructor(
 
     override suspend fun remove(location: SavedLocation) =
         dao.deleteById(location.id)
+
+    override suspend fun removeById(id: String) = dao.deleteById(id)
 }

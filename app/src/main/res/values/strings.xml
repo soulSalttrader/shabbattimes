@@ -14,6 +14,7 @@
     <string name="location_status_no_permission">Tap to grant location permission</string>
     <string name="location_status_last_known">Last known location</string>
     <string name="location_added">Saved! Pick another spot</string>
+    <string name="location_gps_no_place">No city found near your location</string>
 
     <!-- Presets -->
     <string name="preset_ashkenazi">Ashkenazi</string>
