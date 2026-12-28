@@ -10,4 +10,5 @@ interface SavedLocationsRepository {
     suspend fun save(location: SavedLocation)
     suspend fun remove(location: SavedLocation)
     suspend fun reorder(locations: List<SavedLocation>)
+    suspend fun removeById(id: String)
 }

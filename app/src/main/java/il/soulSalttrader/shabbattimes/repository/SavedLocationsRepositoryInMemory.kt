@@ -30,4 +30,8 @@ class SavedLocationsRepositoryInMemory @Inject constructor() : SavedLocationsRep
     override suspend fun reorder(locations: List<SavedLocation>) {
         _locations.update { locations }
     }
+
+    override suspend fun removeById(id: String) {
+        _locations.update { current -> current.filterNot { it.id == id } }
+    }
 }
