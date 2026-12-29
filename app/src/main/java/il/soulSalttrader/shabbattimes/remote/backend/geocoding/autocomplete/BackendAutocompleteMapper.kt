@@ -4,10 +4,9 @@ import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.model.normalize
-import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
-import java.time.ZoneId
-import kotlin.math.absoluteValue
-import kotlin.math.roundToLong
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.invalidResponse
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.locationId
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.zoneIdOrNull
 
 /**
  * Drops results the app cannot use.
@@ -22,40 +21,22 @@ internal fun List<BackendAutocompleteResponse>.toDomain(): List<LocationSuggesti
     return suggestions
 }
 
-private const val SCALE = 10_000 // 4 decimals
-private const val DECIMALS = 4
-
 private fun BackendAutocompleteResponse.toSuggestionOrNull(): LocationSuggestion? {
     if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
         throw invalidResponse("coordinates out of range")
     }
 
     val name = cityName ?: locationName ?: fullAddress ?: return null
-    // never replaced by the device zone; the id list also excludes fixed offsets
-    val zone = timezone.takeIf { it in ZoneId.getAvailableZoneIds() } ?: return null
-
+    val zone = zoneIdOrNull(timezone) ?: return null
     val coordinates = Coordinates(latitude, longitude).normalize()
-    val latitudeText = coordinates.latitude.toScaledUnits().toScaledDecimalString()
-    val longitudeText = coordinates.longitude.toScaledUnits().toScaledDecimalString()
 
     return LocationSuggestion(
         location = ResolvedLocation(
-            id = "${countryCode ?: "xx"}:$latitudeText:$longitudeText",
+            id = locationId(countryCode, coordinates),
             name = name,
             coordinates = coordinates,
-            timeZoneId = ZoneId.of(zone),
+            timeZoneId = zone,
         ),
         description = fullAddress?.takeIf { it != name },
     )
 }
-
-private fun Double.toScaledUnits(): Long = (this * SCALE).roundToLong()
-
-// locale-independent and KMP-compatible, unlike String.format.
-private fun Long.toScaledDecimalString(): String {
-    val sign = if (this < 0) "-" else ""
-    val units = absoluteValue
-    return "$sign${units / SCALE}.${(units % SCALE).toString().padStart(DECIMALS, '0')}"
-}
-
-private fun invalidResponse(reason: String) = BackendException.InvalidResponse(IllegalStateException(reason))
