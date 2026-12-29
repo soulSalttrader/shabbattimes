@@ -47,6 +47,7 @@ Later versions were renumbered from the original tags.
 - Handled missing nearby locations with a dedicated NoPlace state and GPS location clearing
 - Cached reverse geocoding results and prevented loading flicker on resubscription
 - Added backend client for reverse endpoint (/v1/geocoding/reverse)
+- Wired BackendReverseRepository in Hilt and removed legacy GeocodingReverseRepository
 
 ## [v0.13.0] - 2026-12-16
 
