@@ -1,13 +1,16 @@
 package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
+import il.soulSalttrader.shabbattimes.ui.event.GpsEvent
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
 import il.soulSalttrader.shabbattimes.useCase.ClearGpsLocationUseCase
+import il.soulSalttrader.shabbattimes.useCase.GpsRefreshRequests
 import il.soulSalttrader.shabbattimes.useCase.PRAGUE
 import il.soulSalttrader.shabbattimes.useCase.ResolveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.UpdateCurrentLocationUseCase
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.shouldBe
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -28,12 +31,14 @@ class GpsViewModelTest : FunSpec({
     lateinit var update: UpdateCurrentLocationUseCase
     lateinit var clear: ClearGpsLocationUseCase
     lateinit var results: MutableSharedFlow<GpsResultState>
+    lateinit var refresh: GpsRefreshRequests
 
     beforeTest {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         update = mockk(relaxed = true)
         clear = mockk(relaxed = true)
         results = MutableSharedFlow()
+        refresh = GpsRefreshRequests()
     }
 
     afterTest { Dispatchers.resetMain() }
@@ -45,6 +50,7 @@ class GpsViewModelTest : FunSpec({
             updateCurrentLocationUseCase = update,
             clearGpsLocationUseCase = clear,
             gpsLocationRepository = mockk(relaxed = true),
+            gpsRefreshRequests = refresh,
             resolveGpsLocationUseCase = resolve,
             oneTimeMessageTracker = mockk(relaxed = true),
         )
@@ -54,6 +60,20 @@ class GpsViewModelTest : FunSpec({
         }
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.state.collect() }
         return effects
+    }
+
+    fun createViewModel(): GpsViewModel {
+        val resolve = mockk<ResolveGpsLocationUseCase>()
+        every { resolve() } returns results
+
+        return GpsViewModel(
+            updateCurrentLocationUseCase = update,
+            clearGpsLocationUseCase = clear,
+            gpsLocationRepository = mockk(relaxed = true),
+            gpsRefreshRequests = refresh,
+            resolveGpsLocationUseCase = resolve,
+            oneTimeMessageTracker = mockk(relaxed = true),
+        )
     }
 
     context("NoPlace") {
@@ -105,6 +125,16 @@ class GpsViewModelTest : FunSpec({
 
                 coVerify(exactly = 0) { clear() }
                 effects shouldHaveSize 0
+            }
+        }
+
+        test("should request a fresh lookup on a manual request") {
+            runTest {
+                val viewModel = createViewModel()
+
+                viewModel.dispatch(GpsEvent.GpsLocationRequested)
+
+                refresh.generation.value shouldBe 1
             }
         }
     }

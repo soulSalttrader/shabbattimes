@@ -22,6 +22,7 @@ import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTime
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.useCase.GetHalachicTimesUseCase
+import il.soulSalttrader.shabbattimes.useCase.GpsRefreshRequests
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import il.soulSalttrader.shabbattimes.useCase.ObserveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.RemoveSavedLocationUseCase
@@ -89,6 +90,7 @@ internal class Fixture(
     val currentLocation = MutableStateFlow<SavedLocation?>(null)
     val preferences = MutableStateFlow(HalachicTimesFixtures.preferences())
     val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true).apply { stubWeekendDates() }
+    val refresh = GpsRefreshRequests()
 
     val cacheControl: RecordingCacheControl
     val vm: ShabbatViewModel
@@ -126,6 +128,7 @@ internal class Fixture(
             permissionRepository = permissionRepository,
             backendConnectionObserver = connection,
             oneTimeMessageTracker = mockk(relaxed = true),
+            gpsRefreshRequests = refresh,
         )
     }
 }

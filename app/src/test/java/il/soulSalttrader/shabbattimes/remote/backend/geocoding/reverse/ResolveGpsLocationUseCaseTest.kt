@@ -7,6 +7,7 @@ import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.toResolvedLocation
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
+import il.soulSalttrader.shabbattimes.useCase.GpsRefreshRequests
 import il.soulSalttrader.shabbattimes.useCase.ObserveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.ResolveGpsLocationUseCase
 import io.kotest.core.spec.style.FunSpec
@@ -26,13 +27,19 @@ class ResolveGpsLocationUseCaseTest : FunSpec({
     lateinit var repository: FakeReverseRepository
     lateinit var gps: MutableStateFlow<CurrentLocationState>
     lateinit var useCase: ResolveGpsLocationUseCase
+    lateinit var refresh: GpsRefreshRequests
 
     beforeTest {
         repository = FakeReverseRepository()
         gps = MutableStateFlow(CurrentLocationState.Available(brno))
         val observe = mockk<ObserveGpsLocationUseCase>()
+        refresh = GpsRefreshRequests()
         every { observe() } returns gps
-        useCase = ResolveGpsLocationUseCase(repository, observe)
+        useCase = ResolveGpsLocationUseCase(
+            repository,
+            observe,
+            refresh,
+        )
     }
 
     context("without coordinates") {
@@ -69,12 +76,10 @@ class ResolveGpsLocationUseCaseTest : FunSpec({
             }
         }
 
-        // current behaviour, pinned
-        // it changes when the UI gets a "no place" state
         test("should report no place as a failure without a cause") {
             useCase().test {
                 awaitItem() shouldBe GpsResultState.Loading
-                awaitItem() shouldBe GpsResultState.Failure(null)
+                awaitItem() shouldBe GpsResultState.NoPlace
             }
         }
 
@@ -94,7 +99,6 @@ class ResolveGpsLocationUseCaseTest : FunSpec({
             useCase().test {
                 awaitItem() shouldBe GpsResultState.Loading
                 gps.value = CurrentLocationState.Available(prague)
-                awaitItem() shouldBe GpsResultState.Loading
                 awaitItem() shouldBe GpsResultState.Resolved(resolved)
                 cancelled.isCompleted shouldBe true
             }
