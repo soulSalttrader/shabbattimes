@@ -13,6 +13,7 @@ import il.soulSalttrader.shabbattimes.ui.event.UiEvent
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
 import il.soulSalttrader.shabbattimes.ui.gps.GpsUiState
 import il.soulSalttrader.shabbattimes.useCase.ClearGpsLocationUseCase
+import il.soulSalttrader.shabbattimes.useCase.GpsRefreshRequests
 import il.soulSalttrader.shabbattimes.useCase.ResolveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.UpdateCurrentLocationUseCase
 import jakarta.inject.Inject
@@ -31,6 +32,7 @@ class GpsViewModel @Inject constructor(
     private val updateCurrentLocationUseCase: UpdateCurrentLocationUseCase,
     private val clearGpsLocationUseCase: ClearGpsLocationUseCase,
     private val gpsLocationRepository: GpsLocationRepository,
+    private val gpsRefreshRequests: GpsRefreshRequests,
     resolveGpsLocationUseCase: ResolveGpsLocationUseCase,
     oneTimeMessageTracker: OneTimeMessageTracker,
 ) : BaseViewModel(oneTimeMessageTracker) {
@@ -61,7 +63,11 @@ class GpsViewModel @Inject constructor(
         }
 
         when (event) {
-            is GpsEvent.GpsLocationRequested -> viewModelScope.launch { gpsLocationRepository.fetchLastKnownLocation() }
+            is GpsEvent.GpsLocationRequested -> {
+                noPlaceAnnounced = false // the user asked, so answer again
+                gpsRefreshRequests.request()
+                viewModelScope.launch { gpsLocationRepository.fetchLastKnownLocation() }
+            }
             else -> Unit
         }
     }
