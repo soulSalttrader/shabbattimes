@@ -8,18 +8,15 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryImpl
-import il.soulSalttrader.shabbattimes.repository.GeocodingReverseRepository
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
 import il.soulSalttrader.shabbattimes.repository.GpsLocationRepositoryImpl
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
-import il.soulSalttrader.shabbattimes.repository.ReverseRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryInMemory
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepositoryImpl
 import il.soulSalttrader.shabbattimes.settings.UserPreferences
 import jakarta.inject.Singleton
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 
 @Module
@@ -45,12 +42,6 @@ abstract class RepositoryModule {
         ): GpsLocationRepository =
             GpsLocationRepositoryImpl(fusedClient, scope, permissionRepository)
 
-        @Provides
-        @Singleton
-        fun provideReverseRepository(
-            geoapifyService: GeoapifyService,
-            dispatcher: CoroutineDispatcher,
-        ): ReverseRepository = GeocodingReverseRepository(geoapifyService, dispatcher)
 
         @Provides
         @Singleton
