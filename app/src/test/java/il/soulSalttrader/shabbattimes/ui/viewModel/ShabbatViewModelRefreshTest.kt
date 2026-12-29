@@ -289,5 +289,12 @@ class ShabbatViewModelRefreshTest : FunSpec({
         test("should exceed the backend call timeout") {
             REFRESH_GUARD shouldBeGreaterThan CALL_TIMEOUT_SECONDS.seconds
         }
+
+        test("should request a fresh GPS lookup on pull-to-refresh") {
+            val fixture = Fixture(initialStatus = null)
+            fixture.vm.dispatch(ShabbatEvent.RefreshRequested)
+
+            fixture.refresh.generation.value shouldBe 1
+        }
     }
 })

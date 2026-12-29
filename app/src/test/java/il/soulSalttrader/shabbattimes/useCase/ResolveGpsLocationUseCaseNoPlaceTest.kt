@@ -18,8 +18,9 @@ class ResolveGpsLocationUseCaseNoPlaceTest : FunSpec({
         repository: ReverseRepository,
     ): ResolveGpsLocationUseCase {
         val observe = mockk<ObserveGpsLocationUseCase>()
+        val refresh = GpsRefreshRequests()
         every { observe() } returns fix
-        return ResolveGpsLocationUseCase(repository, observe)
+        return ResolveGpsLocationUseCase(repository, observe, refresh)
     }
 
     context("reverse result") {

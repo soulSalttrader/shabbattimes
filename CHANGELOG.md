@@ -45,6 +45,7 @@ Later versions were renumbered from the original tags.
 - Added backend client for autocomplete endpoint (/v1/geocoding/autocomplete)
 - Wired BackendAutocompleteRepository in Hilt and enforced max query length constraint
 - Handled missing nearby locations with a dedicated NoPlace state and GPS location clearing
+- Cached reverse geocoding results and prevented loading flicker on resubscription
 
 ## [v0.13.0] - 2026-12-16
 
