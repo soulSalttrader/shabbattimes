@@ -170,13 +170,6 @@ abstract class RepositoryModule {
 
         @Provides
         @Singleton
-        fun provideReverseRepository(
-            geoapifyService: GeoapifyService,
-            dispatcher: CoroutineDispatcher,
-        ): ReverseRepository = GeocodingReverseRepository(geoapifyService, dispatcher)
-
-        @Provides
-        @Singleton
         fun providePreferencesRepository(
             userPreferences: UserPreferences,
         ): UserPreferencesRepository = UserPreferencesRepositoryImpl(userPreferences)
