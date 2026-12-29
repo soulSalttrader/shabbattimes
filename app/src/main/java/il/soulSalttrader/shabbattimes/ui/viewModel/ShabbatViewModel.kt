@@ -36,6 +36,7 @@ import il.soulSalttrader.shabbattimes.ui.shabbat.ShabbatUiState
 import il.soulSalttrader.shabbattimes.ui.shabbat.toMessage
 import il.soulSalttrader.shabbattimes.ui.shabbat.toRefreshOutcome
 import il.soulSalttrader.shabbattimes.useCase.GetHalachicTimesUseCase
+import il.soulSalttrader.shabbattimes.useCase.GpsRefreshRequests
 import il.soulSalttrader.shabbattimes.useCase.ObserveGpsLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.RemoveSavedLocationUseCase
 import il.soulSalttrader.shabbattimes.useCase.ReorderLocationsUseCase
@@ -66,6 +67,7 @@ class ShabbatViewModel @Inject constructor(
     private val getHalachicTimesUseCase: GetHalachicTimesUseCase,
     private val removeLocationUseCase: RemoveSavedLocationUseCase,
     private val invalidateSolarTimesUseCase: InvalidateSolarTimesUseCase,
+    private val gpsRefreshRequests: GpsRefreshRequests,
     observeGpsLocationUseCase: ObserveGpsLocationUseCase,
     userPreferencesRepository: UserPreferencesRepository,
     permissionRepository: PermissionRepository,
@@ -210,6 +212,7 @@ class ShabbatViewModel @Inject constructor(
     private fun handleRefresh() {
         latestRefreshId++
         startRefreshGuard()
+        gpsRefreshRequests.request()
         // before the trigger: the run that follows must see everything as needing a reload
         invalidateSolarTimesUseCase()
         reloadTrigger.tryEmit(latestRefreshId)
