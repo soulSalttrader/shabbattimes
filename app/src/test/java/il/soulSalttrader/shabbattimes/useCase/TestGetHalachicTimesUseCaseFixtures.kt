@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatDates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
-import il.soulSalttrader.shabbattimes.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
 import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository

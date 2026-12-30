@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.model
 
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Freshness
 
 data class HalachicTimes(

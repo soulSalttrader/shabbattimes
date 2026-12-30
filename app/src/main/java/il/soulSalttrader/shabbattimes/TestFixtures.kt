@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.model.LocationStatus
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
-import il.soulSalttrader.shabbattimes.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId

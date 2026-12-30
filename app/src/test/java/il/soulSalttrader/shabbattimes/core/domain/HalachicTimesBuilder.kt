@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.core.domain
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Freshness
 
 internal fun halachicTimes(

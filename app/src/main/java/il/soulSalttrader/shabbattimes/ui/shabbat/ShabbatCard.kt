@@ -39,8 +39,8 @@ import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY
 import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.NA_TIME
 import il.soulSalttrader.shabbattimes.model.LocationStatus
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
-import il.soulSalttrader.shabbattimes.model.TimeState
-import il.soulSalttrader.shabbattimes.model.TimeState.Unavailable
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState.Unavailable
 import il.soulSalttrader.shabbattimes.model.toLabel
 import il.soulSalttrader.shabbattimes.ui.DialogButtonAction
 import il.soulSalttrader.shabbattimes.ui.ExplanatoryDialog
