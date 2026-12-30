@@ -6,7 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.common.upcomingFriday
 import il.soulSalttrader.shabbattimes.common.upcomingSaturday
-import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
+import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import jakarta.inject.Singleton
 import java.time.LocalDate
 

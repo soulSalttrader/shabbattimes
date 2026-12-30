@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.model
+package il.soulSalttrader.shabbattimes.core.domain.calendar
 
 import java.time.LocalDate
 

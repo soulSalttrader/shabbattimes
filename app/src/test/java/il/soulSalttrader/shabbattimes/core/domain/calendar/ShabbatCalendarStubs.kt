@@ -1,6 +1,5 @@
-package il.soulSalttrader.shabbattimes.core.date
+package il.soulSalttrader.shabbattimes.core.domain.calendar
 
-import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import io.mockk.every
 

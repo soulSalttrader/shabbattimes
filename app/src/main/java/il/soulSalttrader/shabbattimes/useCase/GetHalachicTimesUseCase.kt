@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.useCase
 import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.model.ShabbatCalendar
+import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
 import il.soulSalttrader.shabbattimes.model.resolveHavdalah
