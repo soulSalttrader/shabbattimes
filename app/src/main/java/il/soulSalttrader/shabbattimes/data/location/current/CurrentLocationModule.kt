@@ -8,7 +8,6 @@ import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.data.database.AppDatabase
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryImpl
 import jakarta.inject.Singleton
 
 @Module
@@ -17,7 +16,7 @@ abstract class CurrentLocationModule {
     @Binds
     @Singleton
     @InMemory
-    abstract fun bindCurrentLocationRepository(impl: CurrentLocationRepositoryImpl): CurrentLocationRepository
+    abstract fun bindCurrentLocationRepository(impl: CurrentLocationRepositoryInMemory): CurrentLocationRepository
 
     companion object {
         @Provides

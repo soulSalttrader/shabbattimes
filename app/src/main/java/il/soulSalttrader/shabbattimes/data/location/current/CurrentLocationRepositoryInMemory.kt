@@ -1,13 +1,12 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.data.location.current
 
 import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import jakarta.inject.Inject
-import jakarta.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-@Singleton
-class CurrentLocationRepositoryImpl @Inject constructor() : CurrentLocationRepository {
+class CurrentLocationRepositoryInMemory @Inject constructor() : CurrentLocationRepository {
     private val _location = MutableStateFlow<SavedLocation?>(null)
     override val location: StateFlow<SavedLocation?> = _location
 
