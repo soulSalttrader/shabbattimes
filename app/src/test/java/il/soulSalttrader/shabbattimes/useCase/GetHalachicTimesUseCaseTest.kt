@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes.useCase
 
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.resolveCandleLighting
+import il.soulSalttrader.shabbattimes.core.domain.resolveHavdalah
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.TimeState
-import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
-import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures.toTimeState
 import io.kotest.assertions.withClue
