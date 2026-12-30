@@ -3,6 +3,7 @@ package il.soulSalttrader.shabbattimes.useCase
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
+import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatDates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.model.TimeState
@@ -27,11 +28,7 @@ internal object HalachicTimesFixtures {
     val fridayDate: LocalDate = LocalDate.of(2026, 12, 4)
     val saturdayDate: LocalDate = LocalDate.of(2026, 12, 5)
 
-    val calendar: ShabbatCalendar = object : ShabbatCalendar {
-        override fun upcomingCandleLightingDate(): LocalDate = fridayDate
-        override fun upcomingHavdalahDate(): LocalDate = saturdayDate
-    }
-
+    val calendar: ShabbatCalendar = ShabbatCalendar { ShabbatDates(fridayDate, saturdayDate) }
     val fixedHavdalah = HavdalahCriterion.Fixed(offset = HavdalahFixedOffset.RABBEINU_TAM_72)
     val solarHavdalah = HavdalahCriterion.Solar(depression = HavdalahSolarDepression.DEG_8_5)
 

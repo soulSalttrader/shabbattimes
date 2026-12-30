@@ -1,12 +1,12 @@
 package il.soulSalttrader.shabbattimes.ui.viewModel
 
 import androidx.annotation.StringRes
+import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.core.domain.calendar.stubWeekendDates
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.LocationPermission
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.RecordingCacheControl
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.InvalidateSolarTimesUseCase
@@ -32,6 +32,7 @@ import io.mockk.clearMocks
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
@@ -41,6 +42,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 
 internal const val CALLS_PER_LOAD = 2 // one repository call per day: Friday and Saturday
+internal val TEST_ZONE_ID = ZoneId.of("Asia/Jerusalem")
 
 internal fun toast(@StringRes message: Int) = UiEffect.ShowToast(UiText.Resource(message))
 
@@ -63,13 +65,13 @@ internal fun TestScope.collectEffects(f: Fixture): MutableList<UiEffect> {
 
 /** Makes the use case throw before it reaches the repository, so the exception escapes into the ViewModel's flow. */
 internal fun Fixture.throwOnLoadsWith(error: Throwable) {
-    coEvery { shabbatCalendar.upcomingCandleLightingDate() } throws error // coEvery works for suspend and non-suspend
+    coEvery { shabbatCalendar.dates(TEST_ZONE_ID) } throws error // coEvery works for suspend and non-suspend
 }
 
 /** Back to the relaxed default. */
 internal fun Fixture.stopThrowing() {
     clearMocks(shabbatCalendar)
-    shabbatCalendar.stubWeekendDates()
+    shabbatCalendar.stubWeekendDates(TEST_ZONE_ID)
 }
 
 /** Guard against vacuous tests: if the repository was called, the failure became a NetworkResult.Failure instead. */
@@ -89,7 +91,7 @@ internal class Fixture(
     val savedLocations = MutableStateFlow(listOf(jerusalemLocation()))
     val currentLocation = MutableStateFlow<SavedLocation?>(null)
     val preferences = MutableStateFlow(HalachicTimesFixtures.preferences())
-    val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true).apply { stubWeekendDates() }
+    val shabbatCalendar = mockk<ShabbatCalendar>(relaxed = true).apply { stubWeekendDates(TEST_ZONE_ID) }
     val refresh = GpsRefreshRequests()
 
     val cacheControl: RecordingCacheControl
