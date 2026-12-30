@@ -26,36 +26,6 @@ The API returns a comprehensive set of solar and twilight events in a single JSO
 }
 ```
 
-## DTO and domain mapping
-
-DTOs map the external JSON structure to internal Kotlin types before they are converted to domain models.
-
-```kotlin
-@Serializable
-data class BackendSolarTimesResponse(
-    val date: String,
-    val utcOffset: Int,
-    val sunset: String? = null,
-    val dusk: String? = null,
-    val nauticalTwilightEnd: String? = null,
-)
-
-@Serializable
-data class GeoapifyResponseDto(
-    val results: List<GeoapifyResultDto>? = null,
-    val status: String? = null,
-    val query: GeoapifyQuery? = null
-)
-
-@Serializable
-data class GeoapifyResultDto(
-    @SerialName("lat") val latitude: Double? = null,
-    @SerialName("lon") val longitude: Double? = null,
-    val timezone: GeoapifyTimezone? = null,
-// ...
-)
-```
-
 ## `GetHalachicTimesUseCase` fetches specific solar times for
 - upcoming Friday → used to compute candle lighting
 - upcoming Saturday → used to compute Havdalah
