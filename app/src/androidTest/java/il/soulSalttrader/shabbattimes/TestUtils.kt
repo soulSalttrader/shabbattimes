@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes
 
 import androidx.compose.ui.test.junit4.ComposeTestRule
-import il.soulSalttrader.shabbattimes.di.FakePersistenceModule
-import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
+import il.soulSalttrader.shabbattimes.di.FakeSavedLocationModule
+import il.soulSalttrader.shabbattimes.model.Coordinates
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 
@@ -13,7 +13,7 @@ fun addCard(
     cityName: String = "Brno",
 ) {
     runBlocking {
-        FakePersistenceModule.fakeSavedLocations.save(
+        FakeSavedLocationModule.fakeSavedLocations.save(
             SavedLocation(
                 id = savedLocationId,
                 name = cityName,
@@ -31,7 +31,7 @@ fun removeCard(
     cityName: String = "Brno",
 ) {
     runBlocking {
-        FakePersistenceModule.fakeSavedLocations.remove(
+        FakeSavedLocationModule.fakeSavedLocations.remove(
             SavedLocation(
                 id = savedLocationId,
                 name = cityName,

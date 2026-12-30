@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.repository
 
-import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -27,9 +27,9 @@ class FakeSavedLocationsRepository : SavedLocationsRepository {
     }
 
     override suspend fun removeById(id: String) {
-        _locations.value = _locations.value.filter { it.id != id }
+        _locations.value -= _locations.value.first { it.id == id }
     }
-    
+
     fun clear() {
         _locations.value = emptyList()
     }

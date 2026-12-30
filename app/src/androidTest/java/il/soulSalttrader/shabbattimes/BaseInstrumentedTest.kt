@@ -8,8 +8,9 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import il.soulSalttrader.shabbattimes.di.FakeCurrentLocationModule
 import il.soulSalttrader.shabbattimes.di.FakePermissionRepositoryModule
-import il.soulSalttrader.shabbattimes.di.FakePersistenceModule
+import il.soulSalttrader.shabbattimes.di.FakeSavedLocationModule
 import il.soulSalttrader.shabbattimes.model.LocationPermission
 import org.junit.After
 import org.junit.Before
@@ -59,8 +60,8 @@ abstract class BaseInstrumentedTest {
 
     private fun resetFakes() {
         runBlocking {
-            FakePersistenceModule.fakeSavedLocations.clear()
-            FakePersistenceModule.fakeCurrentLocation.update(null)
+            FakeSavedLocationModule.fakeSavedLocations.clear()
+            FakeCurrentLocationModule.fakeCurrentLocation.update(null)
         }
         FakePermissionRepositoryModule.fakePermissionRepository
             .updatePermissionState(LocationPermission.Idle)

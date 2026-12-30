@@ -10,11 +10,11 @@ import il.soulSalttrader.shabbattimes.TestTags.GPS_CARD
 import il.soulSalttrader.shabbattimes.TestTags.LOCATION_CARD
 import il.soulSalttrader.shabbattimes.TestTags.SWIPE_CARD_DIALOG
 import il.soulSalttrader.shabbattimes.UiRobot
-import il.soulSalttrader.shabbattimes.di.FakePersistenceModule
-import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_DATE
-import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_TIME
 import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation.Companion.LOCATION_ID
+import il.soulSalttrader.shabbattimes.di.FakeSavedLocationModule
+import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_DATE
+import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_TIME
 import org.junit.Ignore
 import org.junit.Test
 
@@ -193,11 +193,11 @@ class ShabbatCardTest : BaseInstrumentedTest() {
         cardRobot
             .dragCardUp(LOCATION_CARD)
 
-        assert(FakePersistenceModule.fakeSavedLocations.reorderCalled) {
+        assert(FakeSavedLocationModule.fakeSavedLocations.reorderCalled) {
             "reorder() was never called — drag gesture didn't trigger reorder"
         }
 
-        val locations = FakePersistenceModule.fakeSavedLocations.locations.value
+        val locations = FakeSavedLocationModule.fakeSavedLocations.locations.value
         Log.d("REORDER", "order: ${locations.map { it.name }}")
         assert(locations[0].id == "location")
         assert(locations[1].id == "gps")
