@@ -13,7 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import il.soulSalttrader.shabbattimes.BuildConfig
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.openEmail
-import il.soulSalttrader.shabbattimes.settings.AboutItemDisplay
+import il.soulSalttrader.shabbattimes.settings.SettingsItemDisplay
 import il.soulSalttrader.shabbattimes.ui.event.SettingsEvent
 import il.soulSalttrader.shabbattimes.ui.viewModel.SettingsViewModel
 
@@ -27,15 +27,15 @@ fun SettingsScreen() {
     val context = LocalContext.current
 
     val items = listOf(
-        AboutItemDisplay(
+        SettingsItemDisplay(
             label = stringResource(R.string.settings_version),
             value = BuildConfig.VERSION_NAME,
         ),
-        AboutItemDisplay(
+        SettingsItemDisplay(
             label = stringResource(R.string.settings_developer),
             value = stringResource(R.string.settings_developer_name),
         ),
-        AboutItemDisplay(
+        SettingsItemDisplay(
             label = stringResource(R.string.settings_contact),
             value = stringResource(R.string.settings_contact_email),
             onClick = {

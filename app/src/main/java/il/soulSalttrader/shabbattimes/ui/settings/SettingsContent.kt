@@ -6,14 +6,14 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import il.soulSalttrader.shabbattimes.settings.AboutItemDisplay
+import il.soulSalttrader.shabbattimes.settings.SettingsItemDisplay
 import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 
 @Composable
 fun SettingsContent(
-    items: List<AboutItemDisplay>,
+    items: List<SettingsItemDisplay>,
     preferences: ShabbatPreferences,
     onCandleOffsetChange: (CandleLightingOffset) -> Unit,
     onHavdalahCriterionChange: (HavdalahCriterion) -> Unit,
