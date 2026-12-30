@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.useCase
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.LocationPermission
-import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
+import il.soulSalttrader.shabbattimes.infrastructure.location.GpsLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi

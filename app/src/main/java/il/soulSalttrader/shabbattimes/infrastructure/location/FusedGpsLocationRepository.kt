@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.infrastructure.location
 
 import android.annotation.SuppressLint
 import android.location.Location
@@ -7,12 +7,10 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
-import il.soulSalttrader.shabbattimes.common.constants.GpsConfig.INTERVAL_MS
-import il.soulSalttrader.shabbattimes.common.constants.GpsConfig.MIN_DISTANCE_METERS
-import il.soulSalttrader.shabbattimes.common.constants.GpsConfig.PRIORITY
+import com.google.android.gms.location.Priority
 import il.soulSalttrader.shabbattimes.model.LocationPermission
+import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import javax.inject.Inject
-import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CoroutineScope
@@ -28,10 +26,10 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.suspendCancellableCoroutine
 
-@Singleton
-class GpsLocationRepositoryImpl @Inject constructor(
+class FusedGpsLocationRepository @Inject constructor(
     private val fusedClient: FusedLocationProviderClient,
     private val scope: CoroutineScope,
+    private val config: GpsConfig,
     permissionRepository: PermissionRepository,
 ) : GpsLocationRepository {
 
@@ -52,8 +50,8 @@ class GpsLocationRepositoryImpl @Inject constructor(
             when (permission) {
                 is LocationPermission.Granted -> merge(
                     callbackFlow {
-                        val request = LocationRequest.Builder(PRIORITY, INTERVAL_MS)
-                            .setMinUpdateDistanceMeters(MIN_DISTANCE_METERS)
+                        val request = LocationRequest.Builder(config.accuracy.toPriority(), config.interval.inWholeMilliseconds)
+                            .setMinUpdateDistanceMeters(config.minDistanceMeters)
                             .build()
 
                         val callback = object : LocationCallback() {
@@ -79,4 +77,9 @@ class GpsLocationRepositoryImpl @Inject constructor(
             started = SharingStarted.WhileSubscribed(5_000),
             replay = 1,
         )
+}
+
+private fun GpsAccuracy.toPriority(): Int = when (this) {
+    GpsAccuracy.High     -> Priority.PRIORITY_HIGH_ACCURACY
+    GpsAccuracy.Balanced -> Priority.PRIORITY_BALANCED_POWER_ACCURACY
 }
