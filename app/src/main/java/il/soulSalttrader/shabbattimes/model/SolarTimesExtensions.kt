@@ -3,16 +3,16 @@ package il.soulSalttrader.shabbattimes.model
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
-import java.time.Instant
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
 fun SolarTimes.resolveCandleLighting(
     preferences: ShabbatPreferences,
+    zone: ZoneId,
 ): TimeState {
     val offset = preferences.candleLightingOffset
     val instant = sunset?.minus(offset.minutes, ChronoUnit.MINUTES)
-    return instant?.toTimeState(zoneOffset) ?: TimeState.Unavailable(offset)
+    return instant?.let { TimeState.Available(it, zone) } ?: TimeState.Unavailable(offset)
 }
 
 fun SolarTimes.resolveHavdalah(
@@ -30,10 +30,6 @@ fun SolarTimes.resolveHavdalah(
         )
         is HavdalahCriterion.Fixed -> sunset?.plus(criterion.offset.minutes, ChronoUnit.MINUTES)
     }
-    return instant?.toTimeState(zoneOffset) ?: TimeState.Unavailable(criterion)
-}
 
-private fun Instant.toTimeState(zone: ZoneOffset) = TimeState.Available(
-    time = atZone(zone).toLocalTime(),
-    date = atZone(zone).toLocalDate(),
-)
+    return instant?.let { TimeState.Available(it, startEvent.timeZone) } ?: TimeState.Unavailable(criterion)
+}
