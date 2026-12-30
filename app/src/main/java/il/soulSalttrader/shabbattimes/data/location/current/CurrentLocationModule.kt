@@ -5,7 +5,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import il.soulSalttrader.shabbattimes.data.CurrentLocationDao
 import il.soulSalttrader.shabbattimes.data.database.AppDatabase
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository

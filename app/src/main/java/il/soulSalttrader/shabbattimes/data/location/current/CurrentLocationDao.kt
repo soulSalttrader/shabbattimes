@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.data
+package il.soulSalttrader.shabbattimes.data.location.current
 
 import androidx.room.Dao
 import androidx.room.Query

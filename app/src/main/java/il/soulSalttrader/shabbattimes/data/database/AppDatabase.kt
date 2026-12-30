@@ -2,8 +2,8 @@ package il.soulSalttrader.shabbattimes.data.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import il.soulSalttrader.shabbattimes.data.CurrentLocationDao
-import il.soulSalttrader.shabbattimes.data.CurrentLocationEntity
+import il.soulSalttrader.shabbattimes.data.location.current.CurrentLocationDao
+import il.soulSalttrader.shabbattimes.data.location.current.CurrentLocationEntity
 import il.soulSalttrader.shabbattimes.data.SavedLocationDao
 import il.soulSalttrader.shabbattimes.data.SavedLocationEntity
 
