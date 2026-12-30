@@ -1,8 +1,7 @@
 package il.soulSalttrader.shabbattimes.core.domain.calendar
 
-import java.time.LocalDate
+import java.time.ZoneId
 
-interface ShabbatCalendar {
-    fun upcomingCandleLightingDate(): LocalDate
-    fun upcomingHavdalahDate(): LocalDate
+fun interface ShabbatCalendar {
+    fun dates(zone: ZoneId): ShabbatDates
 }
