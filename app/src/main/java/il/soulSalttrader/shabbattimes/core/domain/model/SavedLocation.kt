@@ -1,6 +1,8 @@
-package il.soulSalttrader.shabbattimes.model
+package il.soulSalttrader.shabbattimes.core.domain.model
 
 import androidx.compose.runtime.Immutable
+import il.soulSalttrader.shabbattimes.model.Coordinates
+import il.soulSalttrader.shabbattimes.model.ZoneIdAsStringSerializer
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
 

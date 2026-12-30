@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.ui.event
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.LocationPermission
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
 import il.soulSalttrader.shabbattimes.model.ShabbatResultState
 import il.soulSalttrader.shabbattimes.model.findForLocation

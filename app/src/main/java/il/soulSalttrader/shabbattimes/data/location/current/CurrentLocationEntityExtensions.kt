@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.data.location.current
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import java.time.ZoneId
 
 fun CurrentLocationEntity.toDomain() = SavedLocation(

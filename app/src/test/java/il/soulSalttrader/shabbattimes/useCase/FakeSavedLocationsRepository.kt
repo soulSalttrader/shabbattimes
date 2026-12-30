@@ -1,6 +1,6 @@
 package il.soulSalttrader.shabbattimes.useCase
 
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update

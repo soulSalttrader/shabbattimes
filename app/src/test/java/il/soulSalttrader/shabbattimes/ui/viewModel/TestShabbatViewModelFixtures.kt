@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.core.domain.calendar.stubWeekendDates
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.LocationPermission
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.RecordingCacheControl
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.InvalidateSolarTimesUseCase

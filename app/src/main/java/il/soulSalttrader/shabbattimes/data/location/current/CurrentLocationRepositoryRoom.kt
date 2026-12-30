@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.data.location.current
 
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.CoroutineScope

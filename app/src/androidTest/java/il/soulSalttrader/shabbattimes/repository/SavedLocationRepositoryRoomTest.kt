@@ -9,7 +9,7 @@ import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationDao
 import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationsRepositoryRoom
 import il.soulSalttrader.shabbattimes.gpsLocation
 import il.soulSalttrader.shabbattimes.jerusalemLocation
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.telAvivLocation
 import org.junit.After
 import org.junit.Before

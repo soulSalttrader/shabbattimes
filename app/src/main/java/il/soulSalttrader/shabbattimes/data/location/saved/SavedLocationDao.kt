@@ -5,7 +5,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import il.soulSalttrader.shabbattimes.common.constants.LocationConfig.MAX_SAVED_LOCATIONS
-import il.soulSalttrader.shabbattimes.model.SavedLocation.Companion.GPS_ID
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation.Companion.GPS_ID
 import kotlinx.coroutines.flow.Flow
 
 @Dao

@@ -17,7 +17,7 @@ import il.soulSalttrader.shabbattimes.TestTags.LOCATION_CARD
 import il.soulSalttrader.shabbattimes.TestTags.RATIONALE_DIALOG
 import il.soulSalttrader.shabbattimes.UiRobot
 import il.soulSalttrader.shabbattimes.model.LocationPermission
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import org.junit.Test
 
 @HiltAndroidTest

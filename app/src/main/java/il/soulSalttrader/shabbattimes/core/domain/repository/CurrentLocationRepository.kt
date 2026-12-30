@@ -1,6 +1,6 @@
 package il.soulSalttrader.shabbattimes.core.domain.repository
 
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import kotlinx.coroutines.flow.StateFlow
 
 interface CurrentLocationRepository {

@@ -5,7 +5,7 @@ import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
 import il.soulSalttrader.shabbattimes.core.domain.resolveCandleLighting
 import il.soulSalttrader.shabbattimes.core.domain.resolveHavdalah
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow

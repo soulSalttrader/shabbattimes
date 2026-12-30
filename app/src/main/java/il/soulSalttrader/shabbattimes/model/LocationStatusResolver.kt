@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.model
 
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.LocationPermission.Denied
 import il.soulSalttrader.shabbattimes.model.LocationPermission.DeniedPermanently
 import il.soulSalttrader.shabbattimes.model.LocationPermission.Requesting

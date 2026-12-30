@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences

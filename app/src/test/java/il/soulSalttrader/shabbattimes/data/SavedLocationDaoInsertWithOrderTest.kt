@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.data
 
 import il.soulSalttrader.shabbattimes.common.constants.LocationConfig.MAX_SAVED_LOCATIONS
-import il.soulSalttrader.shabbattimes.model.SavedLocation.Companion.GPS_ID
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation.Companion.GPS_ID
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe

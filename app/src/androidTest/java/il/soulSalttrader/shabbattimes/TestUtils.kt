@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import il.soulSalttrader.shabbattimes.di.FakePersistenceModule
 import il.soulSalttrader.shabbattimes.model.Coordinates
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 

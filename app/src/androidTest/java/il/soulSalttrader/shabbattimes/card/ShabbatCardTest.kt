@@ -13,8 +13,8 @@ import il.soulSalttrader.shabbattimes.UiRobot
 import il.soulSalttrader.shabbattimes.di.FakePersistenceModule
 import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_DATE
 import il.soulSalttrader.shabbattimes.model.HalachicTimesDisplay.Companion.EMPTY_TIME
-import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.model.SavedLocation.Companion.LOCATION_ID
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation.Companion.LOCATION_ID
 import org.junit.Ignore
 import org.junit.Test
 
