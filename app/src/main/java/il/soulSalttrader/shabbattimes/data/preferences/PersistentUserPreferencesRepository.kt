@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.data.preferences
 
 import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
@@ -9,7 +9,7 @@ import jakarta.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 
 @Singleton
-class UserPreferencesRepositoryImpl @Inject constructor(
+class PersistentUserPreferencesRepository @Inject constructor(
     private val userPreferences: UserPreferences,
 ) : UserPreferencesRepository {
     override val shabbatPreferences: Flow<ShabbatPreferences> =

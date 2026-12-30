@@ -22,7 +22,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Invalidat
 import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
-import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
+import il.soulSalttrader.shabbattimes.data.preferences.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessage
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
 import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
