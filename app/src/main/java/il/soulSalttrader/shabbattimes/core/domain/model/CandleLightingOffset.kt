@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.settings
+package il.soulSalttrader.shabbattimes.core.domain.model
 
 import androidx.annotation.StringRes
 import il.soulSalttrader.shabbattimes.R

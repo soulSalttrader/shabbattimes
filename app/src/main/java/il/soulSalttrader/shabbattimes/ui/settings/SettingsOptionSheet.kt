@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

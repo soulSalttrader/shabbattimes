@@ -11,7 +11,7 @@ import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.worstOf
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import jakarta.inject.Inject
 import kotlinx.coroutines.async

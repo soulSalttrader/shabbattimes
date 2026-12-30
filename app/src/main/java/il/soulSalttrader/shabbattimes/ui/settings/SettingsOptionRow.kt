@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import il.soulSalttrader.shabbattimes.R
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIcon
 import il.soulSalttrader.shabbattimes.ui.uiIcon.UiIconImage
 

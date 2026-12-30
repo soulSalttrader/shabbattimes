@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.ui.event
 
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.ui.reducer.Reducible
 import il.soulSalttrader.shabbattimes.ui.reducer.SettingsReducer
 import il.soulSalttrader.shabbattimes.ui.settings.SettingsUiState

@@ -25,7 +25,7 @@ import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepos
 import il.soulSalttrader.shabbattimes.core.domain.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessage
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect.ShowToast

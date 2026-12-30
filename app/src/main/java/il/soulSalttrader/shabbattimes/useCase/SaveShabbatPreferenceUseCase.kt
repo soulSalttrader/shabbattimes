@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.useCase
 
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.data.preferences.UserPreferences
 import jakarta.inject.Inject
 
