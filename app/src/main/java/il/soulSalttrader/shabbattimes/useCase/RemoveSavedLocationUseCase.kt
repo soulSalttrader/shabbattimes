@@ -2,9 +2,9 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.di.Persisted
-import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import javax.inject.Inject
 
 class RemoveSavedLocationUseCase @Inject constructor(

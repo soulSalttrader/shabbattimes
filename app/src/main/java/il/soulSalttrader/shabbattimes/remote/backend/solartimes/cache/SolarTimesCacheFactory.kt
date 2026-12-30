@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.infrastructure.cache.FixedTtlPolicy
 import il.soulSalttrader.shabbattimes.infrastructure.cache.ReadThroughCache
 import il.soulSalttrader.shabbattimes.infrastructure.cache.store.InMemoryCacheStore
 import il.soulSalttrader.shabbattimes.model.SolarTimes
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineScope
 

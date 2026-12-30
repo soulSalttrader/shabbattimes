@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.ui.viewModel
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import java.time.LocalDate
 import java.time.ZoneOffset
 

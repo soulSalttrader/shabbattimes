@@ -7,9 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import il.soulSalttrader.shabbattimes.settings.AboutItemDisplay
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 
 @Composable
 fun SettingsContent(

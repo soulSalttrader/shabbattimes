@@ -5,7 +5,7 @@ import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.model.distanceTo
 import il.soulSalttrader.shabbattimes.network.onFailure
 import il.soulSalttrader.shabbattimes.network.onSuccess
-import il.soulSalttrader.shabbattimes.repository.ReverseRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse.ReverseRepository
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
 import jakarta.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi

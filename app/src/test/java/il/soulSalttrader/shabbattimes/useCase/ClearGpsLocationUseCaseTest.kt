@@ -1,6 +1,6 @@
 package il.soulSalttrader.shabbattimes.useCase
 
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull

@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.useCase
 import app.cash.turbine.test
 import il.soulSalttrader.shabbattimes.model.CurrentLocationState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.repository.ReverseRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse.ReverseRepository
 import il.soulSalttrader.shabbattimes.ui.gps.GpsResultState
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe

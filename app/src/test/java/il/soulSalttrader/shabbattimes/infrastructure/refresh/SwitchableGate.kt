@@ -3,7 +3,7 @@ package il.soulSalttrader.shabbattimes.infrastructure.refresh
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import kotlinx.coroutines.CompletableDeferred
 
 /**

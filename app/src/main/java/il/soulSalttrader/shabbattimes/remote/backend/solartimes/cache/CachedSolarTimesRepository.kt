@@ -11,7 +11,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Freshness
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Loaded
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesCacheControl
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 
 internal class CachedSolarTimesRepository(
     private val delegate: SolarTimesRepository,

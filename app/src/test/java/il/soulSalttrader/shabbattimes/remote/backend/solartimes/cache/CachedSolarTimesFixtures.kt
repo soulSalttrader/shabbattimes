@@ -7,7 +7,7 @@ import il.soulSalttrader.shabbattimes.infrastructure.cache.testScope
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.ui.viewModel.MutableClock
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import java.time.Instant

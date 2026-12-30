@@ -1,19 +1,15 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.data.location.current
 
-import il.soulSalttrader.shabbattimes.data.CurrentLocationDao
-import il.soulSalttrader.shabbattimes.data.toCurrentLocationEntity
-import il.soulSalttrader.shabbattimes.data.toDomain
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import jakarta.inject.Inject
-import jakarta.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-@Singleton
 class CurrentLocationRepositoryRoom @Inject constructor(
     private val dao: CurrentLocationDao,
     @param:ApplicationScope private val scope: CoroutineScope,

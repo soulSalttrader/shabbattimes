@@ -3,8 +3,8 @@ package il.soulSalttrader.shabbattimes.core.domain
 import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.model.SolarTimes
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.settings.solarPosition.SolarDepressionTimeCalculator
 import java.time.temporal.ChronoUnit
 

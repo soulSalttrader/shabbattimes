@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.SaveLocationResult
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.toResolvedLocation
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe

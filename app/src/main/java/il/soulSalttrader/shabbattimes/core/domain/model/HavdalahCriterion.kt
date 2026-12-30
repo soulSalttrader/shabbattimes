@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.settings
+package il.soulSalttrader.shabbattimes.core.domain.model
 
 import il.soulSalttrader.shabbattimes.ui.settings.SettingsOption
 import java.text.DecimalFormat

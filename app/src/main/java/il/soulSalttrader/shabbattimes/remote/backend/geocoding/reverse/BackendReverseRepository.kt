@@ -6,7 +6,6 @@ import il.soulSalttrader.shabbattimes.model.normalize
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.api.backendLanguageFor
 import il.soulSalttrader.shabbattimes.remote.backend.error.backendResult
-import il.soulSalttrader.shabbattimes.repository.ReverseRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 

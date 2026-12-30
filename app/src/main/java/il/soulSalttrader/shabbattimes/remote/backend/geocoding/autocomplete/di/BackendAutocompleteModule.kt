@@ -8,7 +8,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.api.deviceLanguage
 import il.soulSalttrader.shabbattimes.remote.backend.di.BackendRetrofit
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.BackendAutocompleteApi
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.BackendAutocompleteRepository
-import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.AutocompleteRepository
 import jakarta.inject.Singleton
 import retrofit2.Retrofit
 import kotlinx.coroutines.CoroutineDispatcher

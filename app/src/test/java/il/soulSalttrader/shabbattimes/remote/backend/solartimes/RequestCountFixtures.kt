@@ -1,11 +1,11 @@
 package il.soulSalttrader.shabbattimes.remote.backend.solartimes
 
 import il.soulSalttrader.shabbattimes.jerusalemLocation
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.telAvivLocation
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import kotlin.math.abs

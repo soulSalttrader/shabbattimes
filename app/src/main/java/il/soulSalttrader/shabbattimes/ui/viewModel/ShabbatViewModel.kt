@@ -8,7 +8,7 @@ import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.di.Persisted
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.core.domain.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatResultState
 import il.soulSalttrader.shabbattimes.model.toUnavailabilityWarning
 import il.soulSalttrader.shabbattimes.network.NetworkResult
@@ -19,13 +19,13 @@ import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnect
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.Connected
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.NoInternet
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.InvalidateSolarTimesUseCase
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
-import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessage
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect.ShowToast

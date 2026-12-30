@@ -1,10 +1,15 @@
-package il.soulSalttrader.shabbattimes.settings
+package il.soulSalttrader.shabbattimes.data.preferences
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import il.soulSalttrader.shabbattimes.common.suspendRunCatching
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahFixedOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahSolarDepression
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 import il.soulSalttrader.shabbattimes.ui.settings.ShabbatDefaults
 import jakarta.inject.Inject
 import jakarta.inject.Singleton

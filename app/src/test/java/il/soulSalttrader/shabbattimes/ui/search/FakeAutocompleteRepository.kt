@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.ui.search
 
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.network.NetworkResult
-import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.AutocompleteRepository
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 
