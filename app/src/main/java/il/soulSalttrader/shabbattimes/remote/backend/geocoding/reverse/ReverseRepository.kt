@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation

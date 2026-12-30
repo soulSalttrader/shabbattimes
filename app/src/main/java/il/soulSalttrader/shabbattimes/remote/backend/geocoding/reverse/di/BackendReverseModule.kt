@@ -8,7 +8,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.api.deviceLanguage
 import il.soulSalttrader.shabbattimes.remote.backend.di.BackendRetrofit
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse.BackendReverseApi
 import il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse.BackendReverseRepository
-import il.soulSalttrader.shabbattimes.repository.ReverseRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.reverse.ReverseRepository
 import jakarta.inject.Singleton
 import retrofit2.Retrofit
 import kotlinx.coroutines.CoroutineDispatcher
