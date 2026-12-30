@@ -39,6 +39,7 @@ Later versions were renumbered from the original tags.
 - Removed legacy Geoapify API client, DTO models, and build configuration
 - Resolved Shabbat dates per location time zone
 - Encapsulated Instant and ZoneId in TimeState.Available
+- Organized data and core domain packages
 
 ### Added
 
