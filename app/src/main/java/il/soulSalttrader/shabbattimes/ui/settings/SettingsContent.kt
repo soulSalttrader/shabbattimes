@@ -13,7 +13,8 @@ import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
 
 @Composable
 fun SettingsContent(
-    items: List<SettingsItemDisplay>,
+    aboutItems: List<SettingsItemDisplay>,
+    attributions: List<SettingsItemDisplay>,
     preferences: ShabbatPreferences,
     onCandleOffsetChange: (CandleLightingOffset) -> Unit,
     onHavdalahCriterionChange: (HavdalahCriterion) -> Unit,
@@ -29,7 +30,9 @@ fun SettingsContent(
             onHavdalahCriterionChange = onHavdalahCriterionChange,
         )
         HorizontalDivider()
-        AboutSection(items = items)
+        AboutSection(items = aboutItems)
+        HorizontalDivider()
+        AttributionSection(items = attributions)
         HorizontalDivider()
         SupportSection()
     }

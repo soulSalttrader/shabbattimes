@@ -14,6 +14,7 @@ import il.soulSalttrader.shabbattimes.BuildConfig
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.openEmail
 import il.soulSalttrader.shabbattimes.settings.SettingsItemDisplay
+import il.soulSalttrader.shabbattimes.ui.attribution.DataAttributions
 import il.soulSalttrader.shabbattimes.ui.event.SettingsEvent
 import il.soulSalttrader.shabbattimes.ui.viewModel.SettingsViewModel
 
@@ -26,7 +27,7 @@ fun SettingsScreen() {
     val appName = stringResource(R.string.app_name)
     val context = LocalContext.current
 
-    val items = listOf(
+    val aboutItems = listOf(
         SettingsItemDisplay(
             label = stringResource(R.string.settings_version),
             value = BuildConfig.VERSION_NAME,
@@ -44,11 +45,19 @@ fun SettingsScreen() {
         ),
     )
 
+    val attributions = DataAttributions.all.map { attribution ->
+        SettingsItemDisplay(
+            label = attribution.text,
+            value = attribution.url,
+        )
+    }
+
     SettingsContent(
         modifier = Modifier
             .fillMaxSize()
             .padding(vertical = 8.dp),
-        items = items,
+        aboutItems = aboutItems,
+        attributions = attributions,
         preferences = settingsUiState.preferences,
         onCandleOffsetChange = { candleLightningOffset ->
             settingsViewModel.dispatch(
