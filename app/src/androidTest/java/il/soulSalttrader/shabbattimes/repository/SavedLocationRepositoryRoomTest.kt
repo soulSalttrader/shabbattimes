@@ -5,7 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import il.soulSalttrader.shabbattimes.brnoLocation
 import il.soulSalttrader.shabbattimes.data.database.AppDatabase
-import il.soulSalttrader.shabbattimes.data.SavedLocationDao
+import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationDao
 import il.soulSalttrader.shabbattimes.gpsLocation
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation

@@ -1,5 +1,7 @@
 package il.soulSalttrader.shabbattimes.data
 
+import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationEntity
+
 internal fun savedEntity(
     id: String,
     sortOrder: Int = 0,

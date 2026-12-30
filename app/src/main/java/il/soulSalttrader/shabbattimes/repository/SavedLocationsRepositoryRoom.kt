@@ -1,8 +1,8 @@
 package il.soulSalttrader.shabbattimes.repository
 
-import il.soulSalttrader.shabbattimes.data.SavedLocationDao
-import il.soulSalttrader.shabbattimes.data.location.current.toDomain
-import il.soulSalttrader.shabbattimes.data.toEntity
+import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationDao
+import il.soulSalttrader.shabbattimes.data.location.saved.toDomain
+import il.soulSalttrader.shabbattimes.data.location.saved.toEntity
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import jakarta.inject.Inject

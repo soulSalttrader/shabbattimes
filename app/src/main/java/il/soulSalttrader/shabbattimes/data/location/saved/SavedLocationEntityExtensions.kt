@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.data
+package il.soulSalttrader.shabbattimes.data.location.saved
 
 import il.soulSalttrader.shabbattimes.model.Coordinates
 import il.soulSalttrader.shabbattimes.model.SavedLocation
