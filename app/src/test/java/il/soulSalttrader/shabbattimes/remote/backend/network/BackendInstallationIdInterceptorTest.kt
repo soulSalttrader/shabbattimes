@@ -1,6 +1,5 @@
 package il.soulSalttrader.shabbattimes.remote.backend.network
 
-import il.soulSalttrader.shabbattimes.network.OkHttpClientFactory
 import il.soulSalttrader.shabbattimes.remote.backend.api.BackendHeaders.INSTALLATION_ID_HEADER
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
 import il.soulSalttrader.shabbattimes.remote.backend.probeApi
@@ -69,7 +68,7 @@ class BackendInstallationIdInterceptorTest : FunSpec({
     }
 
     test("should not send the installation id from the third-party client") {
-        val client = OkHttpClientFactory.create(isDebug = false)
+        val client = OkHttpClient.Builder().build()
         enqueueOk()
 
         client.call()

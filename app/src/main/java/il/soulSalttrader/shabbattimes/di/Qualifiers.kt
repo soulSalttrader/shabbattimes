@@ -3,10 +3,6 @@ package il.soulSalttrader.shabbattimes.di
 import jakarta.inject.Qualifier
 
 @Qualifier
-@Retention(AnnotationRetention.BINARY)
-annotation class GeoapifyRetrofit
-
-@Qualifier
 @Retention(AnnotationRetention.RUNTIME)
 annotation class ApplicationScope
 

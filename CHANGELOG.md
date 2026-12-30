@@ -36,6 +36,7 @@ Later versions were renumbered from the original tags.
 - Removed Geoapify autocomplete endpoints and repository
 - Replaced GeocodingRepository with ReverseRepository interface and updated GPS location use case
 - Placed new GPS location cards first and preserved order on update
+- Removed legacy Geoapify API client, DTO models, and build configuration
 
 ### Added
 

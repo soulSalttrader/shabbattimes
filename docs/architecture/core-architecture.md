@@ -374,17 +374,6 @@ Networking is handled by Retrofit, which provides a type-safe HTTP client interf
 - OkHttp is used as the underlying engine, configured with interceptors for logging and timeouts.
 - Responses are parsed using Kotlinx Serialization.
 
-### Why two `@Provides` functions for the same type?
-
-Both `BackendRetrofit` and `GeoapifyRetrofit` return `Retrofit`, but each is
-configured with a different base URL for a different external service. Since
-Hilt resolves dependencies by type, two unqualified `Retrofit` providers would
-be ambiguous — Hilt wouldn't know which one to inject where.
-
-The `@BackendRetrofit` / `@GeoapifyRetrofit` qualifier annotations make each
-binding distinct in the dependency graph, so consumers request the specific
-instance they need:
-
 ```kotlin
 @Provides
 @Singleton
@@ -399,22 +388,6 @@ internal fun provideBackendRetrofit(
         .build()
 ```
 
-```kotlin
-@Provides
-@Singleton
-@GeoapifyRetrofit
-fun provideGeoapifyRetrofit(): Retrofit {
-    val client = OkHttpClientFactory.create(Debug.enabled)
-    val contentType = "application/json".toMediaType()
-
-    return Retrofit.Builder()
-        .baseUrl(BASE_GEOAPIFY)
-        .client(client)
-        .addConverterFactory(JsonConfig.json.asConverterFactory(contentType))
-        .build()
-}
-```
-
 ## Key Components
 
 The data layer follows clean architecture principles with repository abstractions.
@@ -424,8 +397,8 @@ The data layer follows clean architecture principles with repository abstraction
 | `GpsLocationRepository` | Live device GPS, emits raw `Flow<Location?>` — never persisted                                                                      |
 | `CurrentLocationRepository` | Shared GPS-resolved location between ViewModels. `GpsViewModel` writes via `UpdateCurrentLocationUseCase`, `ShabbatViewModel` reads |
 | `SavedLocationsRepository` | User-saved locations CRUD (Room)                                                                                                    |
-| `AutocompleteRepository` | Autocomplete autocomplete via Geoapify                                                                                         |
-| `ReverseRepository` | Reverse geocode via Geoapify                                                                                         |
+| `AutocompleteRepository` | Autocomplete autocomplete via backend API                                                                                      |
+| `ReverseRepository` | Reverse geocode via backend API                                                                                          |
 | `SolarTimesRepository` | Fetches solar times per `SolarTimesQuery` via backend API                                                                          |
 
 ## KotlinX Serialization
