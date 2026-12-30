@@ -1,6 +1,5 @@
 package il.soulSalttrader.shabbattimes.di
 
-import com.google.android.gms.location.FusedLocationProviderClient
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -8,16 +7,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryImpl
-import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
-import il.soulSalttrader.shabbattimes.repository.GpsLocationRepositoryImpl
-import il.soulSalttrader.shabbattimes.repository.PermissionRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryInMemory
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepositoryImpl
 import il.soulSalttrader.shabbattimes.settings.UserPreferences
 import jakarta.inject.Singleton
-import kotlinx.coroutines.CoroutineScope
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -33,15 +28,6 @@ abstract class RepositoryModule {
     abstract fun bindCurrentLocationRepository(impl: CurrentLocationRepositoryImpl): CurrentLocationRepository
 
     companion object {
-        @Provides
-        @Singleton
-        fun provideGpsLocationRepository(
-            fusedClient: FusedLocationProviderClient,
-            @ApplicationScope scope: CoroutineScope,
-            permissionRepository: PermissionRepository,
-        ): GpsLocationRepository =
-            GpsLocationRepositoryImpl(fusedClient, scope, permissionRepository)
-
 
         @Provides
         @Singleton
