@@ -4,11 +4,11 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationsRepositoryRoom
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepositoryRoom
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryRoom
-import javax.inject.Singleton
+import jakarta.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)

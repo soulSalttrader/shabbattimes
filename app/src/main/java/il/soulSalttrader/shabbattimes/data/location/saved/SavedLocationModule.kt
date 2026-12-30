@@ -8,7 +8,6 @@ import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.data.database.AppDatabase
 import il.soulSalttrader.shabbattimes.di.InMemory
 import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepositoryInMemory
 import jakarta.inject.Singleton
 
 @Module

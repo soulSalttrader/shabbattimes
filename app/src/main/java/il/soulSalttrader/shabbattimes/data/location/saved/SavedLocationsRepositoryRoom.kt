@@ -1,19 +1,15 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.data.location.saved
 
-import il.soulSalttrader.shabbattimes.data.location.saved.SavedLocationDao
-import il.soulSalttrader.shabbattimes.data.location.saved.toDomain
-import il.soulSalttrader.shabbattimes.data.location.saved.toEntity
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.model.SavedLocation
+import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
 import jakarta.inject.Inject
-import jakarta.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-@Singleton
 class SavedLocationsRepositoryRoom @Inject constructor(
     private val dao: SavedLocationDao,
     @param:ApplicationScope private val scope: CoroutineScope,
