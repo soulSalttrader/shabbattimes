@@ -1,4 +1,4 @@
-package il.soulSalttrader.shabbattimes.repository
+package il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete
 
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion

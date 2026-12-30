@@ -4,7 +4,6 @@ import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.api.backendLanguageFor
 import il.soulSalttrader.shabbattimes.remote.backend.error.backendResult
-import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 

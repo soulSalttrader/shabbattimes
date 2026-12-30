@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.error.BackendException
-import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.AutocompleteRepository
 import il.soulSalttrader.shabbattimes.ui.search.jerusalemSuggestion
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe

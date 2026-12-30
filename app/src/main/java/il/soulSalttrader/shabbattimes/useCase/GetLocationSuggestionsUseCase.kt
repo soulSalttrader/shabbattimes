@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
-import il.soulSalttrader.shabbattimes.repository.AutocompleteRepository
+import il.soulSalttrader.shabbattimes.remote.backend.geocoding.autocomplete.AutocompleteRepository
 import jakarta.inject.Inject
 
 class GetLocationSuggestionsUseCase @Inject constructor(
