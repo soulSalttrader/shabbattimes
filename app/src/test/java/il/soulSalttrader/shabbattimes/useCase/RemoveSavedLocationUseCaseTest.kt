@@ -3,8 +3,8 @@ package il.soulSalttrader.shabbattimes.useCase
 import il.soulSalttrader.shabbattimes.gpsLocation
 import il.soulSalttrader.shabbattimes.jerusalemLocation
 import il.soulSalttrader.shabbattimes.model.LocationPermission
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.ui.viewModel.FakePermissionRepository
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe

@@ -4,10 +4,10 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.FakeCurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.FakeSavedLocationsRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import javax.inject.Singleton
 
 @Module

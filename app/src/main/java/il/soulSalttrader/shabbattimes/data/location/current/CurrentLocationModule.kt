@@ -7,7 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.data.database.AppDatabase
 import il.soulSalttrader.shabbattimes.di.InMemory
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import jakarta.inject.Singleton
 
 @Module

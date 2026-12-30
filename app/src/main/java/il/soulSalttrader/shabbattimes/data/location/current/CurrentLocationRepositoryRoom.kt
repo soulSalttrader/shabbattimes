@@ -2,9 +2,8 @@ package il.soulSalttrader.shabbattimes.data.location.current
 
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import jakarta.inject.Inject
-import jakarta.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

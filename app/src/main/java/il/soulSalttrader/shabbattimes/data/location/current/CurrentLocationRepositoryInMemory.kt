@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.data.location.current
 
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

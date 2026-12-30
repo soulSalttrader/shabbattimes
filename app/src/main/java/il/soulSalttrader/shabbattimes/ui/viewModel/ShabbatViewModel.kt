@@ -19,9 +19,9 @@ import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnect
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.Connected
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus.NoInternet
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.InvalidateSolarTimesUseCase
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import il.soulSalttrader.shabbattimes.repository.PermissionRepository
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.repository.UserPreferencesRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessage
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker

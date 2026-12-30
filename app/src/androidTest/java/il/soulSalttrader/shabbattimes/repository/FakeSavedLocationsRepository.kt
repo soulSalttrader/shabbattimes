@@ -1,5 +1,6 @@
 package il.soulSalttrader.shabbattimes.repository
 
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

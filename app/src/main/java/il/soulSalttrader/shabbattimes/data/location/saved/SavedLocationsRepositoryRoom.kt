@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.data.location.saved
 
 import il.soulSalttrader.shabbattimes.di.ApplicationScope
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted

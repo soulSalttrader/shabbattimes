@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.gpsEntry
 import il.soulSalttrader.shabbattimes.gpsLocation
 import il.soulSalttrader.shabbattimes.jerusalemEntry
 import il.soulSalttrader.shabbattimes.jerusalemLocation
-import il.soulSalttrader.shabbattimes.repository.SavedLocationsRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.SavedLocationsRepository
 import il.soulSalttrader.shabbattimes.telAvivEntry
 import il.soulSalttrader.shabbattimes.telAvivLocation
 import io.kotest.core.spec.style.DescribeSpec

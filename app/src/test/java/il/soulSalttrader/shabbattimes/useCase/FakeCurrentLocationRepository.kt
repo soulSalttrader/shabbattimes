@@ -1,7 +1,7 @@
 package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.model.SavedLocation
-import il.soulSalttrader.shabbattimes.repository.CurrentLocationRepository
+import il.soulSalttrader.shabbattimes.core.domain.repository.CurrentLocationRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeCurrentLocationRepository(
