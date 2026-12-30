@@ -62,7 +62,7 @@ class GetHalachicTimesUseCase @Inject constructor(
         }
     }.fold(
         onSuccess = { (start, end) ->
-            val candleLightingState = start.value.resolveCandleLighting(preferences)
+            val candleLightingState = start.value.resolveCandleLighting(preferences, startEvent.timeZone)
             val havdalahState = end.value.resolveHavdalah(preferences, startEvent, havdalahCalculator)
 
             NetworkResult.Success(
