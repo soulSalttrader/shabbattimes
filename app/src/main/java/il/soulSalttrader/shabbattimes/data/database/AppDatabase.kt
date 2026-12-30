@@ -1,7 +1,11 @@
-package il.soulSalttrader.shabbattimes.data
+package il.soulSalttrader.shabbattimes.data.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import il.soulSalttrader.shabbattimes.data.CurrentLocationDao
+import il.soulSalttrader.shabbattimes.data.CurrentLocationEntity
+import il.soulSalttrader.shabbattimes.data.SavedLocationDao
+import il.soulSalttrader.shabbattimes.data.SavedLocationEntity
 
 @Database(
     entities = [SavedLocationEntity::class, CurrentLocationEntity::class],
