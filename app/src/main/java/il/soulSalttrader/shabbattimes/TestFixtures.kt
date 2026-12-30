@@ -6,7 +6,7 @@ import il.soulSalttrader.shabbattimes.model.LocationStatus
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.ShabbatEntry
-import il.soulSalttrader.shabbattimes.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -39,15 +39,24 @@ fun gpsLocation() = SavedLocation(
     timeZoneId = ZoneId.systemDefault(),
 )
 
+private fun available(
+    time: LocalTime,
+    date: LocalDate,
+    zone: ZoneId = ZoneId.of("Asia/Jerusalem"),
+) = TimeState.Available(
+    instant = date.atTime(time).atZone(zone).toInstant(),
+    zone = zone,
+)
+
 val jerusalemEntry = ShabbatEntry(
     location = jerusalemLocation(),
     times = HalachicTimesDisplay(
         coordinates = jerusalemLocation().coordinates,
-        candleLighting = TimeState.Available(
+        candleLighting = available(
             LocalTime.of(18, 45),
             LocalDate.of(2026, 6, 19),
         ),
-        havdalah = TimeState.Available(
+        havdalah = available(
             LocalTime.of(20, 12),
             LocalDate.of(2026, 6, 20),
         ),
@@ -59,11 +68,11 @@ val telAvivEntry = ShabbatEntry(
     location = telAvivLocation(),
     times = HalachicTimesDisplay(
         coordinates = telAvivLocation().coordinates,
-        candleLighting = TimeState.Available(
+        candleLighting = available(
             time = LocalTime.of(20, 0, 5),
             date = LocalDate.of(2026, 6, 19),
         ),
-        havdalah = TimeState.Available(
+        havdalah = available(
             time = LocalTime.of(21, 30),
             date = LocalDate.of(2026, 6, 20),
         ),
@@ -75,11 +84,11 @@ val brnoEntry = ShabbatEntry(
     location = brnoLocation(),
     times = HalachicTimesDisplay(
         coordinates = brnoLocation().coordinates,
-        candleLighting = TimeState.Available(
+        candleLighting = available(
             time = LocalTime.of(16, 10),
             date = LocalDate.of(2026, 12, 18),
         ),
-        havdalah = TimeState.Available(
+        havdalah = available(
             time = LocalTime.of(17, 0, 5),
             date = LocalDate.of(2026, 12, 19),
         ),
@@ -91,11 +100,11 @@ val gpsEntry = ShabbatEntry(
     location = gpsLocation(),
     times = HalachicTimesDisplay(
         coordinates = gpsLocation().coordinates,
-        candleLighting = TimeState.Available(
+        candleLighting = available(
             time = LocalTime.of(16, 10),
             date = LocalDate.of(2026, 12, 18),
         ),
-        havdalah = TimeState.Available(
+        havdalah = available(
             time = LocalTime.of(17, 0, 5),
             date = LocalDate.of(2026, 12, 19),
         ),

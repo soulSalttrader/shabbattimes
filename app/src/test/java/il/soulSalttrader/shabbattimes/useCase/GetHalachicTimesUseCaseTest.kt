@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes.useCase
 
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
+import il.soulSalttrader.shabbattimes.core.domain.resolveCandleLighting
+import il.soulSalttrader.shabbattimes.core.domain.resolveHavdalah
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
-import il.soulSalttrader.shabbattimes.model.TimeState
-import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
-import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures.toTimeState
 import io.kotest.assertions.withClue
@@ -54,7 +54,7 @@ class GetHalachicTimesUseCaseTest : FunSpec({
 
             val times = harness.useCase(listOf(brno.location), preferences).single().successData()
 
-            times.candleLighting shouldBe brno.startSolar.resolveCandleLighting(preferences)
+            times.candleLighting shouldBe brno.startSolar.resolveCandleLighting(preferences, brno.location.timeZoneId)
         }
 
         test("should resolve a fixed-offset havdalah from the end-event solar times") {
@@ -73,7 +73,9 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val criterion = HalachicTimesFixtures.solarHavdalah
             val solarPreferences = HalachicTimesFixtures.preferences(havdalahCriterion = criterion)
             val calculated = Instant.parse("2026-12-05T15:40:00Z")
+
             harness.givenSolarTimesAvailableFor(brno)
+
             every {
                 harness.calculator.eveningTimeForDepression(
                     criterion.depression.degrees,
@@ -85,7 +87,7 @@ class GetHalachicTimesUseCaseTest : FunSpec({
 
             val times = harness.useCase(listOf(brno.location), solarPreferences).single().successData()
 
-            times.havdalah shouldBe calculated.toTimeState(brno.endSolar.zoneOffset)
+            times.havdalah shouldBe calculated.toTimeState(brno.location.timeZoneId)
         }
     }
 
@@ -125,8 +127,8 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val results = harness.useCase(listOf(brno.location, jerusalem.location), preferences)
 
             results.map { it.successData().candleLighting } shouldBe listOf(
-                brno.startSolar.resolveCandleLighting(preferences),
-                jerusalem.startSolar.resolveCandleLighting(preferences),
+                brno.startSolar.resolveCandleLighting(preferences, brno.location.timeZoneId),
+                jerusalem.startSolar.resolveCandleLighting(preferences, jerusalem.location.timeZoneId),
             )
         }
 
@@ -308,7 +310,7 @@ class GetHalachicTimesUseCaseTest : FunSpec({
             val brnoTimes = results[1].successData()
             polarTimes.candleLighting.shouldBeInstanceOf<TimeState.Unavailable>()
             brnoTimes.candleLighting.shouldBeInstanceOf<TimeState.Available>()
-            brnoTimes.candleLighting shouldBe brno.startSolar.resolveCandleLighting(preferences)
+            brnoTimes.candleLighting shouldBe brno.startSolar.resolveCandleLighting(preferences, brno.location.timeZoneId)
         }
     }
 })

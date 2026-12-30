@@ -1,6 +1,7 @@
 package il.soulSalttrader.shabbattimes.model
 
 import il.soulSalttrader.shabbattimes.R
+import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.ui.UiText
 
 fun HalachicTimes.toDisplay(): HalachicTimesDisplay = HalachicTimesDisplay(

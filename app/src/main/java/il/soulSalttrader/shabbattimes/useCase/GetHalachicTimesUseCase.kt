@@ -2,11 +2,11 @@ package il.soulSalttrader.shabbattimes.useCase
 
 import il.soulSalttrader.shabbattimes.common.suspendRunCatching
 import il.soulSalttrader.shabbattimes.core.domain.calendar.ShabbatCalendar
+import il.soulSalttrader.shabbattimes.core.domain.resolveCandleLighting
+import il.soulSalttrader.shabbattimes.core.domain.resolveHavdalah
 import il.soulSalttrader.shabbattimes.model.HalachicTimes
 import il.soulSalttrader.shabbattimes.model.SavedLocation
 import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
-import il.soulSalttrader.shabbattimes.model.resolveCandleLighting
-import il.soulSalttrader.shabbattimes.model.resolveHavdalah
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.network.getOrThrow
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
@@ -62,7 +62,7 @@ class GetHalachicTimesUseCase @Inject constructor(
         }
     }.fold(
         onSuccess = { (start, end) ->
-            val candleLightingState = start.value.resolveCandleLighting(preferences)
+            val candleLightingState = start.value.resolveCandleLighting(preferences, startEvent.timeZone)
             val havdalahState = end.value.resolveHavdalah(preferences, startEvent, havdalahCalculator)
 
             NetworkResult.Success(

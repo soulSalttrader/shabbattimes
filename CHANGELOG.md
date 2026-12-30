@@ -38,6 +38,7 @@ Later versions were renumbered from the original tags.
 - Placed new GPS location cards first and preserved order on update
 - Removed legacy Geoapify API client, DTO models, and build configuration
 - Resolved Shabbat dates per location time zone
+- Encapsulated Instant and ZoneId in TimeState.Available
 
 ### Added
 
