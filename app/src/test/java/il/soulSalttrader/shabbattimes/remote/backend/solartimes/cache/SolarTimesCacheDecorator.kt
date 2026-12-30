@@ -2,7 +2,7 @@ package il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache
 
 import il.soulSalttrader.shabbattimes.infrastructure.cache.CacheErrorReporter
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.ui.viewModel.MutableClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

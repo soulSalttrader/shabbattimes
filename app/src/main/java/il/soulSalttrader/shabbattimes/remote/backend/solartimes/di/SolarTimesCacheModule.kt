@@ -12,7 +12,7 @@ import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.SolarTimes
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.cache.createCachedSolarTimesRepository
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesCacheControl
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import jakarta.inject.Singleton
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineScope

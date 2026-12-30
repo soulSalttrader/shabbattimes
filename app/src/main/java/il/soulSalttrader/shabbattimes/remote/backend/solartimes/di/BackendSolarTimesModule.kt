@@ -7,7 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import il.soulSalttrader.shabbattimes.remote.backend.di.BackendRetrofit
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.BackendSolarTimesApi
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.BackendSolarTimesRepository
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import jakarta.inject.Singleton
 import retrofit2.Retrofit
 import kotlinx.coroutines.CoroutineDispatcher

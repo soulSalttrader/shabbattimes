@@ -9,7 +9,7 @@ import il.soulSalttrader.shabbattimes.model.SolarTimesQuery
 import il.soulSalttrader.shabbattimes.core.domain.model.TimeState
 import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
 import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
 import il.soulSalttrader.shabbattimes.settings.HavdalahFixedOffset

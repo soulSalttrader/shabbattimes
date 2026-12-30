@@ -5,7 +5,7 @@ import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Freshness
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Loaded
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 
 internal fun fresh(data: SolarTimes): NetworkResult<Loaded<SolarTimes>> =
     NetworkResult.Success(Loaded(data, Freshness.Fresh))

@@ -4,7 +4,7 @@ import androidx.lifecycle.viewModelScope
 import il.soulSalttrader.shabbattimes.remote.backend.connectivity.BackendConnectionStatus
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.SolarTimesLookup
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.asFreshLookup
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import io.kotest.core.spec.style.FunSpec
 import kotlin.coroutines.ContinuationInterceptor
 import kotlinx.coroutines.Dispatchers

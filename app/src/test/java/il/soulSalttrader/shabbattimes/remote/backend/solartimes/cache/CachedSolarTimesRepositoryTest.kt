@@ -8,7 +8,7 @@ import il.soulSalttrader.shabbattimes.network.NetworkResult
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.domain.Loaded
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.fresh
 import il.soulSalttrader.shabbattimes.remote.backend.solartimes.lookup.stale
-import il.soulSalttrader.shabbattimes.repository.SolarTimesRepository
+import il.soulSalttrader.shabbattimes.remote.backend.solartimes.SolarTimesRepository
 import il.soulSalttrader.shabbattimes.ui.viewModel.MutableClock
 import il.soulSalttrader.shabbattimes.useCase.HalachicTimesFixtures
 import io.kotest.assertions.throwables.shouldThrow
