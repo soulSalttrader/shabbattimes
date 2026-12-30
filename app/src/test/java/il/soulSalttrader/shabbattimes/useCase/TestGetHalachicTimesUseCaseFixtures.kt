@@ -32,7 +32,6 @@ internal object HalachicTimesFixtures {
     val fixedHavdalah = HavdalahCriterion.Fixed(offset = HavdalahFixedOffset.RABBEINU_TAM_72)
     val solarHavdalah = HavdalahCriterion.Solar(depression = HavdalahSolarDepression.DEG_8_5)
 
-    // ADAPT
     fun preferences(
         candleLightingOffset: CandleLightingOffset = CandleLightingOffset.MIN_10,
         havdalahCriterion: HavdalahCriterion = fixedHavdalah,
@@ -66,13 +65,8 @@ internal object HalachicTimesFixtures {
         val endSolar: SolarTimes = solarTimes(saturdaySunset, zoneOffset)
     }
 
-    fun Instant?.toTimeState(zoneOffset: ZoneOffset): TimeState =
-        this?.atZone(zoneOffset)?.let { dateTime ->
-            TimeState.Available(
-                time = dateTime.toLocalTime(),
-                date = dateTime.toLocalDate(),
-            )
-        } ?: TimeState.Unavailable()
+    fun Instant?.toTimeState(zone: ZoneId): TimeState =
+        this?.let { TimeState.Available(it, zone) } ?: TimeState.Unavailable()
 
     fun brno(
         fridaySunset: Instant? = Instant.parse("2026-12-04T14:52:00Z"),
