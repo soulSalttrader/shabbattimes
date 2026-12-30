@@ -4,7 +4,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import il.soulSalttrader.shabbattimes.R
 import il.soulSalttrader.shabbattimes.common.userMessage
-import il.soulSalttrader.shabbattimes.repository.GpsLocationRepository
+import il.soulSalttrader.shabbattimes.infrastructure.location.GpsLocationRepository
 import il.soulSalttrader.shabbattimes.settings.OneTimeMessageTracker
 import il.soulSalttrader.shabbattimes.ui.UiText
 import il.soulSalttrader.shabbattimes.ui.effect.UiEffect
