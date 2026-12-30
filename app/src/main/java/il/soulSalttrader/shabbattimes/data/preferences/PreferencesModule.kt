@@ -4,7 +4,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import il.soulSalttrader.shabbattimes.settings.UserPreferences
+import il.soulSalttrader.shabbattimes.core.domain.repository.UserPreferencesRepository
 import jakarta.inject.Singleton
 
 @Module

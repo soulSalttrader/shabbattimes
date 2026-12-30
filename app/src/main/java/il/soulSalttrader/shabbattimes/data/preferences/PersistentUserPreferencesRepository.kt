@@ -1,9 +1,9 @@
 package il.soulSalttrader.shabbattimes.data.preferences
 
-import il.soulSalttrader.shabbattimes.settings.CandleLightingOffset
-import il.soulSalttrader.shabbattimes.settings.HavdalahCriterion
-import il.soulSalttrader.shabbattimes.settings.ShabbatPreferences
-import il.soulSalttrader.shabbattimes.settings.UserPreferences
+import il.soulSalttrader.shabbattimes.core.domain.model.CandleLightingOffset
+import il.soulSalttrader.shabbattimes.core.domain.model.HavdalahCriterion
+import il.soulSalttrader.shabbattimes.core.domain.model.ShabbatPreferences
+import il.soulSalttrader.shabbattimes.core.domain.repository.UserPreferencesRepository
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 import kotlinx.coroutines.flow.Flow
