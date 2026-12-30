@@ -37,6 +37,7 @@ Later versions were renumbered from the original tags.
 - Replaced GeocodingRepository with ReverseRepository interface and updated GPS location use case
 - Placed new GPS location cards first and preserved order on update
 - Removed legacy Geoapify API client, DTO models, and build configuration
+- Resolved Shabbat dates per location time zone
 
 ### Added
 
