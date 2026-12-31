@@ -53,6 +53,7 @@ Later versions were renumbered from the original tags.
 - Added backend client for reverse endpoint (/v1/geocoding/reverse)
 - Wired BackendReverseRepository in Hilt and removed legacy GeocodingReverseRepository
 - Introduced GpsConfig and split monolithic RepositoryModule
+- Added data provider attributions for geocoding and solar times
 
 ## [v0.13.0] - 2026-12-16
 
