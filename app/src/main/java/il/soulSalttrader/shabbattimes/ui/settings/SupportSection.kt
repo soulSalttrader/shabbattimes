@@ -32,7 +32,7 @@ fun SupportSection(
             Column {
                 Text(
                     text = stringResource(R.string.settings_support_title),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
                     text = stringResource(R.string.settings_support_subtitle),

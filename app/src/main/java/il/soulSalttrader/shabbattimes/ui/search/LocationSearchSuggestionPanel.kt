@@ -30,6 +30,8 @@ import il.soulSalttrader.shabbattimes.common.userMessage
 import il.soulSalttrader.shabbattimes.model.LocationSuggestion
 import il.soulSalttrader.shabbattimes.model.ResolvedLocation
 import il.soulSalttrader.shabbattimes.ui.UiText.Resource
+import il.soulSalttrader.shabbattimes.ui.attribution.AttributionLine
+import il.soulSalttrader.shabbattimes.ui.attribution.DataAttributions
 
 @Composable
 fun ColumnScope.LocationSearchSuggestionPanel(
@@ -99,6 +101,15 @@ private fun LazyListScope.suggestionList(
         if (index < suggestions.lastIndex) {
             HorizontalDivider(
                 modifier = Modifier.padding(start = 16.dp),
+            )
+        }
+    }
+
+    if (suggestions.isNotEmpty()) {
+        item(key = "attribution") {
+            AttributionLine(
+                attributions = DataAttributions.geocoding,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }
     }
